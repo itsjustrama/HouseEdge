@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HouseEdge</title>
+<meta name="claude:search" content="HouseEdge is a blackjack trainer with two sections. Basic strategy: play hands at a green felt table with up to seven seats and a coach beside the table, or drill only soft hands, pairs, doubles or surrender and play each hand out. Counting: Hi-Lo count play with or without chips, AI players who take seats and play basic strategy, count checks beside the table, Illustrious 18 and Fab 4 deviations, a deviation drill and a deck countdown game. A strategy chart, a Hi-Lo counting guide and the deviation indexes are one tap away from every screen. Choose single deck, double deck, six or eight deck shoe rules, or custom rules, with or without chips. A Your Edge rating turns your decisions into an edge percentage against the house: basic strategy is rated in Play and Drill, counting (bets, deviations and plays) in Count play, with ranks from Tourist to Advantage player, your biggest leaks, a trend line, and a Rated or Unrated switch.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,800;1,900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a1a13;--panel:#10261c;--line:#21412f;--ink:#f1efe6;--mute:#a9b8ad;--felt:#0e6440;--felt2:#0a4a2f;--gold:#e9cd7c;--rail:#3b2416;--good:#5fd39a;--bad:#ff6b6b;--cw:clamp(30px,3.9vw,56px)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+header{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;padding:10px max(3vw,16px);background:#07130d;border-bottom:1px solid var(--line)}
+h1{font:italic 900 clamp(26px,3.4vw,36px)/1 'Playfair Display',Georgia,serif;margin:0;letter-spacing:-.5px;background:linear-gradient(180deg,#f6e3a1 20%,#c9a24a 90%);-webkit-background-clip:text;background-clip:text;color:transparent;display:flex;align-items:center;gap:8px;text-shadow:none}
+h1 em{font-style:inherit}
+h1 span{background:linear-gradient(180deg,#fffaf0 20%,#d9d2c0 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 s{font:400 .62em/1 Outfit,sans-serif;text-decoration:none;color:#0a1a13;background:var(--gold);-webkit-background-clip:border-box;width:1.45em;height:1.45em;border-radius:50%;display:grid;place-items:center;font-style:normal;box-shadow:0 0 0 2px #07130d,0 0 0 3px #e9cd7c88}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+nav button{background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 16px;min-height:44px;font-weight:600;color:var(--mute)}
+nav button[aria-pressed=true]{background:var(--gold);color:#1b1408;border-color:var(--gold)}
+nav .tool2{background:#1a3a2a;border-color:#2f5a43;color:var(--ink)}
+.sub{display:flex;flex-wrap:wrap;gap:4px;padding:4px max(3vw,16px);background:#0c2017;border-bottom:1px solid var(--line)}
+.sub button{background:transparent;border:0;border-bottom:3px solid transparent;padding:8px 14px;min-height:44px;font-weight:600;color:var(--mute)}
+.sub button[aria-pressed=true]{color:var(--gold);border-bottom-color:var(--gold)}
+main{max-width:1400px;margin:0 auto;padding:12px max(2vw,12px) 28px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:14px;align-items:start}
+@media(max-width:960px){.stage{grid-template-columns:minmax(0,1fr)}}
+/* table */
+.table{position:relative;width:100%;height:clamp(380px,min(calc((100vw - 380px)*0.5),calc(100vh - 230px)),640px);border-radius:0 0 50% 50%/0 0 46% 46%;background:radial-gradient(ellipse at 50% 20%,#14814f 0%,var(--felt) 45%,var(--felt2) 100%);border:clamp(10px,1.4vw,16px) solid var(--rail);border-top:clamp(6px,1vw,10px) solid #2a180e;box-shadow:inset 0 0 60px #0008,0 18px 40px #0009;overflow:hidden}
+@media(max-width:960px){.table{height:clamp(380px,62vw,520px)}}
+@media(max-width:600px){.table{height:430px;border-radius:0 0 40% 40%/0 0 22% 22%}}
+.table svg.print{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.dealer{position:absolute;left:50%;top:6%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px}
+.shoe{position:absolute;right:4%;top:5%;width:calc(var(--cw)*1.5);height:calc(var(--cw)*1.2);background:linear-gradient(#3a3a3a,#161616);border-radius:6px 6px 10px 10px;box-shadow:0 6px 0 #0006}
+.shoe i{position:absolute;left:12%;right:12%;bottom:14%;background:repeating-linear-gradient(90deg,#b8323b 0 2px,#e8e2d2 2px 3px);border-radius:2px}
+.shoe b{position:absolute;bottom:14%;width:3px;background:#ffd34d;top:20%}
+.tray{position:absolute;left:4%;top:5%;width:calc(var(--cw)*1.1);height:calc(var(--cw)*1.25);border:2px solid #0006;border-radius:6px;background:#0003;display:flex;align-items:flex-end;overflow:hidden}
+.tray i{display:block;width:100%;background:repeating-linear-gradient(0deg,#e8e2d2 0 2px,#b9b2a0 2px 3px)}
+.lbl{position:absolute;font-size:13px;color:#ffffffb0;text-align:center;width:max-content;transform:translateX(-50%)}
+/* a seat is anchored on its bet circle, so the plus sign and the bet circle sit in the same spot */
+.seat{--bh:max(44px,calc(var(--cw)*0.95));position:absolute;transform:translate(-50%,calc(-100% + var(--bh)/2));display:flex;flex-direction:column;align-items:center;gap:6px;width:16%}
+.add{width:var(--bh);height:var(--bh);border-radius:50%;border:2px dashed #ffffff70;background:#00000020;color:#ffffffc0;font-size:calc(var(--bh)*0.55);line-height:1;display:grid;place-items:center;padding:0}
+.add:hover{border-color:var(--gold);color:var(--gold)}
+.pick{display:flex;gap:6px}.add.me,.add.ai{font-size:14px;font-weight:700;border-style:solid}.add.me{border-color:var(--gold);color:var(--gold)}.add.ai{border-color:#6fb0ff;color:#6fb0ff}
+.who{position:absolute;left:calc(100% + 6px);top:50%;transform:translateY(-50%);min-height:28px;padding:0 10px;border-radius:999px;border:1px solid var(--gold);background:#0009;color:var(--gold);font-size:13px;font-weight:700;white-space:nowrap}.who.ai{border-color:#6fb0ff;color:#6fb0ff}.who:disabled{cursor:default}
+.add.sit{border-style:solid;border-color:#ffffff50;background:#0000002e}.add.sit:hover{border-color:var(--bad);color:var(--bad)}
+.hands{display:flex;gap:6px;align-items:flex-end;justify-content:center}
+.seat.multi .hands{--cw:clamp(24px,2.8vw,42px)}
+.hand{position:relative;display:flex;padding:3px;border-radius:8px;border:2px solid transparent}
+.hand.on{border-color:var(--gold);box-shadow:0 0 18px #e9cd7c80}
+.hand .card+.card{margin-left:calc(var(--cw)*-0.6)}
+.dealer .hand .card+.card{margin-left:calc(var(--cw)*-0.25)}
+.badge{position:absolute;left:50%;transform:translateX(-50%);top:-14px;background:#000c;color:#fff;font-size:13px;font-weight:700;padding:0 7px;border-radius:9px;white-space:nowrap;z-index:2}
+.res{position:absolute;left:50%;bottom:-12px;transform:translateX(-50%);font-size:13px;font-weight:800;padding:0 8px;border-radius:9px;white-space:nowrap;z-index:2}
+.res.w{background:var(--good);color:#04210f}.res.l{background:var(--bad);color:#2a0505}.res.p{background:#d8d4c4;color:#222}
+.card{width:var(--cw);height:calc(var(--cw)*1.4);border-radius:calc(var(--cw)*0.1);background:linear-gradient(160deg,#fffdf7,#ece6d6);color:#15161a;box-shadow:0 2px 4px #0007;position:relative;flex:none;font-weight:700}
+.card b{position:absolute;left:8%;top:3%;font-size:calc(var(--cw)*0.3);line-height:1}
+.card b.br{left:auto;top:auto;right:8%;bottom:3%;transform:rotate(180deg)}
+.card i{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-size:calc(var(--cw)*0.55)}
+.card.red{color:#c3202c}
+.card.back{background:repeating-linear-gradient(45deg,#9d1f2a 0 4px,#7d1520 4px 8px);border:3px solid #f2eee2}
+.betw{position:relative;height:var(--bh)}
+.bet{display:flex;align-items:center;justify-content:center;width:var(--bh);height:var(--bh);border-radius:50%;border:2px solid #ffffff60;background:transparent;font-size:13px;font-weight:700;color:#fff;position:relative;padding:0}
+.bet:hover{border-color:var(--gold)}
+.bet .chip{position:absolute;inset:3px}
+.bet span{position:relative;z-index:1;text-shadow:0 1px 2px #000}
+.bet.botbet{border-color:#6fb0ff;border-style:solid;background:#6fb0ff1f;color:#6fb0ff;cursor:default}.bet .bot{width:60%;height:60%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.x{position:absolute;right:-10px;top:-8px;width:24px;height:24px;border-radius:50%;background:#000a;border:1px solid #fff5;font-size:13px;line-height:1;padding:0;z-index:3}
+.chip{border-radius:50%;border:4px dashed #fff;display:grid;place-items:center;font-weight:800;color:#fff;font-size:13px;box-shadow:0 2px 3px #0008}
+.hud{position:absolute;left:50%;transform:translateX(-50%);top:calc(6% + var(--cw)*1.4 + 40px);display:flex;gap:8px;flex-wrap:wrap;justify-content:center;z-index:3}
+.hud div{background:#00000066;border-radius:10px;padding:2px 10px;font-size:13px;color:#ffffffd0}
+.hud b{color:var(--gold);font-size:16px}
+.hud .tc{font-size:18px;padding:4px 14px}.hud .tc b{font-size:24px}
+.big3{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:10px;--cw:clamp(56px,9vw,104px)}
+/* controls */
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:12px 0 0;min-height:60px}
+.act{min-width:96px;min-height:52px;padding:6px 16px;border-radius:12px;border:0;font-weight:700;font-size:17px;background:#e7e2d3;color:#14211a;box-shadow:0 3px 0 #0007}
+.act small{display:block;font-size:13px;font-weight:500;opacity:.65}
+.act:disabled{opacity:.28;cursor:default}
+.act.hit{background:#f4f1e8}.act.stand{background:#f1c75a}.act.dbl{background:#5fd39a}.act.split{background:#6fb0ff}.act.sur{background:#ff8a80}
+.act.deal{background:var(--gold);min-width:150px}
+.rack{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center}
+.rack .chip{width:54px;height:54px;cursor:pointer;transition:transform .12s}
+.rack .chip[aria-pressed=true]{transform:translateY(-6px);box-shadow:0 0 0 3px var(--gold),0 8px 10px #000a}
+.rack .tool{min-height:44px;border-radius:999px;border:1px dashed #ffffff60;background:transparent;padding:6px 14px;color:var(--mute);font-weight:600}
+.rack .tool[aria-pressed=true]{border:1px solid var(--bad);color:var(--bad)}
+.c5{background:#c62f35}.c25{background:#1f8a4c}.c100{background:#222}.c500{background:#6a3fa0}.c1{background:#e8e8e8;color:#222!important;border-color:#999!important}
+.flyer{position:fixed;z-index:40;pointer-events:none}
+.ghost{background:transparent;border:1px solid var(--line);border-radius:10px;min-height:44px;padding:6px 14px;color:var(--mute);font-weight:600}
+/* side panel */
+#side{display:flex;flex-direction:column;gap:10px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.box h2{margin:0 0 4px;font-size:16px;color:var(--gold)}
+.coach{font-size:16px;min-height:120px}
+.coach .big{font-size:18px;font-weight:700;line-height:1.3}
+.ok{color:var(--good)}.no{color:var(--bad)}
+.coach p{margin:4px 0;color:var(--mute);font-size:15px}
+.coach p b{color:var(--ink)}
+.coach .now{margin-top:8px;padding-top:8px;border-top:1px solid var(--line);color:var(--ink);font-weight:600}
+.coach .idx{background:#0a1b13;border-radius:8px;padding:6px 8px;margin:6px 0;font-size:14px;color:var(--mute)}
+.coach .idx b{color:var(--gold)}
+.stats{display:flex;flex-wrap:wrap;gap:8px 18px}
+.stats div{font-size:13px;color:var(--mute)}
+.stats b{display:block;font-size:22px;color:var(--ink);line-height:1.1}
+#side label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute);margin-top:8px}
+details.box summary{cursor:pointer;font-weight:700;color:var(--gold);min-height:28px}
+.tog{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tog button{border:1px solid var(--line);background:#0c2017;border-radius:999px;min-height:40px;padding:4px 12px;color:var(--mute);font-weight:600;font-size:15px}
+.tog button[aria-pressed=true]{background:#e9cd7c22;border-color:var(--gold);color:var(--gold)}
+.qrow{display:flex;gap:6px;align-items:center;margin:6px 0}
+.qrow input{width:100%;font-size:22px;text-align:center}
+.step{width:44px;height:44px;flex:none;border-radius:10px;border:1px solid #2f5a43;background:#0a1b13;font-size:22px}
+.due{border-color:var(--gold)!important;box-shadow:0 0 0 2px #e9cd7c40}
+.rules{font-size:13px;color:var(--mute);margin:6px 0 0}
+/* chart */
+table.ch{border-collapse:separate;border-spacing:2px;font-size:13px;font-weight:700;width:100%;table-layout:fixed}
+table.ch th{color:var(--mute);font-weight:600;padding:3px 0;text-align:center;white-space:nowrap}
+table.ch th:first-child{width:3.3em;text-align:right;padding-right:6px}
+table.ch td{text-align:center;padding:4px 0;border-radius:4px;color:#10140f}
+td.H{background:#f4f1e8}td.S{background:#f1c75a}td.D{background:#5fd39a}td.Ds{background:#2fae8f}td.P{background:#6fb0ff}td.Rh,td.Rs,td.Rp{background:#ff8a80}
+td.hi{outline:3px solid #fff;outline-offset:-1px;box-shadow:0 0 0 3px #000}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin:6px 0 12px}
+.legend span{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:4px}
+.cols3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px 18px}
+.cols3 h3{margin:0 0 4px;font-size:16px}
+table.dv{width:100%;border-collapse:collapse;font-size:15px}
+table.dv td,table.dv th{padding:6px;border-bottom:1px solid var(--line);text-align:left}
+table.dv th{color:var(--mute);font-weight:600;font-size:13px}
+table.dv b{color:var(--gold)}
+/* dialogs */
+.dlg{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.dlg.open{display:flex}
+.dlg .in{background:var(--panel);border:1px solid var(--line);border-radius:16px;max-width:720px;width:100%;max-height:94vh;overflow:auto;padding:16px 20px}
+.dlg .in.wide{max-width:1240px}
+.dlg h2{margin:0 0 4px;color:var(--gold);font-size:22px}
+.dhead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.presets{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin:10px 0 16px}
+.presets button{text-align:left;background:#0c2017;border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px}
+.presets button b{display:block}
+.presets button small{color:var(--mute);font-size:13px}
+.presets button[aria-pressed=true]{border-color:var(--gold);background:#e9cd7c18}
+.form{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px 14px}
+.form label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute)}
+select,input[type=number]{font:inherit;font-size:16px;background:#0a1b13;color:var(--ink);border:1px solid #2f5a43;border-radius:10px;min-height:44px;padding:6px 10px}
+input[type=range]{min-height:44px;accent-color:var(--gold)}
+.row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:10px}
+.prim{background:var(--gold);color:#1b1408;border:0;border-radius:10px;min-height:44px;padding:8px 18px;font-weight:700}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#000d;color:#fff;padding:10px 18px;border-radius:12px;font-weight:600;z-index:60;display:none}
+.grid2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px}
+@media(max-width:760px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.misses{width:100%;border-collapse:collapse;font-size:14px}
+.misses td,.misses th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left}
+.bars div{display:grid;grid-template-columns:8em minmax(0,1fr) 5.5em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.bars i{display:block;height:12px;border-radius:6px;background:#ffffff14;overflow:hidden}
+.bars i s{display:block;height:100%;text-decoration:none}
+.note{font-size:13px;color:var(--mute)}
+.timer{font-size:40px;font-weight:800;color:var(--gold);line-height:1}
+@media(max-width:600px){.act{min-width:70px;font-size:16px;padding:6px 10px}.rack .chip{width:48px;height:48px}.lbl{display:none}}
+/* Your Edge */
+.edgebar{display:flex;align-items:center;gap:10px;margin-right:auto;margin-left:6px}
+.rtog{position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:center;width:178px;height:42px;padding:0;border-radius:999px;border:1px solid #2b4a63;background:#0a1620;box-shadow:inset 0 2px 6px #0008;overflow:hidden;isolation:isolate}
+.rtog .knob{position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:999px;background:linear-gradient(135deg,#1d4ed8,#3b82f6 55%,#60c4ff);box-shadow:0 0 14px #3b82f6aa,inset 0 1px 0 #ffffff55;transition:transform .5s cubic-bezier(.68,-0.45,.27,1.45),background .4s,box-shadow .4s;z-index:-1;overflow:hidden}
+.rtog .knob::after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,#ffffff70 50%,transparent 70%);transform:translateX(-120%)}
+.rtog.flash:not(.off) .knob::after{animation:sweep .8s .25s ease-out}
+.rtog.flash .knob{animation:pop .5s}
+@keyframes sweep{to{transform:translateX(120%)}}
+@keyframes pop{40%{filter:brightness(1.35)}}
+.rtog.off .knob{transform:translateX(100%);background:linear-gradient(135deg,#39463f,#56645c);box-shadow:inset 0 1px 0 #ffffff22}
+.rtog .lab{font-size:14px;font-weight:700;letter-spacing:.3px;transition:color .35s;text-align:center}
+.rtog .lab.l{color:#fff}.rtog .lab.r{color:#7d8f9c}
+.rtog.off .lab.l{color:#7d8f9c}.rtog.off .lab.r{color:#e8ece9}
+.epill{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:0;min-height:44px;padding:3px 14px;border-radius:14px;border:1px solid #3b82f688;background:linear-gradient(180deg,#0f2233,#0b1822);line-height:1.15;text-align:left;transition:opacity .3s,filter .3s;position:relative}
+.epill small{font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:#8fb8d8}
+.epill span{display:flex;gap:6px;align-items:baseline;white-space:nowrap}
+.epill b{font-size:17px;color:#fff}.epill b.cal{font-size:15px;color:#cfe3f2}
+.epill i{font-style:normal;font-size:13px;color:#6fb0ff;font-weight:600}
+.epill.paused{filter:grayscale(1);opacity:.6;border-color:#ffffff33}
+.epill em{position:absolute;top:-8px;right:-6px;font-style:normal;font-size:10px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;background:#56645c;color:#fff;border-radius:6px;padding:1px 6px}
+.hud .unr{background:#1b2a35e6;border:1px solid #6fb0ff66;color:#cfe3f2;font-weight:600}
+.coach .cost{font-size:14px;color:var(--mute);margin:4px 0}.coach .cost b{color:var(--bad)}
+.coach .betnote{background:#0d1f2e;border:1px solid #2b4a63;border-radius:8px;padding:6px 8px;margin-top:8px;font-size:14px;font-weight:500;color:#cfe3f2}.coach .betnote b{color:#6fb0ff}.coach .betnote.ok{border-color:#5fd39a66}
+.ehead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.ehead h2{margin:0;color:var(--gold)}
+.grid2e{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px;margin-top:10px}
+.ecard{background:#0b1d15;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.ecard h2{margin:0 0 4px;font-size:16px;color:var(--ink)}
+.ecard h3{font-size:14px;margin:14px 0 4px;color:var(--mute)}
+.ebig{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.ebig b{font-size:34px;line-height:1.1;color:#fff}.ebig b.cal{font-size:24px;color:#cfe3f2}
+.ebig span{font-size:14px;color:var(--mute)}.ebig strong{color:#6fb0ff}
+.ebar{position:relative;height:16px;margin:16px 0 4px}
+.ebar .track{position:absolute;inset:4px 0;border-radius:6px;background:linear-gradient(90deg,#7a2f35,#4a3a33 45%,#2f4a44 75%,#1f5a8a)}
+.ebar .band{position:absolute;top:2px;bottom:2px;border-radius:6px;background:#6fb0ff33;border:1px solid #6fb0ff66;text-decoration:none}
+.ebar .zero{position:absolute;top:-4px;bottom:-4px;width:2px;background:#fff;transform:translateX(-1px)}
+.ebar .gold{position:absolute;top:-4px;bottom:-4px;width:4px;border-radius:2px;background:var(--gold);transform:translateX(-2px)}
+.ebar .mk{position:absolute;top:50%;width:18px;height:18px;border-radius:50%;background:#3b82f6;border:3px solid #fff;transform:translate(-50%,-50%);box-shadow:0 0 10px #3b82f6}
+.eticks{position:relative;height:16px;font-size:11px;color:var(--mute)}.eticks span{position:absolute;transform:translateX(-50%)}
+.eends{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--mute);flex-wrap:wrap}.eends .gl{color:var(--gold)}
+.spark{display:block;width:100%;height:54px;margin-top:12px;background:#081610;border-radius:8px}
+.leaks{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.leaks li{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#0a1b13;border-radius:8px;padding:6px 8px}
+.leaks li span{display:flex;flex-direction:column;font-weight:600}.leaks small{font-weight:400;color:var(--bad);font-size:13px}
+.ebrk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.ebrk div{background:#0a1b13;border-radius:8px;padding:6px 8px;font-size:13px;color:var(--mute)}
+.ebrk b{display:block;font-size:18px}.ebrk .pos{color:var(--good)}.ebrk .neg{color:var(--bad)}
+#edgeDlg .lead{font-size:17px}
+.gsteps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px 18px}
+.gsteps h3{margin:6px 0 2px;font-size:16px;color:#6fb0ff}.gsteps p{margin:0;color:var(--mute);font-size:15px}.gsteps b{color:var(--ink)}
+@media(max-width:700px){.edgebar{order:3;width:100%;margin:0}.rtog{width:160px}}
+@media(prefers-reduced-motion:reduce){.rtog .knob{transition:none}.rtog.flash .knob,.rtog.flash .knob::after{animation:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1 aria-label="HouseEdge"><s aria-hidden="true">♠</s><em>House<span>Edge</span></em></h1>
+  <div class="edgebar">
+    <button id="ratedTog" class="rtog" role="switch" aria-checked="true" aria-label="Rated play"><span class="knob" aria-hidden="true"></span><span class="lab l">Rated</span><span class="lab r">Unrated</span></button>
+    <button id="edgePill" class="epill"></button>
+  </div>
+  <nav id="nav">
+    <button data-sec="bs" aria-pressed="true">Basic strategy</button>
+    <button data-sec="ct" aria-pressed="false">Counting</button>
+    <button data-sec="st" aria-pressed="false">Stats</button>
+    <button class="tool2" id="chartBtn">Strategy chart</button>
+    <button class="tool2" id="rulesBtn">Game and rules</button>
+  </nav>
+</header>
+<div class="sub" id="sub"></div>
+<main>
+  <section id="vTable" class="stage">
+    <div>
+      <div class="table" id="felt"></div>
+      <div class="bar" id="bar"></div>
+    </div>
+    <aside id="side"></aside>
+  </section>
+  <section id="vStats" hidden>
+    <div class="box" id="edgeBox" style="margin-bottom:14px"></div>
+    <div class="grid2">
+      <div class="box"><h2>Strategy accuracy</h2><div class="bars" id="bars"></div><h2 style="margin-top:16px">Counting</h2><div class="stats" id="cstats"></div></div>
+      <div class="box"><h2>Recent misses</h2><div style="overflow-x:auto"><table class="misses" id="misses"></table></div>
+        <div class="row" style="justify-content:flex-start"><button class="prim" id="drillMiss">Drill my misses</button><button class="ghost" id="resetStats">Reset stats</button></div></div>
+    </div>
+  </section>
+</main>
+
+<div class="dlg" id="chartDlg" role="dialog" aria-modal="true" aria-labelledby="ct"><div class="in wide">
+  <div class="dhead"><h2 id="ct">Strategy chart</h2>
+    <div class="tog" style="margin:0"><button data-ctab="bs" aria-pressed="true">Basic strategy</button><button data-ctab="hilo" aria-pressed="false">Hi-Lo count</button><button data-ctab="dev" aria-pressed="false">Count deviations</button><button class="ghost" id="chartClose">Close</button></div></div>
+  <div id="chartBasic"><p class="note" id="chartRules" style="margin:0"></p>
+    <div class="legend"><i><span style="background:#f4f1e8"></span>H hit</i><i><span style="background:#f1c75a"></span>S stand</i><i><span style="background:#5fd39a"></span>D double, else hit</i><i><span style="background:#2fae8f"></span>Ds double, else stand</i><i><span style="background:#6fb0ff"></span>P split</i><i><span style="background:#ff8a80"></span>Rh / Rs / Rp surrender, else hit / stand / split</i></div>
+    <div class="cols3" id="charts"></div></div>
+  <div id="chartHilo" hidden>
+    <div class="cols3" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:18px 28px">
+      <div><h3>1. Give every card a value</h3>
+        <table class="dv"><thead><tr><th>Cards</th><th>Value</th><th>Why</th></tr></thead><tbody>
+        <tr><td>2, 3, 4, 5, 6</td><td><b>+1</b></td><td>Low cards help the dealer. When they leave the shoe, what remains is better for you.</td></tr>
+        <tr><td>7, 8, 9</td><td><b>0</b></td><td>Neutral: ignore them.</td></tr>
+        <tr><td>10, J, Q, K, A</td><td><b>−1</b></td><td>High cards help you: more blackjacks, better doubles, and more dealer busts.</td></tr></tbody></table>
+        <p class="note">There are 20 low cards, 12 neutral and 20 high in each deck, so a full deck adds up to 0. That's why Deck countdown can tell you the last card.</p></div>
+      <div><h3>2. Keep the running count</h3>
+        <p class="note" style="font-size:15px">Start at 0 when the shoe is shuffled. Add the value of every card you see: every player's cards, the dealer's upcard, and the hole card when it's flipped. Never reset between hands, only when the dealer shuffles.</p>
+        <p class="note" style="font-size:15px">Example: K, 5, 6, 9, A, 3 → −1 +1 +1 0 −1 +1 = <b style="color:var(--gold)">+1</b>.</p>
+        <p class="note" style="font-size:15px">Tip: cancel pairs. A low card and a high card together add 0, so you can skip them and count only what's left over.</p></div>
+      <div><h3>3. Convert to the true count</h3>
+        <p class="note" style="font-size:15px"><b style="color:var(--ink)">True count = running count ÷ decks left in the shoe.</b> Estimate the decks left by looking at the discard tray, to the nearest half deck.</p>
+        <p class="note" style="font-size:15px">Example: a running count of +6 with 3 decks left is a true count of +2. The same +6 with 1.5 decks left is +4, which is much stronger.</p>
+        <p class="note" style="font-size:15px">Your bets and the deviations use the true count, not the running count. In single deck the two are close.</p></div>
+      <div><h3>4. What the count is worth</h3>
+        <p class="note" style="font-size:15px">Each true count point moves the edge about 0.5% toward you. With good rules the house edge off the top is about 0.5%, so you break even near +1 and have the edge from about +2.</p>
+        <table class="dv"><thead><tr><th>True count</th><th>A simple bet ramp (units)</th></tr></thead><tbody>
+        <tr><td>+1 or less</td><td>1 (table minimum)</td></tr><tr><td>+2</td><td>2</td></tr><tr><td>+3</td><td>4</td></tr><tr><td>+4</td><td>6</td></tr><tr><td>+5 or more</td><td>8</td></tr></tbody></table>
+        <p class="note">These are rough figures for a 6-deck game with good rules. Your actual edge depends on the rules and how deep the cut card is.</p></div>
+    </div></div>
+  <div id="chartDev" hidden><p class="note" style="margin:0 0 10px">The Illustrious 18 and the Fab 4 surrenders: the plays where the true count changes the right move. These are the standard multi-deck Hi-Lo indexes; single-deck indexes differ a little. <span id="devRules"></span></p>
+    <div class="cols3" id="devTables"></div></div>
+</div></div>
+
+<div class="dlg" id="rulesDlg" role="dialog" aria-modal="true" aria-labelledby="rt"><div class="in">
+  <h2 id="rt">Game and rules</h2>
+  <p class="note">Pick a standard Las Vegas game, or change any rule below to build your own. The strategy chart, the coach and the drills all follow these rules.</p>
+  <div class="presets" id="presets"></div>
+  <h2 style="font-size:17px">Table rules</h2>
+  <div class="form">
+    <label>Decks<select id="r_decks"><option value="1">1 deck</option><option value="2">2 decks</option><option value="4">4 decks</option><option value="6">6 decks</option><option value="8">8 decks</option></select></label>
+    <label>Dealer on soft 17<select id="r_h17"><option value="0">Stands (S17)</option><option value="1">Hits (H17)</option></select></label>
+    <label>Double after split<select id="r_das"><option value="1">Allowed</option><option value="0">Not allowed</option></select></label>
+    <label>Surrender<select id="r_ls"><option value="1">Late surrender</option><option value="0">None</option></select></label>
+    <label>Double down on<select id="r_dbl"><option value="any">Any two cards</option><option value="9">9, 10, 11 only</option><option value="10">10, 11 only</option></select></label>
+    <label>Blackjack pays<select id="r_bj"><option value="1.5">3 to 2</option><option value="1.2">6 to 5</option><option value="1">1 to 1</option></select></label>
+    <label>Split up to<select id="r_max"><option value="2">2 hands</option><option value="3">3 hands</option><option value="4">4 hands</option></select></label>
+    <label>Cut card (penetration) <output id="penOut"></output><input type="range" id="r_pen" min="50" max="90" step="5"></label>
+  </div>
+  <h2 style="font-size:17px;margin-top:18px">Table options</h2>
+  <div class="form">
+    <label>Chips<select id="t_chips"><option value="1">Play with chips</option><option value="0">No chips</option></select></label>
+    <label>Deal speed<select id="t_speed"><option value="fast">Fast</option><option value="normal">Normal</option><option value="slow">Slow</option></select></label>
+  </div>
+  <div class="row"><button class="ghost" id="rulesCancel">Cancel</button><button class="prim" id="rulesApply">Apply and shuffle</button></div>
+</div></div>
+<div class="dlg" id="edgeDlg" role="dialog" aria-modal="true" aria-labelledby="et"><div class="in">
+  <div class="dhead"><h2 id="et">How Your Edge works</h2><button class="ghost" id="edgeClose">Close</button></div>
+  <p class="lead">Every blackjack game has a built-in house edge. <b>Your Edge</b> shows how much of it you’re giving away, or taking back.</p>
+  <div class="gsteps">
+    <div><h3>What the number means</h3><p>What you’d win or lose per $100 bet, on average, over the long run. <b>−2%</b> means the casino keeps $2 of every $100 you bet. <b>+1%</b> means you take $1 from them.</p></div>
+    <div><h3>How it’s scored</h3><p>We grade every decision, not whether you won the hand. Lucky wins don’t help and bad beats don’t hurt. Each mistake costs exactly what it would cost in a real casino, so costly mistakes drop you more than small ones.</p></div>
+    <div><h3>How to climb</h3><p><b>1. Learn basic strategy.</b> Perfect play brings you up to the gold mark, the best you can do without counting.<br><b>2. Count cards and size your bets.</b> Betting more when the count is high is the only way past zero. Count play grades your bets as well as your plays. Flat betting never lowers you.</p></div>
+    <div><h3>Ranks</h3><p>Tourist → Regular → Sharp → Perfect basic → Advantage player. Ranks are measured against perfect basic strategy for your game, so they’re fair across rule sets.</p></div>
+  </div>
+  <p class="note">Your first 50 hands are calibration. After that, the ± shows how sure the number is, and it narrows as you play. Recent hands count most. Basic strategy is rated in Play and Drill, and counting in Count play. Switch to <b>Unrated</b> to play without your rating changing.</p>
+  <p class="note" id="guideNow"></p>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script id="engine">
+/* ---------- cards & basic strategy engine ---------- */
+const RANKS=['A','2','3','4','5','6','7','8','9','10','J','Q','K'],SUITS=['♠','♥','♦','♣'],UPS=[2,3,4,5,6,7,8,9,10,11];
+const val=r=>r==='A'?11:(r==='10'||r==='J'||r==='Q'||r==='K')?10:+r;
+const hilo=r=>{const v=val(r);return v>=10?-1:v<=6?1:0};
+function total(cs){let t=0,a=0;for(const c of cs){t+=val(c.r);if(c.r==='A')a++}while(t>21&&a){t-=10;a--}return{t,soft:a>0}}
+const inR=(u,a,b)=>u>=a&&u<=b;
+function hardCode(t,u,R){
+  const one=R.decks===1,two=R.decks===2;
+  if(t>=18)return'S';
+  if(t===17)return(R.ls&&R.h17&&u===11)?'Rs':'S';
+  if(t>=13){
+    if(R.ls){
+      if(t===16&&(u===10||u===11||(u===9&&R.decks>=4)))return'R';
+      if(t===15&&((u===10&&R.decks>=2)||(u===11&&R.h17)))return'R';
+    }
+    return u<=6?'S':'H';
+  }
+  if(t===12)return inR(u,4,6)?'S':'H';
+  if(t===11)return(u<=10||one||R.h17)?'D':'H';
+  if(t===10)return u<=9?'D':'H';
+  if(t===9)return inR(u,(one||two)?2:3,6)?'D':'H';
+  if(t===8)return one&&inR(u,5,6)?'D':'H';
+  return'H';
+}
+function softCode(k,u,R){ // soft total = 11 + k
+  const one=R.decks===1;
+  if(k>=9)return'S';
+  if(k===8)return(u===6&&(R.h17||one))?'Ds':'S';
+  if(k===7){if(inR(u,(R.h17&&!one)?2:3,6))return'Ds';if(u<=8)return'S';if(u===11&&one&&!R.h17)return'S';return'H'}
+  if(k===6)return inR(u,one?2:3,6)?'D':'H';
+  if(k>=4)return inR(u,4,6)?'D':'H';
+  if(k===3&&R.decks===2&&R.h17&&u===4)return'D';
+  if(k>=2)return inR(u,one?4:5,6)?'D':'H';
+  return'H';
+}
+function pairCode(p,u,R){ // null = play it as a hard/soft total
+  const one=R.decks===1,das=R.das;
+  if(p===11)return'P';
+  if(p===10||p===5)return null;
+  if(p===9)return(u===7||u>=10)?null:'P';
+  if(p===8)return(R.ls&&R.h17&&u===11&&R.decks>=4)?'Rp':'P';
+  if(p===7){if(u<=7||((one||R.decks===2)&&das&&u===8))return'P';if(one&&u===10)return R.ls?'Rs':'S';if(one&&R.ls&&R.h17&&u===11)return'R';return null}
+  if(p===6)return inR(u,(das||one)?2:3,(one||R.decks===2)&&das?7:6)?'P':null;
+  if(p===4)return das&&inR(u,one?4:5,6)?'P':null;
+  if(p===3)return inR(u,das?2:4,one&&das?8:7)?'P':null;
+  if(p===2)return inR(u,das?2:(one?3:4),7)?'P':null;
+  return null;
+}
+function totalCode(cs,u,R){const{t,soft}=total(cs);if(soft)return t>=21?'S':softCode(t-11,u,R);return hardCode(t,u,R)}
+function baseCode(cs,u,R,canSplit){
+  if(canSplit&&cs.length===2&&val(cs[0].r)===val(cs[1].r)){const pc=pairCode(val(cs[0].r),u,R);if(pc)return pc}
+  return totalCode(cs,u,R);
+}
+function resolve(code,o){
+  switch(code){case'D':return o.D?'D':'H';case'Ds':return o.D?'D':'S';case'R':return o.R?'R':'H';case'Rs':return o.R?'R':'S';case'Rp':return o.R?'R':'P';default:return code}
+}
+function dblTotalOK(cs,R){if(R.dbl==='any')return true;const{t,soft}=total(cs);if(soft)return false;return R.dbl==='9'?inR(t,9,11):inR(t,10,11)}
+const best=(cs,u,R,o)=>resolve(baseCode(cs,u,R,o.P),o);
+
+/* ---------- Hi-Lo deviations: Illustrious 18 + Fab 4 (multi-deck indexes) ---------- */
+const DEVS=[
+ {id:'ins',kind:'ins',u:11,act:'I',cmp:'ge',idx:3,set:'I18'},
+ {id:'16v10',t:16,u:10,act:'S',cmp:'ge',idx:0,set:'I18'},
+ {id:'15v10',t:15,u:10,act:'S',cmp:'ge',idx:4,set:'I18'},
+ {id:'TTv5',kind:'pair',t:20,u:5,act:'P',cmp:'ge',idx:5,set:'I18'},
+ {id:'TTv6',kind:'pair',t:20,u:6,act:'P',cmp:'ge',idx:4,set:'I18'},
+ {id:'10v10',t:10,u:10,act:'D',cmp:'ge',idx:4,set:'I18'},
+ {id:'12v3',t:12,u:3,act:'S',cmp:'ge',idx:2,set:'I18'},
+ {id:'12v2',t:12,u:2,act:'S',cmp:'ge',idx:3,set:'I18'},
+ {id:'11vA',t:11,u:11,act:'D',cmp:'ge',idx:1,set:'I18',h17:null},
+ {id:'9v2',t:9,u:2,act:'D',cmp:'ge',idx:1,set:'I18'},
+ {id:'10vA',t:10,u:11,act:'D',cmp:'ge',idx:4,set:'I18',h17:{idx:3}},
+ {id:'9v7',t:9,u:7,act:'D',cmp:'ge',idx:3,set:'I18'},
+ {id:'16v9',t:16,u:9,act:'S',cmp:'ge',idx:5,set:'I18'},
+ {id:'13v2',t:13,u:2,act:'H',cmp:'lt',idx:-1,set:'I18'},
+ {id:'12v4',t:12,u:4,act:'H',cmp:'lt',idx:0,set:'I18'},
+ {id:'12v5',t:12,u:5,act:'H',cmp:'lt',idx:-2,set:'I18'},
+ {id:'12v6',t:12,u:6,act:'H',cmp:'lt',idx:-1,set:'I18'},
+ {id:'13v3',t:13,u:3,act:'H',cmp:'lt',idx:-2,set:'I18'},
+ {id:'s14v10',t:14,u:10,act:'R',cmp:'ge',idx:3,sur:1,set:'Fab 4'},
+ {id:'s15v10',t:15,u:10,act:'H',cmp:'lt',idx:0,sur:1,set:'Fab 4',note:1},
+ {id:'s15v9',t:15,u:9,act:'R',cmp:'ge',idx:2,sur:1,set:'Fab 4'},
+ {id:'s15vA',t:15,u:11,act:'R',cmp:'ge',idx:1,sur:1,set:'Fab 4',h17:{act:'H',cmp:'lt',idx:-1,note:1}},
+];
+function devRule(e,R){if(R.h17&&'h17'in e){if(e.h17===null)return null;return{...e,...e.h17}}return e}
+const devMet=(e,tc)=>e.cmp==='ge'?tc>=e.idx:tc<e.idx;
+function devBest(cs,u,R,o,tc){
+  const base=best(cs,u,R,o),{t,soft}=total(cs),out=(a,e)=>({a,base,dev:a!==base?e:null});
+  if(soft)return out(base);
+  const list=DEVS.map(e=>devRule(e,R)).filter(e=>e&&e.u===u&&e.kind!=='ins');
+  if(o.P&&val(cs[0].r)===10){const e=list.find(e=>e.kind==='pair');if(e&&devMet(e,tc))return out('P',e)}
+  if(o.P&&base==='P')return out(base);
+  if(o.R)for(const e of list.filter(e=>e.sur&&e.t===t))if(devMet(e,tc))return out(e.act,e);
+  if(base==='R')return out(base);
+  for(const e of list.filter(e=>!e.sur&&e.kind!=='pair'&&e.t===t)){if(!devMet(e,tc))continue;if(e.act==='D'&&!o.D)continue;return out(e.act,e)}
+  return out(base);
+}
+</script>
+<script id="edgesim">
+/* ---------- Your Edge: EV calculator and shoe simulator (uses the engine above) ---------- */
+const EV_TC_MIN=-3,EV_TC_MAX=7,EV_K=EV_TC_MAX-EV_TC_MIN+1; // true count buckets: floor(tc), clamped
+const tcBucket=tc=>Math.min(EV_TC_MAX,Math.max(EV_TC_MIN,Math.floor(tc+1e-9)))-EV_TC_MIN;
+const rulesKey=r=>[r.decks,r.h17?1:0,r.das?1:0,r.ls?1:0,r.dbl,r.bj,r.pen,r.max].join('|');
+
+/* card probabilities by value 2..11 (10 = all tens). tc shifts the deck the way a Hi-Lo true count does:
+   low cards (2-6) become rarer and tens/aces more common, keeping 52 cards a deck. */
+function evProbs(tc){
+  const p=new Float64Array(12),d=(tc||0)/10;
+  for(let v=2;v<=11;v++){let n=v===10?16:4;if(v<=6)n-=d;else if(v===10)n+=4*d;else if(v===11)n+=d;p[v]=Math.max(0.01,n)/52}
+  let s=0;for(let v=2;v<=11;v++)s+=p[v];for(let v=2;v<=11;v++)p[v]/=s;
+  return p;
+}
+const addC=(t,soft,v)=>{t+=v;if(v===11)soft++;while(t>21&&soft){t-=10;soft--}return[t,soft]};
+/* dealer's final total (17..21, 22 = bust) given the upcard and that the dealer has no blackjack */
+function evDealer(p,u,h17){
+  const memo=new Map();
+  function go(t,soft){
+    const k=t*4+(soft?1:0);if(memo.has(k))return memo.get(k);
+    let out;
+    if(t>21){out=new Float64Array(23);out[22]=1}
+    else if(t>17||(t===17&&!(soft&&h17))){out=new Float64Array(23);out[t]=1}
+    else{out=new Float64Array(23);for(let v=2;v<=11;v++){const[nt,ns]=addC(t,soft,v);const r=go(nt,ns>0);for(let i=17;i<=22;i++)out[i]+=p[v]*r[i]}}
+    memo.set(k,out);return out;
+  }
+  const out=new Float64Array(23);let tot=0;
+  for(let v=2;v<=11;v++){
+    if((u===11&&v===10)||(u===10&&v===11))continue;
+    const[t,s]=addC(u,u===11?1:0,v);const r=go(t,s>0);tot+=p[v];
+    for(let i=17;i<=22;i++)out[i]+=p[v]*r[i];
+  }
+  for(let i=17;i<=22;i++)out[i]/=tot;
+  return out;
+}
+const EVC=new Map();
+/* expected values (in initial bets) of each action, infinite deck, for a rule set, true count and upcard */
+function evTable(R,tc,u){
+  const key=rulesKey(R)+'#'+tc+'#'+u;let T=EVC.get(key);if(T)return T;
+  const p=evProbs(tc),d=evDealer(p,u,R.h17);
+  const stand=new Float64Array(23);
+  for(let t=4;t<=21;t++){let e=d[22];for(let x=17;x<=21;x++)e+=x<t?d[x]:x>t?-d[x]:0;stand[t]=e}
+  const hs=new Map();
+  function best(t,soft){ // optimal hit/stand value
+    if(t>21)return-1;const k=t*4+(soft?1:0);if(hs.has(k))return hs.get(k);
+    const v=Math.max(stand[t],hit(t,soft));hs.set(k,v);return v;
+  }
+  function hit(t,soft){let e=0;for(let v=2;v<=11;v++){const[nt,ns]=addC(t,soft?1:0,v);e+=p[v]*(nt>21?-1:best(nt,ns>0))}return e}
+  function dbl(t,soft){let e=0;for(let v=2;v<=11;v++){const[nt]=addC(t,soft?1:0,v);e+=p[v]*(nt>21?-2:2*stand[nt])}return e}
+  const dblOK=(t,soft)=>R.dbl==='any'||(!soft&&(R.dbl==='9'?t>=9&&t<=11:t>=10&&t<=11));
+  function split(v){
+    let e=0;
+    for(let c=2;c<=11;c++){
+      const[t,s]=addC(v,v===11?1:0,c);
+      if(v===11){e+=p[c]*stand[t];continue}
+      let b=best(t,s>0);if(R.das&&dblOK(t,s>0))b=Math.max(b,dbl(t,s>0));
+      e+=p[c]*b;
+    }
+    return 2*e;
+  }
+  T={stand,hit,dbl,split,p,ins:0.5*(3*p[10]-1)};EVC.set(key,T);
+  return T;
+}
+/* value of one action on this hand */
+function evAction(R,tc,cs,u,a){
+  const T=evTable(R,tc,u),{t,soft}=total(cs);
+  if(a==='S')return T.stand[t];
+  if(a==='H')return T.hit(t,soft);
+  if(a==='D')return T.dbl(t,soft);
+  if(a==='R')return-0.5;
+  if(a==='P')return T.split(val(cs[0].r));
+  return 0;
+}
+/* what an action costs compared with the reference play (never negative) */
+function evCost(R,tc,cs,u,ref,chose){
+  if(ref===chose)return 0;
+  return Math.max(0,evAction(R,tc,cs,u,ref)-evAction(R,tc,cs,u,chose));
+}
+/* spot id shared by the simulator and the rating: kind, total, upcard, can double, can surrender */
+function spotId(cs,u,o){
+  const{t,soft}=total(cs);let kind,k;
+  if(o.P&&cs.length===2&&val(cs[0].r)===val(cs[1].r)){kind=2;k=val(cs[0].r)}else if(soft){kind=1;k=t}else{kind=0;k=t}
+  return((((kind*32+k)*12+u)*2+(o.D?1:0))*2+(o.R?1:0));
+}
+function spotFromId(id){const r=id&1;id>>=1;const d=id&1;id>>=1;const u=id%12;id=(id-u)/12;const k=id%32;const kind=(id-k)/32;return{kind,k,u,D:!!d,R:!!r}}
+function spotCards(s){ // a representative hand for a spot
+  const C=r=>({r});
+  if(s.kind===2)return s.k===11?[C('A'),C('A')]:[C(String(s.k)),C(String(s.k))];
+  if(s.kind===1)return s.k===21?[C('A'),C('10')]:s.k-11<=10?[C('A'),C(String(s.k-11))]:[C('A'),C('5'),C(String(s.k-16))];
+  const t=s.k;for(let a=2;a<=10;a++){const b=t-a;if(b>a&&b<=10)return[C(String(a)),C(String(b))]}
+  if(t<=10)return[C('2'),C(String(t-2))];
+  return[C('10'),C('6'),C(String(t-16))];
+}
+const spotLabel=s=>(s.kind===2?'Pair of '+(s.k===11?'aces':s.k===10?'tens':s.k+'s'):s.kind===1?'Soft '+s.k:'Hard '+s.k)+' vs '+(s.u===11?'A':s.u);
+
+/* shoe simulator: one seat, flat bet. dev = play the count deviations and insurance at +3.
+   acc gathers: rounds, net, net and rounds by true count bucket, and decision counts by spot (basic strategy only). */
+function newAcc(){return{n:0,net:0,tcN:new Float64Array(EV_K),tcNet:new Float64Array(EV_K),spot:new Float64Array(4608)}}
+function simRun(R,rounds,dev,acc,S){
+  const CARDS=RANKS.map(r=>({r})),nd=R.decks;
+  if(!S.shoe){S.shoe=new Int8Array(52*nd);for(let i=0;i<S.shoe.length;i++)S.shoe[i]=i%13;S.pos=1e9}
+  const shoe=S.shoe,L=shoe.length,cut=Math.floor(L*R.pen/100);
+  const HL=CARDS.map(c=>hilo(c.r));
+  const draw=()=>{const i=shoe[S.pos++];S.rc+=HL[i];return CARDS[i]};
+  const left=()=>Math.max(0.5,Math.round((L-S.pos)/26)/2);
+  for(let n=0;n<rounds;n++){
+    if(S.pos>=cut){for(let i=L-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const x=shoe[i];shoe[i]=shoe[j];shoe[j]=x}S.pos=0;S.rc=0}
+    const k=tcBucket(S.rc/left());
+    const p1=draw(),up=draw(),p2=draw();const hi=shoe[S.pos++];const hole=CARDS[hi];
+    const u=val(up.r);let net=0;
+    const dBJ=total([up,hole]).t===21,pBJ=total([p1,p2]).t===21;
+    if(dev&&u===11&&!pBJ&&S.rc/left()>=3)net+=dBJ?1:-0.5;
+    if(dBJ){if(!pBJ)net-=1}
+    else if(pBJ)net+=R.bj;
+    else{
+      const hands=[{cs:[p1,p2],bet:1,split:false,sa:false,done:false,surr:false}];
+      for(let j=0;j<hands.length;j++){
+        const h=hands[j];
+        if(h.cs.length===1){h.cs.push(draw());if(h.sa||total(h.cs).t===21){h.done=true;continue}}
+        while(!h.done){
+          const two=h.cs.length===2,pair=two&&val(h.cs[0].r)===val(h.cs[1].r),aces=pair&&h.cs[0].r==='A';
+          const o={H:true,S:true,D:two&&!h.sa&&(!h.split||R.das)&&dblTotalOK(h.cs,R),P:pair&&hands.length<R.max&&!(aces&&h.split),R:two&&R.ls&&!h.split&&hands.length===1};
+          const a=dev?devBest(h.cs,u,R,o,S.rc/left()).a:best(h.cs,u,R,o);
+          if(!dev)acc.spot[spotId(h.cs,u,o)]++;
+          if(a==='H'){h.cs.push(draw());if(total(h.cs).t>=21)h.done=true}
+          else if(a==='S')h.done=true;
+          else if(a==='D'){h.bet*=2;h.cs.push(draw());h.done=true}
+          else if(a==='R'){h.surr=true;h.done=true}
+          else if(a==='P'){const nh={cs:[h.cs.pop()],bet:h.bet,split:true,sa:aces,done:false,surr:false};h.split=true;h.sa=aces;hands.splice(j+1,0,nh);h.cs.push(draw());if(aces||total(h.cs).t===21)h.done=true}
+        }
+      }
+      S.rc+=HL[hi];
+      const dc=[up,hole];
+      if(hands.some(h=>!h.surr&&total(h.cs).t<=21)){for(;;){const{t,soft}=total(dc);if(t<17||(t===17&&soft&&R.h17))dc.push(draw());else break}}
+      const d=total(dc).t;
+      for(const h of hands){const t=total(h.cs).t;if(h.surr)net-=h.bet/2;else if(t>21)net-=h.bet;else if(d>21||t>d)net+=h.bet;else if(t<d)net-=h.bet}
+    }
+    if(dBJ||pBJ)S.rc+=HL[hi];
+    acc.n++;acc.net+=net;acc.tcN[k]++;acc.tcNet[k]+=net;
+  }
+}
+/* summarize a basic strategy run and a deviations run into the table the rating uses */
+function edgeSummary(bs,dv){
+  const spots={};for(let i=0;i<4608;i++)if(bs.spot[i])spots[i]=+(bs.spot[i]/bs.n).toPrecision(4);
+  const r4=x=>+x.toFixed(5);
+  return{base:r4(bs.net/bs.n),n:bs.n,
+    F:Array.from(bs.tcN,x=>r4(x/bs.n)),
+    eBS:Array.from(bs.tcN,(x,i)=>x?r4(bs.tcNet[i]/x):0),
+    eDev:Array.from(dv.tcN,(x,i)=>x?r4(dv.tcNet[i]/x):0),
+    devBase:r4(dv.net/dv.n),spots};
+}
+
+/* ---------- rating models (pure: the app and the tests share them) ---------- */
+const RT={BANDK:2.5,LAM_BS:1-1/1500,LAM_CT:1-1/2000,W:2,BETA:40,CAL:50,INS:4607,NOFF:0.015};
+const newBS=()=>({spots:{},N:0,E:0,hands:0,hist:[]});
+const newCT=()=>({H:Array(EV_K).fill(0),B:Array(EV_K).fill(0),Bq:Array(EV_K).fill(0),C:Array(EV_K).fill(0),G:Array(EV_K).fill(0),X:Array(EV_K).fill(0),X2:Array(EV_K).fill(0),hands:0,hist:[]});
+const MWC=new Map();
+/* cost of the cheapest wrong play in a spot: what a typical slip there costs */
+function spotMwc(R,id){
+  const key=rulesKey(R)+'/'+id;if(MWC.has(key))return MWC.get(key);
+  let v;
+  if(id===RT.INS)v=Math.max(0,-evTable(R,0,11).ins);
+  else{const s=spotFromId(id),cs=spotCards(s),o={H:true,S:true,D:s.D,P:s.kind===2,R:s.R},ref=best(cs,s.u,R,o);
+    const acts=['H','S'].concat(o.D?['D']:[],o.P?['P']:[],o.R?['R']:[]).filter(a=>a!==ref);
+    v=Math.min(...acts.map(a=>evCost(R,0,cs,s.u,ref,a)))}
+  MWC.set(key,v);return v;
+}
+const edgeSpots=ed=>{if(!ed.spots[RT.INS])ed.spots[RT.INS]=1/13;return ed.spots};
+function bsUpdate(B,id,cost,err,mw){
+  const l=RT.LAM_BS;for(const k in B.spots){const s=B.spots[k];s[0]*=l;s[1]*=l;s[2]*=l}
+  B.N=B.N*l+1;B.E=B.E*l+(err?1:0);B.M=(B.M||0)*l+(mw||0);B.L=(B.L||0)*l+cost;
+  const s=B.spots[id]||(B.spots[id]=[0,0,0]);s[0]++;s[1]+=cost;s[2]+=cost*cost;
+}
+/* basic strategy rating: perfect edge minus what your mistakes cost per hand, each spot weighted by how often it comes up */
+function bsRate(B,ed,R){
+  const sp=edgeSpots(ed),P=ed.base*100;
+  let sfm=0;for(const id in sp)sfm+=sp[id]*spotMwc(R,+id);
+  let sf=0;for(const id in sp)sf+=sp[id];
+  const mbar=sfm/sf,r0=RT.NOFF/Math.max(sfm,1e-6),rh=((B.L||0)+r0*RT.BETA*mbar)/((B.M||0)+RT.BETA*mbar);
+  let loss=0,vr=0;const leaks=[];
+  for(const id in sp){
+    const f=sp[id],s=B.spots[id]||[0,0,0],mw=spotMwc(R,+id),n=s[0]+RT.W;
+    const m=(s[1]+RT.W*rh*mw)/n,m2=(s[2]+RT.W*rh*mw*mw)/n;
+    loss+=f*m;vr+=f*f*Math.max(m2-m*m,rh*mw*mw*0.5)/n;
+    if(s[1]>1e-4)leaks.push({id:+id,edge:f*m*100,per:s[1]/Math.max(s[0],1e-9)});
+  }
+  leaks.sort((a,b)=>b.edge-a.edge);
+  return{P,v:P-loss*100,band:RT.BANDK*Math.sqrt(vr)*100,hands:B.hands,cal:B.hands<RT.CAL,leaks:leaks.slice(0,3),est:!!ed.estimating};
+}
+function ctUpdate(C,k,b,cost,gain){
+  const l=RT.LAM_CT;for(const a of [C.H,C.B,C.Bq,C.C,C.G,C.X,C.X2])for(let i=0;i<a.length;i++)a[i]*=l;
+  const x=cost-gain;C.H[k]++;C.B[k]+=b;C.Bq[k]+=b*b;C.C[k]+=b*cost;C.G[k]+=b*gain;C.X[k]+=x;C.X2[k]+=x*x;C.hands++;
+}
+/* counting rating: your bet at each true count (estimated from your play) times the edge there,
+   plus what correct deviations earned, minus misplays; weighted by how often each count comes up */
+function ctRate(C,ed,bsv){
+  const P=ed.base*100,sum=a=>a.reduce((x,y)=>x+y,0),SH=sum(C.H),SB=sum(C.B),SC=sum(C.C);
+  const bbar=SH>0.5?SB/SH:1,m0=Math.max(0,(P-bsv)/100),mbar=(SC+30*bbar*m0)/(SB+30*bbar);
+  let num=0,den=0,spread=0,gain=0,cost=0;const T=[];
+  for(let k=0;k<EV_K;k++){
+    const bh=(C.B[k]+bbar)/(C.H[k]+1),mk=(C.C[k]+5*bbar*mbar)/(C.B[k]+5*bbar),gk=C.G[k]/(C.B[k]+5*bbar),w=ed.F[k]*bh;
+    num+=w*(ed.eBS[k]+gk-mk);den+=w;spread+=w*ed.eBS[k];gain+=w*gk;cost+=w*mk;T.push({k,bh,mk,gk});
+  }
+  const v=num/den;let vr=0;
+  for(const t of T){
+    const H=C.H[t.k],xm=H?C.X[t.k]/H:0,xv=H?Math.max(0,C.X2[t.k]/H-xm*xm):0,bm=H?C.B[t.k]/H:bbar,bv=H?Math.max(0,C.Bq[t.k]/H-bm*bm):0,wf=ed.F[t.k]/den;
+    vr+=wf*wf*(t.bh*t.bh*(xv+0.0004)/(H+3)+Math.pow(ed.eBS[t.k]+t.gk-t.mk-v,2)*(bv+0.1*bbar*bbar)/(H+3));
+  }
+  return{P,v:v*100,band:2*Math.sqrt(vr)*100,hands:C.hands,cal:C.hands<RT.CAL,spread:spread/den*100-P,gain:gain/den*100,cost:cost/den*100,est:!!ed.estimating};
+}
+</script>
+<script id="edgedata">
+/* simulated with this app's own engine: 40 million rounds per preset, one seat, flat bet (base, F, eBS, spots) and with the count deviations (eDev, devBase) */
+const EDGE_DATA={"6|0|1|1|any|1.5|75|4":{"base":-0.00346,"n":40000000,"F":[0.14105,0.12647,0.20112,0.25594,0.11342,0.07453,0.0352,0.02468,0.01121,0.0081,0.00828],"eBS":[-0.02588,-0.01177,-0.00642,-0.00081,0.00491,0.00944,0.01654,0.02138,0.02608,0.02845,0.03408],"eDev":[-0.0243,-0.01085,-0.00649,-0.00061,0.00486,0.01261,0.01796,0.02396,0.03017,0.03412,0.04934],"devBase":-0.00248,"spots":{"202":1.45e-06,"206":1.775e-06,"210":2.2e-06,"214":1.6e-06,"218":1.875e-06,"222":1.9e-06,"250":0.0001494,"251":0.0008917,"254":0.0001503,"255":0.0008808,"258":0.0001591,"259":0.0009233,"262":0.0001603,"263":0.0009238,"266":0.00016,"267":0.0009155,"270":0.0001593,"271":0.0009163,"275":0.0009253,"279":0.0009303,"283":0.003396,"287":0.0006381,"296":7.5e-08,"298":7.187e-05,"299":0.0008852,"300":5e-08,"302":8.225e-05,"303":0.0009328,"304":1e-07,"306":7.648e-05,"307":0.0008818,"308":1e-07,"310":0.0001639,"311":0.000922,"312":1e-07,"314":0.0001623,"315":0.0009203,"316":7.5e-08,"318":8.38e-05,"319":0.0009266,"320":3.065e-05,"323":0.0009232,"324":3.238e-05,"327":0.0009219,"328":0.0001156,"331":0.003394,"332":2.233e-05,"335":0.000636,"344":7.373e-05,"346":0.0001535,"347":0.001803,"348":7.677e-05,"350":0.0001516,"351":0.001808,"352":8.225e-05,"354":0.0001565,"355":0.001809,"356":8.085e-05,"358":0.0002406,"359":0.0018,"360":8.075e-05,"362":0.0002376,"363":0.001843,"364":7.847e-05,"366":0.0001589,"367":0.001847,"368":0.000105,"371":0.001842,"372":0.0001046,"375":0.001844,"376":0.0003762,"379":0.006801,"380":7.242e-05,"383":0.00128,"392":0.0001476,"394":0.0002292,"395":0.001818,"396":0.0001485,"398":0.0002329,"399":0.0018,"400":0.0001553,"402":0.0002396,"403":0.001843,"404":0.0001598,"406":0.0002428,"407":0.001805,"408":0.0001597,"410":0.0002327,"411":0.001804,"412":0.0001551,"414":0.0001623,"415":0.001847,"416":0.00021,"419":0.001845,"420":0.0002044,"423":0.001839,"424":0.0007648,"427":0.00678,"428":0.0001471,"431":0.001271,"440":0.0003035,"442":0.000309,"443":0.002744,"444":0.0003116,"446":0.0003096,"447":0.00274,"448":0.0003087,"450":0.0003194,"451":0.002709,"452":0.0003335,"454":0.0003918,"455":0.002723,"456":0.0003306,"458":0.0003821,"459":0.002734,"460":0.0003198,"462":0.0002306,"463":0.002725,"464":0.0003609,"467":0.002768,"468":0.0003587,"471":0.00274,"472":0.001333,"475":0.01015,"476":0.0002464,"479":0.001906,"488":0.0004996,"490":0.0003832,"491":0.002732,"492":0.0005042,"494":0.0003889,"495":0.002738,"496":0.0005059,"498":0.0003943,"499":0.002725,"500":0.0004911,"502":0.0004787,"503":0.002772,"504":0.0004957,"506":0.0004737,"507":0.002717,"508":0.0005163,"510":0.0003063,"511":0.002721,"512":0.0005451,"514":7.54e-05,"515":0.002712,"516":0.0005502,"518":8.155e-05,"519":0.002752,"520":0.002027,"522":0.0002934,"523":0.0102,"524":0.000382,"526":5.283e-05,"527":0.001916,"536":0.0007593,"538":0.0004672,"539":0.003662,"540":0.0005282,"542":0.0004722,"543":0.003658,"544":0.0005305,"546":0.0004769,"547":0.003652,"548":0.0005192,"550":0.0005504,"551":0.003646,"552":0.0005206,"554":0.0005507,"555":0.003633,"556":0.0007711,"558":0.0003131,"559":0.003632,"560":0.0007935,"562":0.000149,"563":0.003632,"564":0.0007964,"566":0.0001491,"567":0.003647,"568":0.002923,"570":0.000291,"571":0.0136,"572":0.0005477,"574":5.445e-05,"575":0.002537,"584":0.0013,"586":0.0006161,"587":0.006306,"588":0.0009877,"590":0.000635,"591":0.006406,"592":0.0008297,"594":0.0006387,"595":0.006423,"596":0.0006094,"598":0.0007171,"599":0.006394,"600":0.0006161,"602":0.0007092,"603":0.00645,"604":0.001304,"606":0.0005564,"607":0.006403,"608":0.001329,"610":0.0001476,"611":0.006414,"612":0.001448,"614":0.0001468,"615":0.006399,"616":0.006274,"618":0.0002869,"619":0.02361,"620":0.001342,"622":5.28e-05,"623":0.00449,"632":0.002158,"634":0.0006372,"635":0.006451,"636":0.001837,"638":0.0006111,"639":0.006314,"640":0.001071,"642":0.000631,"643":0.006413,"644":0.0005979,"646":0.0007122,"647":0.006384,"648":0.0006098,"650":0.0006999,"651":0.006392,"652":0.002217,"654":0.0004758,"655":0.006401,"656":0.00218,"658":0.0001518,"659":0.006393,"660":0.002298,"662":0.0001504,"663":0.006404,"664":0.009495,"666":0.0002924,"667":0.02358,"668":0.001948,"670":5.512e-05,"671":0.004456,"680":0.002088,"682":0.0002401,"683":0.005534,"684":0.001763,"686":0.0002427,"687":0.005527,"688":0.001009,"690":0.0002402,"691":0.005351,"692":0.0006174,"694":0.000559,"695":0.005472,"696":0.0006151,"698":0.0005477,"699":0.005487,"700":0.002835,"702":7.868e-05,"703":0.005513,"704":0.0029,"706":0.0001516,"707":0.005478,"708":0.003026,"710":0.0001485,"711":0.005472,"712":0.01219,"714":0.0002952,"715":0.0202,"716":0.002473,"718":5.278e-05,"719":0.003813,"728":0.002285,"730":0.000315,"731":0.005515,"732":0.001921,"734":0.0003163,"735":0.005539,"736":0.0009654,"738":0.0003183,"739":0.005513,"740":0.000878,"742":0.0003177,"743":0.005364,"744":0.0008726,"746":0.0003016,"747":0.005473,"748":0.003669,"750":0.0001493,"751":0.005476,"752":0.003625,"754":0.0001537,"755":0.005472,"756":0.003733,"758":0.0001485,"759":0.005486,"760":0.01496,"762":0.0002878,"763":0.02015,"764":0.003034,"766":5.498e-05,"767":0.003812,"776":0.002137,"778":0.0004741,"779":0.004607,"780":0.001819,"782":0.0004787,"783":0.004606,"784":0.0008645,"786":0.000472,"787":0.004605,"788":0.0008194,"790":0.0004769,"791":0.00459,"792":0.0008123,"794":0.0004469,"795":0.004427,"796":0.004234,"798":7.455e-05,"799":0.004553,"800":0.004303,"802":7.95e-05,"803":0.004586,"804":0.004468,"806":7.365e-05,"807":0.004551,"808":0.01605,"810":6.875e-06,"811":0.01679,"812":0.003542,"814":8.75e-07,"815":0.003189,"824":0.002255,"826":0.0004763,"827":0.004614,"828":0.001681,"830":0.0004698,"831":0.00461,"832":0.001019,"834":0.0004791,"835":0.004591,"836":0.0009582,"838":0.0004798,"839":0.004588,"840":0.0009748,"842":0.000473,"843":0.004603,"844":0.00504,"846":0.0003726,"847":0.004432,"848":0.004985,"850":0.0001493,"851":0.004564,"852":0.00477,"854":0.0001478,"855":0.004523,"856":0.01718,"858":0.0002906,"859":0.0168,"860":0.003793,"862":5.445e-05,"863":0.003181,"872":0.001824,"874":0.0003235,"875":0.003665,"876":0.001535,"878":0.0003163,"879":0.003673,"880":0.0009276,"882":0.0003188,"883":0.003657,"884":0.0007911,"886":0.0003124,"887":0.00368,"888":0.0007845,"890":0.000325,"891":0.003668,"892":0.004586,"894":0.0003151,"895":0.003662,"896":0.004531,"898":0.0002933,"899":0.003505,"900":0.004686,"902":0.0003162,"903":0.003673,"904":0.01679,"906":0.001153,"907":0.01337,"908":0.003727,"910":0.0002189,"911":0.002546,"920":0.001769,"922":0.0003152,"923":0.003677,"924":0.0007991,"926":0.000312,"927":0.003681,"928":0.000178,"930":0.000325,"931":0.003674,"932":0.0001822,"934":0.000317,"935":0.003679,"936":0.0001827,"938":0.0003105,"939":0.003669,"940":0.004522,"943":0.003672,"944":0.004477,"946":0.0003124,"947":0.003653,"948":0.004169,"950":0.0002866,"951":0.003523,"952":0.01492,"955":0.01335,"956":0.003412,"959":0.002533,"968":0.0008547,"972":0.000819,"976":0.0002031,"980":0.0001937,"984":0.0001938,"988":0.003627,"992":0.003599,"996":0.003338,"1000":0.01466,"1004":0.003344,"2170":7.055e-05,"2171":0.000877,"2174":7.96e-05,"2175":0.0009197,"2178":7.792e-05,"2179":0.0009225,"2182":7.758e-05,"2183":0.000923,"2186":7.907e-05,"2187":0.0009224,"2190":7.935e-05,"2191":0.0009218,"2195":0.0009162,"2199":0.0009213,"2203":0.003406,"2207":0.0006117,"2216":6.815e-05,"2218":7.975e-05,"2219":0.0009202,"2220":7.512e-05,"2222":7.473e-05,"2223":0.0008763,"2224":7.598e-05,"2226":7.847e-05,"2227":0.0009249,"2230":8.378e-05,"2231":0.0009211,"2234":7.67e-05,"2235":0.000917,"2236":7.32e-05,"2238":8.043e-05,"2239":0.0009132,"2240":6.845e-05,"2243":0.0009154,"2244":6.967e-05,"2247":0.0009256,"2248":0.0002525,"2251":0.0034,"2252":4.328e-05,"2255":0.0006087,"2264":0.0001457,"2267":0.0009132,"2268":0.0001533,"2271":0.0009234,"2272":0.0001547,"2275":0.000884,"2276":7.5e-08,"2278":8.062e-05,"2279":0.0009218,"2280":1.5e-07,"2282":8.117e-05,"2283":0.000925,"2284":0.0001522,"2287":0.0009209,"2288":0.0001728,"2291":0.000925,"2292":0.0001749,"2295":0.0009133,"2296":0.0006488,"2299":0.003404,"2300":0.0001152,"2303":0.000617,"2312":0.0003113,"2315":0.0009111,"2316":0.000313,"2319":0.0009255,"2320":0.0002552,"2323":0.0009255,"2324":8.325e-05,"2327":0.0008835,"2328":8.297e-05,"2331":0.0009183,"2332":0.0003174,"2335":0.0009181,"2336":0.0002994,"2339":0.0009189,"2340":0.0003078,"2343":0.0009285,"2344":0.001111,"2347":0.003409,"2348":0.0002017,"2351":0.000607,"2360":0.0003992,"2362":7.768e-05,"2363":0.0009216,"2364":0.0004007,"2366":7.965e-05,"2367":0.0009201,"2368":0.0002575,"2370":7.79e-05,"2371":0.0009285,"2372":8.993e-05,"2374":8.125e-05,"2375":0.0009195,"2376":9.07e-05,"2378":7.098e-05,"2379":0.0008798,"2380":0.0004131,"2383":0.0009195,"2384":0.0004244,"2387":0.000921,"2388":0.0004309,"2391":0.0009178,"2392":0.001585,"2395":0.003383,"2396":0.0002813,"2399":0.0006075,"2408":0.0005904,"2410":8.067e-05,"2411":0.0009218,"2412":0.0005175,"2414":7.928e-05,"2415":0.0009197,"2416":0.0003688,"2418":8.005e-05,"2419":0.0009181,"2420":0.0001766,"2422":7.96e-05,"2423":0.0009084,"2424":0.0001809,"2426":8.33e-05,"2427":0.0009046,"2428":0.0005973,"2430":7.395e-05,"2431":0.0008819,"2432":0.0005801,"2435":0.000922,"2436":0.0005831,"2439":0.0009104,"2440":0.002148,"2443":0.003398,"2444":0.0003814,"2447":0.0006071,"2456":0.0006356,"2458":7.865e-05,"2459":0.0009254,"2460":0.0005723,"2462":7.9e-05,"2463":0.0009225,"2464":0.0004161,"2466":7.695e-05,"2467":0.0009158,"2468":0.0001866,"2470":8.057e-05,"2471":0.000917,"2472":0.0001841,"2474":7.89e-05,"2475":0.0009187,"2476":0.0006481,"2478":7.787e-05,"2479":0.0009207,"2480":0.0006236,"2482":7.132e-05,"2483":0.0008759,"2484":0.0007354,"2486":8e-05,"2487":0.0009253,"2488":0.002717,"2490":0.0002957,"2491":0.003401,"2492":0.0004818,"2494":5.143e-05,"2495":0.0006074,"2504":0.0007053,"2506":7.782e-05,"2507":0.000918,"2508":0.0003905,"2510":7.758e-05,"2511":0.0009268,"2512":0.0002367,"2514":8.245e-05,"2515":0.0009248,"2516":3.768e-05,"2518":8.088e-05,"2519":0.0009155,"2520":3.957e-05,"2522":8.24e-05,"2523":0.0009183,"2524":0.0006963,"2527":0.000922,"2528":0.0006746,"2530":7.737e-05,"2531":0.0009134,"2532":0.0007858,"2534":6.978e-05,"2535":0.000879,"2536":0.002921,"2539":0.003385,"2540":0.0005187,"2543":0.0006123,"3178":6.347e-05,"3179":0.0004032,"3182":7.083e-05,"3183":0.0004478,"3186":7.163e-05,"3187":0.0004429,"3190":7.108e-05,"3191":0.000443,"3194":7.022e-05,"3195":0.0004414,"3198":7.165e-05,"3199":0.0004452,"3203":0.0004402,"3207":0.0004479,"3211":0.001628,"3215":0.000301,"3226":7.218e-05,"3227":0.0004482,"3230":6.16e-05,"3231":0.0004095,"3234":6.955e-05,"3235":0.0004422,"3238":7.2e-05,"3239":0.0004465,"3242":7.01e-05,"3243":0.000439,"3246":7e-05,"3247":0.0004416,"3251":0.0004421,"3255":0.0004393,"3259":0.001618,"3263":0.0003074,"3275":0.0004379,"3279":0.0004476,"3283":0.0004075,"3286":7.05e-05,"3287":0.0004442,"3290":7.19e-05,"3291":0.0004407,"3295":0.0004434,"3299":0.0004403,"3303":0.0004398,"3307":0.001628,"3311":0.0003057,"3323":0.0004401,"3327":0.0004421,"3331":0.000443,"3335":0.0003962,"3339":0.0004381,"3343":0.0004412,"3347":0.0004393,"3351":0.0004436,"3355":0.001618,"3359":0.0002986,"3370":6.957e-05,"3371":0.0004356,"3374":7.222e-05,"3375":0.0004441,"3378":6.868e-05,"3379":0.0004373,"3382":7.072e-05,"3383":0.0004421,"3386":6.248e-05,"3387":0.000405,"3391":0.0004364,"3395":0.0004392,"3399":0.0004418,"3403":0.00163,"3407":0.0003083,"3418":6.97e-05,"3419":0.0004415,"3422":7.163e-05,"3423":0.0004371,"3426":7.14e-05,"3427":0.0004411,"3430":7.148e-05,"3431":0.0004414,"3434":6.82e-05,"3435":0.000438,"3438":6.308e-05,"3439":0.0004074,"3443":0.0004406,"3447":0.000443,"3451":0.001627,"3455":0.0003088,"3466":7.112e-05,"3467":0.0004423,"3470":7.005e-05,"3471":0.0004373,"3474":6.925e-05,"3475":0.0004389,"3478":6.925e-05,"3479":0.0004378,"3482":7.02e-05,"3483":0.000443,"3486":7.165e-05,"3487":0.0004427,"3490":6.115e-05,"3491":0.000407,"3494":6.965e-05,"3495":0.0004392,"3498":0.0002592,"3499":0.001617,"3502":4.558e-05,"3503":0.0003015,"3514":6.842e-05,"3515":0.0004356,"3518":6.545e-05,"3519":0.0004391,"3522":7.115e-05,"3523":0.0004474,"3526":7.015e-05,"3527":0.0004406,"3530":7.033e-05,"3531":0.000435,"3535":0.0004374,"3538":6.753e-05,"3539":0.0004349,"3542":6.047e-05,"3543":0.0003952,"3547":0.001614,"3551":0.0003066,"3563":0.007274,"3567":0.007275,"3571":0.007257,"3575":0.007265,"3579":0.007269,"3583":0.007261,"3587":0.007246,"3591":0.007262,"3595":0.0262,"3599":0.00502,"3611":0.0004371,"3615":0.0004394,"3619":0.0004396,"3623":0.0004365,"3627":0.0004462,"3631":0.0004406,"3635":0.0004389,"3639":0.0004388,"3643":0.001634,"3647":0.0002775}},"6|1|1|1|any|1.5|75|4":{"base":-0.00545,"n":40000000,"F":[0.14106,0.1266,0.2012,0.25598,0.11322,0.07451,0.03521,0.02469,0.0112,0.0081,0.00824],"eBS":[-0.02806,-0.01359,-0.00853,-0.00278,0.00281,0.00837,0.01261,0.02021,0.02261,0.02581,0.03726],"eDev":[-0.02708,-0.01338,-0.00766,-0.00228,0.00246,0.00946,0.01384,0.02162,0.03014,0.03494,0.04825],"devBase":-0.00455,"spots":{"202":1.45e-06,"206":2.3e-06,"210":2.325e-06,"214":2e-06,"218":1.875e-06,"222":1.95e-06,"250":0.0001511,"251":0.0008884,"254":0.0001508,"255":0.0008876,"258":0.0001619,"259":0.0009275,"262":0.0001594,"263":0.0009223,"266":0.0001584,"267":0.0009277,"270":0.000158,"271":0.0009229,"275":0.0009269,"279":0.0009239,"283":0.003414,"287":0.0006328,"296":5e-08,"298":7.632e-05,"299":0.0008877,"300":7.5e-08,"302":8.025e-05,"303":0.000925,"304":2.5e-08,"306":7.585e-05,"307":0.0008816,"308":2.5e-08,"310":0.0001594,"311":0.0009323,"312":1.5e-07,"314":0.0001596,"315":0.0009229,"316":1.75e-07,"318":8.553e-05,"319":0.0009227,"320":3e-05,"323":0.0009183,"324":3.183e-05,"327":0.0009277,"328":0.000117,"331":0.003416,"332":2.16e-05,"335":0.000631,"344":7.232e-05,"346":0.0001538,"347":0.001811,"348":7.498e-05,"350":0.0001504,"351":0.001803,"352":8.132e-05,"354":0.0001551,"355":0.001816,"356":8.115e-05,"358":0.0002392,"359":0.001805,"360":7.91e-05,"362":0.0002418,"363":0.001832,"364":7.928e-05,"366":0.0001581,"367":0.001844,"368":0.000106,"371":0.001846,"372":0.0001029,"375":0.001823,"376":0.0003806,"379":0.006791,"380":6.993e-05,"383":0.001267,"392":0.0001471,"394":0.0002277,"395":0.001807,"396":0.0001482,"398":0.00023,"399":0.001804,"400":0.00015,"402":0.000237,"403":0.001844,"404":0.0001635,"406":0.0002358,"407":0.001809,"408":0.0001626,"410":0.0002303,"411":0.001808,"412":0.0001567,"414":0.0001622,"415":0.001846,"416":0.0002073,"419":0.00183,"420":0.000208,"423":0.001848,"424":0.0007673,"427":0.006776,"428":0.0001446,"431":0.001271,"440":0.0003043,"442":0.0003101,"443":0.002739,"444":0.0003088,"446":0.0003047,"447":0.002735,"448":0.0003129,"450":0.0003186,"451":0.002728,"452":0.0003265,"454":0.0003946,"455":0.002752,"456":0.0003347,"458":0.0003882,"459":0.002702,"460":0.0003213,"462":0.0002276,"463":0.002734,"464":0.0003553,"467":0.002764,"468":0.0003597,"471":0.002748,"472":0.001316,"475":0.01018,"476":0.0002501,"479":0.001913,"488":0.0005025,"490":0.0003952,"491":0.002716,"492":0.0005047,"494":0.0003915,"495":0.00274,"496":0.0005129,"498":0.000395,"499":0.002725,"500":0.0004902,"502":0.0004705,"503":0.002766,"504":0.0004959,"506":0.0004656,"507":0.002737,"508":0.0005121,"510":0.0003116,"511":0.002698,"512":0.0005464,"514":7.268e-05,"515":0.002726,"516":0.0005552,"518":7.698e-05,"519":0.00277,"520":0.002026,"522":0.0002914,"523":0.01021,"524":0.0003811,"527":0.001906,"536":0.0007506,"538":0.000467,"539":0.003649,"540":0.0005338,"542":0.0004701,"543":0.003622,"544":0.0005315,"546":0.0004718,"547":0.003636,"548":0.0005218,"550":0.0005442,"551":0.003641,"552":0.0005179,"554":0.00055,"555":0.003639,"556":0.0007669,"558":0.0003106,"559":0.003646,"560":0.0007874,"562":0.0001532,"563":0.003648,"564":0.0007919,"566":0.0001543,"567":0.003656,"568":0.002918,"570":0.0002974,"571":0.01354,"572":0.0005497,"575":0.002538,"584":0.001314,"586":0.0006159,"587":0.006285,"588":0.0009859,"590":0.0006281,"591":0.006415,"592":0.0008258,"594":0.0006415,"595":0.006404,"596":0.0006135,"598":0.0007125,"599":0.006392,"600":0.0006166,"602":0.0007062,"603":0.006445,"604":0.001311,"606":0.0005501,"607":0.006396,"608":0.001313,"610":0.0001547,"611":0.0064,"612":0.001439,"614":0.0001522,"615":0.006413,"616":0.006273,"618":0.0002918,"619":0.02359,"620":0.001156,"623":0.004466,"632":0.002165,"634":0.0006364,"635":0.006441,"636":0.00185,"638":0.000608,"639":0.006305,"640":0.001069,"642":0.0006385,"643":0.006385,"644":0.0006074,"646":0.0007053,"647":0.006401,"648":0.0006167,"650":0.0007055,"651":0.006419,"652":0.00221,"654":0.0004743,"655":0.006413,"656":0.002185,"658":0.0001523,"659":0.0064,"660":0.002296,"662":0.000152,"663":0.006412,"664":0.009493,"666":0.0002974,"667":0.02356,"668":0.001729,"671":0.004447,"680":0.002086,"682":0.0002457,"683":0.005524,"684":0.001751,"686":0.0002427,"687":0.005503,"688":0.001008,"690":0.0002416,"691":0.005378,"692":0.0006162,"694":0.0005485,"695":0.00549,"696":0.0006145,"698":0.000547,"699":0.005489,"700":0.002836,"702":7.94e-05,"703":0.005513,"704":0.002876,"706":0.0001523,"707":0.005496,"708":0.00304,"710":0.0001513,"711":0.005472,"712":0.01223,"714":0.0002945,"715":0.0202,"716":0.002219,"719":0.003817,"728":0.002276,"730":0.0003163,"731":0.005534,"732":0.001924,"734":0.0003184,"735":0.00551,"736":0.0009655,"738":0.0003208,"739":0.005507,"740":0.0008725,"742":0.0003155,"743":0.005361,"744":0.0008688,"746":0.0003041,"747":0.005475,"748":0.003665,"750":0.000146,"751":0.005485,"752":0.003603,"754":0.0001496,"755":0.005479,"756":0.003764,"758":0.0001515,"759":0.005476,"760":0.01501,"762":0.0002942,"763":0.02015,"764":0.002734,"767":0.00382,"776":0.002137,"778":0.0004795,"779":0.004607,"780":0.001818,"782":0.0004708,"783":0.004601,"784":0.0008817,"786":0.0004759,"787":0.004615,"788":0.0008127,"790":0.0004662,"791":0.004597,"792":0.0008097,"794":0.0004503,"795":0.004453,"796":0.004237,"798":7.445e-05,"799":0.004556,"800":0.0043,"802":8.067e-05,"803":0.004608,"804":0.004473,"806":7.485e-05,"807":0.004543,"808":0.01608,"810":6.55e-06,"811":0.01676,"812":0.002954,"815":0.003184,"824":0.002272,"826":0.0004726,"827":0.004604,"828":0.001695,"830":0.0004768,"831":0.004606,"832":0.001023,"834":0.0004755,"835":0.004596,"836":0.0009652,"838":0.0004686,"839":0.004582,"840":0.0009767,"842":0.0004713,"843":0.004591,"844":0.005048,"846":0.0003626,"847":0.004435,"848":0.004947,"850":0.0001453,"851":0.004559,"852":0.004781,"854":0.0001498,"855":0.004541,"856":0.01717,"858":0.0002943,"859":0.01677,"860":0.00316,"863":0.003182,"872":0.00181,"874":0.0003217,"875":0.003678,"876":0.001542,"878":0.0003269,"879":0.003671,"880":0.0009204,"882":0.0003216,"883":0.003682,"884":0.000791,"886":0.0003143,"887":0.003665,"888":0.000787,"890":0.0003216,"891":0.003681,"892":0.004582,"894":0.0003134,"895":0.003663,"896":0.004499,"898":0.0002977,"899":0.003518,"900":0.004673,"902":0.0003193,"903":0.003674,"904":0.01675,"906":0.001155,"907":0.0134,"908":0.003107,"911":0.002545,"920":0.001773,"922":0.0003256,"923":0.003666,"924":0.0008009,"926":0.000321,"927":0.003671,"928":0.000183,"930":0.0003188,"931":0.003683,"932":0.0001813,"934":0.0003195,"935":0.003662,"936":0.0001844,"938":0.0003169,"939":0.00367,"940":0.004524,"943":0.003663,"944":0.004512,"946":0.0003155,"947":0.003653,"948":0.00418,"950":0.0002889,"951":0.003519,"952":0.01492,"955":0.01339,"956":0.002778,"959":0.002546,"968":0.0008444,"972":0.0008209,"976":0.000202,"980":0.000191,"984":0.0001961,"988":0.003613,"992":0.003616,"996":0.003343,"1000":0.0147,"1004":0.002697,"2170":7.412e-05,"2171":0.0008793,"2174":8.14e-05,"2175":0.000925,"2178":7.957e-05,"2179":0.0009183,"2182":8.045e-05,"2183":0.0009147,"2186":7.825e-05,"2187":0.0009158,"2190":7.988e-05,"2191":0.0009222,"2195":0.0009216,"2199":0.0009131,"2203":0.003421,"2207":0.0006067,"2216":7.287e-05,"2218":8.145e-05,"2219":0.0009163,"2220":7.465e-05,"2222":7.368e-05,"2223":0.0008887,"2224":7.52e-05,"2226":7.847e-05,"2227":0.000927,"2230":8.177e-05,"2231":0.0009155,"2234":7.828e-05,"2235":0.0009191,"2236":7.357e-05,"2238":7.907e-05,"2239":0.0009232,"2240":6.718e-05,"2243":0.000917,"2244":6.813e-05,"2247":0.0009206,"2248":0.0002532,"2251":0.0034,"2252":4.39e-05,"2255":0.0006078,"2264":0.0001456,"2267":0.0009177,"2268":0.0001516,"2271":0.0009283,"2272":0.000157,"2275":0.0008833,"2276":7.5e-08,"2278":7.905e-05,"2279":0.0009152,"2280":1.5e-07,"2282":7.787e-05,"2283":0.0009294,"2284":0.000154,"2287":0.0009135,"2288":0.0001796,"2291":0.0009186,"2292":0.0001752,"2295":0.0009201,"2296":0.0006549,"2299":0.003404,"2300":0.0001148,"2303":0.0006122,"2312":0.0003136,"2315":0.0009191,"2316":0.0003182,"2319":0.000924,"2320":0.000262,"2323":0.0009194,"2324":8.433e-05,"2327":0.0008765,"2328":8.362e-05,"2331":0.0009158,"2332":0.0003277,"2335":0.0009114,"2336":0.0003025,"2339":0.0009149,"2340":0.0002963,"2343":0.0009213,"2344":0.001116,"2347":0.003421,"2348":0.0001962,"2351":0.000609,"2360":0.000402,"2362":8.158e-05,"2363":0.0009328,"2364":0.000408,"2366":7.888e-05,"2367":0.0009259,"2368":0.000258,"2370":8.185e-05,"2371":0.0009185,"2372":9.225e-05,"2374":7.742e-05,"2375":0.0009209,"2376":9.06e-05,"2378":7.29e-05,"2379":0.0008817,"2380":0.0004089,"2383":0.0009198,"2384":0.0004295,"2387":0.0009138,"2388":0.0004301,"2391":0.0009275,"2392":0.001604,"2395":0.003384,"2396":0.0002786,"2399":0.0006128,"2408":0.0005911,"2410":8.163e-05,"2411":0.0009156,"2412":0.0005163,"2414":8.088e-05,"2415":0.0009253,"2416":0.0003678,"2418":8.02e-05,"2419":0.000917,"2420":0.0001766,"2422":7.92e-05,"2423":0.0009277,"2424":0.0001793,"2426":7.902e-05,"2427":0.0009138,"2428":0.0006022,"2430":7.077e-05,"2431":0.0008687,"2432":0.0005829,"2435":0.0009207,"2436":0.0005779,"2439":0.0009176,"2440":0.002142,"2443":0.003402,"2444":0.000382,"2447":0.0006067,"2456":0.0006417,"2458":8.18e-05,"2459":0.00092,"2460":0.0005652,"2462":7.857e-05,"2463":0.0009211,"2464":0.0004098,"2466":8.065e-05,"2467":0.0009153,"2468":0.0001841,"2470":7.902e-05,"2471":0.0009145,"2472":0.0001829,"2474":7.998e-05,"2475":0.0009108,"2476":0.0006421,"2478":8.108e-05,"2479":0.0009158,"2480":0.0006246,"2482":7.435e-05,"2483":0.0008812,"2484":0.0007374,"2486":8.05e-05,"2487":0.000925,"2488":0.002736,"2490":0.0002922,"2491":0.003397,"2492":0.0004826,"2495":0.0006069,"2504":0.0007078,"2506":8.065e-05,"2507":0.0009138,"2508":0.0003948,"2510":8.033e-05,"2511":0.0009176,"2512":0.0002355,"2514":7.823e-05,"2515":0.0009257,"2516":3.97e-05,"2518":7.918e-05,"2519":0.00092,"2520":3.945e-05,"2522":7.823e-05,"2523":0.0009235,"2524":0.0006972,"2527":0.0009178,"2528":0.0006816,"2530":7.957e-05,"2531":0.0009184,"2532":0.0007891,"2534":7.268e-05,"2535":0.0008798,"2536":0.00293,"2539":0.003388,"2540":0.0005181,"2543":0.000613,"3178":6.107e-05,"3179":0.0004101,"3182":7.17e-05,"3183":0.0004415,"3186":6.955e-05,"3187":0.0004406,"3190":7.145e-05,"3191":0.0004427,"3194":6.967e-05,"3195":0.0004353,"3198":7.067e-05,"3199":0.0004479,"3203":0.0004403,"3207":0.0004417,"3211":0.001627,"3215":0.0003041,"3226":7.237e-05,"3227":0.0004444,"3230":6.407e-05,"3231":0.0004051,"3234":6.962e-05,"3235":0.000444,"3238":7.222e-05,"3239":0.0004421,"3242":7.017e-05,"3243":0.0004411,"3246":7.08e-05,"3247":0.0004408,"3251":0.0004348,"3255":0.000441,"3259":0.001636,"3263":0.0003122,"3275":0.0004397,"3279":0.0004479,"3283":0.0004051,"3286":6.873e-05,"3287":0.0004359,"3290":6.965e-05,"3291":0.0004443,"3295":0.0004399,"3299":0.0004387,"3303":0.0004482,"3307":0.001631,"3311":0.0003058,"3323":0.0004417,"3327":0.0004441,"3331":0.0004409,"3335":0.0004047,"3339":0.0004385,"3343":0.0004412,"3347":0.0004423,"3351":0.0004445,"3355":0.001625,"3359":0.0003012,"3370":6.89e-05,"3371":0.0004441,"3374":6.832e-05,"3375":0.0004386,"3378":7.057e-05,"3379":0.0004386,"3382":6.85e-05,"3383":0.0004299,"3386":6.035e-05,"3387":0.0004028,"3391":0.0004396,"3395":0.0004416,"3399":0.0004408,"3403":0.001619,"3407":0.0003055,"3418":7.13e-05,"3419":0.0004401,"3422":7.167e-05,"3423":0.0004425,"3426":7.23e-05,"3427":0.0004429,"3430":6.805e-05,"3431":0.0004377,"3434":7.067e-05,"3435":0.0004366,"3438":5.735e-05,"3439":0.0003985,"3443":0.000438,"3447":0.0004318,"3451":0.001623,"3455":0.0003021,"3466":7.342e-05,"3467":0.0004455,"3470":7.295e-05,"3471":0.0004455,"3474":7.043e-05,"3475":0.0004445,"3478":6.9e-05,"3479":0.0004366,"3482":7.043e-05,"3483":0.0004415,"3486":7.015e-05,"3487":0.0004417,"3490":6.373e-05,"3491":0.000408,"3494":7.022e-05,"3495":0.0004442,"3498":0.0002623,"3499":0.001626,"3503":0.0003039,"3514":7.245e-05,"3515":0.0004449,"3518":7.14e-05,"3519":0.0004399,"3522":6.98e-05,"3523":0.0004437,"3526":6.852e-05,"3527":0.0004376,"3530":6.603e-05,"3531":0.0004416,"3535":0.0004341,"3538":7.095e-05,"3539":0.0004386,"3542":5.98e-05,"3543":0.000403,"3547":0.001609,"3551":0.0002964,"3563":0.007281,"3567":0.00727,"3571":0.007253,"3575":0.007243,"3579":0.007255,"3583":0.00727,"3587":0.007263,"3591":0.007261,"3595":0.0262,"3599":0.00504,"3611":0.0004398,"3615":0.0004382,"3619":0.0004425,"3623":0.0004423,"3627":0.000439,"3631":0.0004395,"3635":0.0004464,"3639":0.0004428,"3643":0.001629,"3647":0.000283}},"8|0|1|0|any|1.5|80|4":{"base":-0.00432,"n":40000000,"F":[0.12916,0.12432,0.22035,0.26423,0.115,0.06957,0.03282,0.02134,0.0099,0.0066,0.00672],"eBS":[-0.02469,-0.01059,-0.00603,-0.00284,0.00252,0.00984,0.01058,0.01709,0.02153,0.02503,0.02987],"eDev":[-0.02344,-0.0105,-0.00654,-0.00178,0.00316,0.00649,0.01505,0.01725,0.02808,0.03406,0.04649],"devBase":-0.00371,"spots":{"202":1.8e-06,"206":2.1e-06,"210":2.25e-06,"214":1.775e-06,"218":1.9e-06,"222":2.6e-06,"250":0.001047,"254":0.001048,"258":0.001098,"262":0.001081,"266":0.001074,"270":0.001078,"274":0.0009166,"278":0.0009229,"282":0.003387,"286":0.0006299,"296":1e-07,"298":0.0009742,"300":2e-07,"302":0.001007,"304":1e-07,"306":0.0009654,"308":1e-07,"310":0.00108,"312":5e-08,"314":0.001076,"316":1.5e-07,"318":0.0009862,"320":3.277e-05,"322":0.00091,"324":3.27e-05,"326":0.0009163,"328":0.0001226,"330":0.003378,"332":2.35e-05,"334":0.0006285,"344":7.675e-05,"346":0.001958,"348":7.86e-05,"350":0.001963,"352":8.182e-05,"354":0.001986,"356":8.24e-05,"358":0.00205,"360":8.04e-05,"362":0.002083,"364":8.035e-05,"366":0.001999,"368":0.000105,"370":0.001841,"372":0.0001076,"374":0.001841,"376":0.0003788,"378":0.006795,"380":7.253e-05,"382":0.001272,"392":0.0001512,"394":0.002056,"396":0.0001512,"398":0.002044,"400":0.0001575,"402":0.002096,"404":0.0001617,"406":0.002055,"408":0.000162,"410":0.002028,"412":0.0001552,"414":0.002004,"416":0.0002071,"418":0.001814,"420":0.0002112,"422":0.001834,"424":0.0007735,"426":0.006769,"428":0.000143,"430":0.001265,"440":0.0003093,"442":0.003029,"444":0.0003075,"446":0.003047,"448":0.0003091,"450":0.003031,"452":0.0003237,"454":0.00314,"456":0.0003298,"458":0.003122,"460":0.0003162,"462":0.002968,"464":0.0003615,"466":0.002737,"468":0.0003596,"470":0.002745,"472":0.001324,"474":0.01012,"476":0.0002453,"478":0.001892,"488":0.0005052,"490":0.003124,"492":0.0005064,"494":0.003135,"496":0.000516,"498":0.003134,"500":0.0004923,"502":0.003223,"504":0.0004966,"506":0.003205,"508":0.0005157,"510":0.003043,"512":0.000545,"514":0.002777,"516":0.0005489,"518":0.002824,"520":0.002016,"522":0.01045,"524":0.0003786,"526":0.001952,"536":0.0007574,"538":0.004117,"540":0.0005364,"542":0.004129,"544":0.0005493,"546":0.004137,"548":0.0005294,"550":0.004213,"552":0.0005176,"554":0.0042,"556":0.0007768,"558":0.00396,"560":0.0007916,"562":0.003799,"564":0.000795,"566":0.003811,"568":0.002929,"570":0.01385,"572":0.0005488,"574":0.002586,"584":0.001314,"586":0.00696,"588":0.0009884,"590":0.007048,"592":0.0008368,"594":0.007043,"596":0.0006088,"598":0.007112,"600":0.0006138,"602":0.00716,"604":0.001302,"606":0.006955,"608":0.001322,"610":0.006544,"612":0.001445,"614":0.006547,"616":0.006238,"618":0.02381,"620":0.001345,"622":0.004495,"632":0.002182,"634":0.007066,"636":0.001844,"638":0.006932,"640":0.001076,"642":0.007042,"644":0.0006149,"646":0.0071,"648":0.0006131,"650":0.007096,"652":0.002215,"654":0.006868,"656":0.002168,"658":0.006565,"660":0.002303,"662":0.006545,"664":0.009484,"666":0.02381,"668":0.001949,"670":0.004496,"680":0.002103,"682":0.005747,"684":0.001766,"686":0.005749,"688":0.001007,"690":0.005615,"692":0.000614,"694":0.006027,"696":0.0006175,"698":0.006034,"700":0.002842,"702":0.005567,"704":0.002876,"706":0.005646,"708":0.003029,"710":0.005615,"712":0.0122,"714":0.02048,"716":0.002465,"718":0.003868,"728":0.002289,"730":0.005837,"732":0.001924,"734":0.005824,"736":0.0009707,"738":0.005833,"740":0.0008716,"742":0.005721,"744":0.0008712,"746":0.005802,"748":0.003675,"750":0.005629,"752":0.003618,"754":0.00564,"756":0.003747,"758":0.005624,"760":0.01495,"762":0.02047,"764":0.003019,"766":0.003867,"776":0.002139,"778":0.005081,"780":0.001806,"782":0.005062,"784":0.0008747,"786":0.005058,"788":0.0008123,"790":0.005052,"792":0.0008066,"794":0.00493,"796":0.004237,"798":0.004667,"800":0.004314,"802":0.004654,"804":0.004455,"806":0.004626,"808":0.01762,"810":0.01679,"812":0.003532,"814":0.003196,"824":0.002264,"826":0.005073,"828":0.001693,"830":0.005068,"832":0.001033,"834":0.005061,"836":0.0009614,"838":0.005071,"840":0.0009719,"842":0.005049,"844":0.00504,"846":0.004829,"848":0.004953,"850":0.004698,"852":0.005123,"854":0.004704,"856":0.02016,"858":0.01708,"860":0.004031,"862":0.003232,"872":0.001824,"874":0.003989,"876":0.001533,"878":0.003983,"880":0.0009384,"882":0.003988,"884":0.0007914,"886":0.003989,"888":0.0007826,"890":0.003989,"892":0.00456,"894":0.003972,"896":0.004499,"898":0.003859,"900":0.005026,"902":0.003984,"904":0.01973,"906":0.01458,"908":0.003994,"910":0.002776,"920":0.001754,"922":0.003985,"924":0.0007996,"926":0.003983,"928":0.0001787,"930":0.00399,"932":0.0001783,"934":0.003999,"936":0.000177,"938":0.00398,"940":0.004517,"942":0.003663,"944":0.004479,"946":0.00399,"948":0.004517,"950":0.003843,"952":0.01786,"954":0.0134,"956":0.003642,"958":0.002534,"968":0.0008552,"972":0.0008202,"976":0.0001992,"980":0.0001953,"984":0.0001923,"988":0.003618,"992":0.003613,"996":0.00369,"1000":0.01756,"1004":0.003589,"2170":0.0009715,"2174":0.0009903,"2178":0.001004,"2182":0.0009984,"2186":0.0009955,"2190":0.001,"2194":0.0009072,"2198":0.0009208,"2202":0.00339,"2206":0.0006155,"2216":7.42e-05,"2218":0.0009987,"2220":7.337e-05,"2222":0.0009637,"2224":7.555e-05,"2226":0.001001,"2230":0.0009931,"2234":0.001005,"2236":7.57e-05,"2238":0.0009919,"2240":6.863e-05,"2242":0.0009106,"2244":7.062e-05,"2246":0.0009164,"2248":0.0002524,"2250":0.003399,"2252":4.388e-05,"2254":0.0006082,"2264":0.0001507,"2266":0.000922,"2268":0.0001513,"2270":0.0009192,"2272":0.0001554,"2274":0.000894,"2276":1.5e-07,"2278":0.0009971,"2280":7.5e-08,"2282":0.0009992,"2284":0.0001581,"2286":0.0009217,"2288":0.0001762,"2290":0.0009131,"2292":0.0001794,"2294":0.0009154,"2296":0.000654,"2298":0.003387,"2300":0.0001172,"2302":0.0006145,"2312":0.0003182,"2314":0.0009192,"2316":0.0003195,"2318":0.0009201,"2320":0.0002554,"2322":0.0009231,"2324":8.31e-05,"2326":0.0008986,"2328":8.29e-05,"2330":0.0009179,"2332":0.0003215,"2334":0.0009219,"2336":0.0003002,"2338":0.0009151,"2340":0.0003033,"2342":0.0009149,"2344":0.001101,"2346":0.003391,"2348":0.0001969,"2350":0.0006066,"2360":0.0004034,"2362":0.001002,"2364":0.0004114,"2366":0.0009974,"2368":0.0002631,"2370":0.0009971,"2372":9.135e-05,"2374":0.00099,"2376":8.83e-05,"2378":0.0009597,"2380":0.0004136,"2382":0.0009093,"2384":0.0004263,"2386":0.0009204,"2388":0.0004332,"2390":0.0009064,"2392":0.001594,"2394":0.003398,"2396":0.0002822,"2398":0.0006073,"2408":0.0005956,"2410":0.001005,"2412":0.0005237,"2414":0.0009976,"2416":0.0003684,"2418":0.001001,"2420":0.0001786,"2422":0.001004,"2424":0.0001828,"2426":0.001004,"2428":0.0005993,"2430":0.0009593,"2432":0.0005703,"2434":0.000914,"2436":0.0005804,"2438":0.0009172,"2440":0.00214,"2442":0.003382,"2444":0.0003781,"2446":0.0006139,"2456":0.000647,"2458":0.0009958,"2460":0.0005695,"2462":0.0009946,"2464":0.0004275,"2466":0.0009984,"2468":0.0001851,"2470":0.0009873,"2472":0.0001821,"2474":0.0009989,"2476":0.0006454,"2478":0.0009914,"2480":0.0006163,"2482":0.0009616,"2484":0.0007309,"2486":0.0009917,"2488":0.002712,"2490":0.003691,"2492":0.0004888,"2494":0.0006632,"2504":0.0007127,"2506":0.0009966,"2508":0.0003923,"2510":0.001007,"2512":0.0002346,"2514":0.001001,"2516":3.89e-05,"2518":0.001003,"2520":4.1e-05,"2522":0.0009951,"2524":0.0006928,"2526":0.0009095,"2528":0.0006641,"2530":0.0009912,"2532":0.0007849,"2534":0.0009637,"2536":0.002896,"2538":0.003394,"2540":0.0005274,"2542":0.0006088,"3178":0.0004821,"3182":0.0005198,"3186":0.0005191,"3190":0.0005171,"3194":0.0005112,"3198":0.0005146,"3202":0.000446,"3206":0.0004464,"3210":0.001641,"3214":0.0003099,"3226":0.0005079,"3230":0.0004845,"3234":0.0005237,"3238":0.0005148,"3242":0.0005165,"3246":0.0005119,"3250":0.0004476,"3254":0.0004424,"3258":0.001634,"3262":0.0003075,"3274":0.0004498,"3278":0.0004479,"3282":0.0004228,"3286":0.0005139,"3290":0.000517,"3294":0.0004416,"3298":0.000446,"3302":0.0004492,"3306":0.001636,"3310":0.0003098,"3322":0.0004419,"3326":0.0004412,"3330":0.0004418,"3334":0.0004174,"3338":0.0004433,"3342":0.0004406,"3346":0.0004469,"3350":0.0004387,"3354":0.001637,"3358":0.0003085,"3370":0.0005245,"3374":0.0005172,"3378":0.0005193,"3382":0.0005173,"3386":0.0004788,"3390":0.0004447,"3394":0.000448,"3398":0.0004421,"3402":0.001643,"3406":0.0003052,"3418":0.0005145,"3422":0.0005171,"3426":0.0005224,"3430":0.0005186,"3434":0.0005198,"3438":0.00048,"3442":0.0004464,"3446":0.0004397,"3450":0.001654,"3454":0.0003134,"3466":0.0005192,"3470":0.0005158,"3474":0.0005231,"3478":0.000518,"3482":0.0005088,"3486":0.0005117,"3490":0.0004812,"3494":0.0005194,"3498":0.001921,"3502":0.0003586,"3514":0.0005188,"3518":0.0005165,"3522":0.0005192,"3526":0.0005279,"3530":0.0005151,"3534":0.0004367,"3538":0.0005205,"3542":0.0004792,"3546":0.001641,"3550":0.0003038,"3562":0.007263,"3566":0.007264,"3570":0.007275,"3574":0.007291,"3578":0.007259,"3582":0.007251,"3586":0.007259,"3590":0.007299,"3594":0.02641,"3598":0.005042,"3610":0.0004481,"3614":0.0004424,"3618":0.0004386,"3622":0.000448,"3626":0.0004475,"3630":0.0004447,"3634":0.0004475,"3638":0.0004477,"3642":0.001659,"3646":0.000287}},"2|1|1|0|any|1.5|65|4":{"base":-0.00477,"n":40000000,"F":[0.19503,0.11824,0.11732,0.23925,0.09143,0.08726,0.04283,0.0402,0.02136,0.01757,0.02952],"eBS":[-0.03125,-0.01252,-0.00614,-0.00302,0.00394,0.00837,0.01446,0.01559,0.02114,0.02736,0.03304],"eDev":[-0.0293,-0.01078,-0.00791,-0.00178,0.00394,0.01014,0.01499,0.02103,0.02613,0.03425,0.04892],"devBase":-0.00296,"spots":{"202":2e-07,"206":4.25e-07,"210":7.5e-07,"214":8.75e-07,"218":5.75e-07,"222":1e-06,"250":0.0009476,"254":0.0009618,"258":0.001099,"262":0.001096,"266":0.001109,"270":0.001095,"274":0.0009537,"278":0.0009384,"282":0.003487,"286":0.0006508,"298":0.000888,"302":0.001032,"306":0.0008904,"308":2.5e-08,"310":0.001097,"314":0.001102,"316":2.5e-08,"318":0.00102,"320":2.502e-05,"322":0.0009476,"324":2.488e-05,"326":0.0009509,"328":9.213e-05,"330":0.00347,"332":1.54e-05,"334":0.0006553,"344":5.468e-05,"346":0.001904,"348":6.63e-05,"350":0.001912,"352":7.8e-05,"354":0.001918,"356":7.852e-05,"358":0.001983,"360":7.8e-05,"362":0.002107,"364":7.907e-05,"366":0.002041,"368":0.0001003,"370":0.001887,"372":9.888e-05,"374":0.001893,"376":0.0003599,"378":0.006928,"380":6.868e-05,"382":0.001293,"392":0.0001188,"394":0.001982,"396":0.0001281,"398":0.001978,"400":0.0001387,"402":0.00212,"404":0.0001519,"406":0.001981,"408":0.0001527,"410":0.001967,"412":0.0001435,"414":0.002114,"416":0.0001993,"418":0.001885,"420":0.0002001,"422":0.001887,"424":0.0007387,"426":0.006944,"428":0.000134,"430":0.001292,"440":0.0002774,"442":0.003,"444":0.0002922,"446":0.002989,"448":0.0002959,"450":0.003018,"452":0.00033,"454":0.003082,"456":0.000338,"458":0.003042,"460":0.0003306,"462":0.002978,"464":0.0003564,"466":0.002894,"468":0.0003607,"470":0.00281,"472":0.001315,"474":0.01037,"476":0.0002416,"478":0.00193,"488":0.0004498,"490":0.00307,"492":0.0004617,"494":0.003064,"496":0.0004803,"498":0.003059,"500":0.0004608,"502":0.003264,"504":0.0004823,"506":0.003131,"508":0.0005126,"510":0.00304,"512":0.0005416,"514":0.002842,"516":0.0005461,"518":0.0029,"520":0.002002,"522":0.01063,"524":0.0003742,"526":0.001988,"536":0.0004943,"538":0.004071,"540":0.0004923,"542":0.004076,"544":0.0005012,"546":0.004089,"548":0.0004981,"550":0.004151,"552":0.0005065,"554":0.004124,"556":0.0007755,"558":0.003982,"560":0.0007997,"562":0.003847,"564":0.000792,"566":0.003761,"568":0.002918,"570":0.01408,"572":0.0005404,"574":0.002604,"584":0.001021,"586":0.006668,"588":0.0009523,"590":0.007041,"592":0.0006931,"594":0.007056,"596":0.0005874,"598":0.007159,"600":0.0006096,"602":0.007259,"604":0.001316,"606":0.006961,"608":0.001342,"610":0.006667,"612":0.001455,"614":0.006565,"616":0.006329,"618":0.02399,"620":0.001121,"622":0.00459,"632":0.001828,"634":0.007217,"636":0.001834,"638":0.006636,"640":0.0009544,"642":0.007052,"644":0.000581,"646":0.00713,"648":0.0005977,"650":0.007103,"652":0.002215,"654":0.006932,"656":0.002206,"658":0.00665,"660":0.002339,"662":0.006578,"664":0.009655,"666":0.02393,"668":0.001664,"670":0.004596,"680":0.001703,"682":0.00588,"684":0.001697,"686":0.00587,"688":0.0006513,"690":0.005388,"692":0.0006023,"694":0.006029,"696":0.0005931,"698":0.006022,"700":0.002824,"702":0.005781,"704":0.002916,"706":0.005655,"708":0.003035,"710":0.00561,"712":0.01227,"714":0.02047,"716":0.002148,"718":0.00393,"728":0.001961,"730":0.005956,"732":0.001855,"734":0.005927,"736":0.0009292,"738":0.005954,"740":0.0008738,"742":0.00546,"744":0.0008919,"746":0.005766,"748":0.00371,"750":0.005692,"752":0.003652,"754":0.005665,"756":0.003786,"758":0.005616,"760":0.01519,"762":0.02046,"764":0.002718,"766":0.003903,"776":0.001827,"778":0.005143,"780":0.001818,"782":0.00517,"784":0.0008201,"786":0.00514,"788":0.0008095,"790":0.005124,"792":0.000824,"794":0.004579,"796":0.004257,"798":0.00489,"800":0.00434,"802":0.004804,"804":0.004481,"806":0.004609,"808":0.01778,"810":0.01675,"812":0.003199,"814":0.003247,"824":0.001954,"826":0.005132,"828":0.001669,"830":0.005116,"832":0.0009867,"834":0.005136,"836":0.0009494,"838":0.005121,"840":0.0009909,"842":0.005113,"844":0.005169,"846":0.004508,"848":0.005045,"850":0.004963,"852":0.005184,"854":0.004647,"856":0.02037,"858":0.01697,"860":0.003704,"862":0.003279,"872":0.0015,"874":0.004056,"876":0.001524,"878":0.004048,"880":0.0009035,"882":0.004044,"884":0.0007765,"886":0.004036,"888":0.0007725,"890":0.004036,"892":0.00465,"894":0.004021,"896":0.004569,"898":0.003481,"900":0.005062,"902":0.004004,"904":0.01988,"906":0.0143,"908":0.003683,"910":0.002789,"920":0.0007644,"922":0.00406,"924":0.0007958,"926":0.004024,"928":0.0001718,"930":0.004025,"932":0.0001802,"934":0.004035,"936":0.0001867,"938":0.004027,"940":0.004529,"942":0.003716,"944":0.004577,"946":0.004,"948":0.004597,"950":0.003484,"952":0.01812,"954":0.01325,"956":0.003402,"958":0.002597,"968":0.000781,"972":0.0008104,"976":0.0001928,"980":0.0001875,"984":0.0001963,"988":0.003575,"992":0.003575,"996":0.00369,"1000":0.01766,"1004":0.003315,"2170":0.0008794,"2174":0.001027,"2178":0.001019,"2182":0.001023,"2186":0.00102,"2190":0.001022,"2194":0.0009398,"2198":0.0009452,"2202":0.003477,"2206":0.000557,"2216":6.017e-05,"2218":0.00102,"2220":7.21e-05,"2222":0.0008807,"2224":7.132e-05,"2226":0.001017,"2230":0.001013,"2234":0.001012,"2236":7.093e-05,"2238":0.00101,"2240":6.742e-05,"2242":0.0009389,"2244":6.507e-05,"2246":0.000943,"2248":0.0002417,"2250":0.003476,"2252":3.328e-05,"2254":0.0005648,"2264":0.000127,"2266":0.000944,"2268":0.0001341,"2270":0.0009463,"2272":7.412e-05,"2274":0.0008276,"2276":2.5e-08,"2278":0.001015,"2282":0.001017,"2284":0.0001434,"2286":0.0009421,"2288":0.0001685,"2290":0.0009438,"2292":0.0001679,"2294":0.0009394,"2296":0.000612,"2298":0.003489,"2300":9.258e-05,"2302":0.0005686,"2312":0.0002948,"2314":0.0009556,"2316":0.0002957,"2318":0.0009404,"2320":0.0001788,"2322":0.000947,"2324":8.675e-05,"2326":0.0008289,"2328":9.087e-05,"2330":0.0009441,"2332":0.0003277,"2334":0.0009311,"2336":0.0003075,"2338":0.0009278,"2340":0.0003031,"2342":0.0009334,"2344":0.001136,"2346":0.003488,"2348":0.0001728,"2350":0.0005593,"2360":0.0003718,"2362":0.001019,"2364":0.0003882,"2366":0.00102,"2368":0.0001647,"2370":0.001018,"2372":9.45e-05,"2374":0.001013,"2376":9.302e-05,"2378":0.0008786,"2380":0.0004116,"2382":0.001014,"2384":0.0004338,"2386":0.0009401,"2388":0.000429,"2390":0.0009345,"2392":0.001586,"2394":0.003486,"2396":0.0002521,"2398":0.0005639,"2408":0.0005773,"2410":0.001016,"2412":0.0005125,"2414":0.001021,"2416":0.0002759,"2418":0.001015,"2420":0.0001782,"2422":0.001016,"2424":0.0001863,"2426":0.001002,"2428":0.0006123,"2430":0.0008823,"2432":0.0005899,"2434":0.001009,"2436":0.0005902,"2438":0.0009364,"2440":0.002179,"2442":0.003478,"2444":0.000344,"2446":0.0005528,"2456":0.0006231,"2458":0.001021,"2460":0.0005459,"2462":0.001015,"2464":0.0003243,"2466":0.001012,"2468":0.000181,"2470":0.001009,"2472":0.0001799,"2474":0.001014,"2476":0.0006525,"2478":0.001017,"2480":0.0006276,"2482":0.0008731,"2484":0.0007475,"2486":0.001008,"2488":0.002738,"2490":0.003744,"2492":0.0004344,"2494":0.000607,"2504":0.0004716,"2506":0.001013,"2508":0.0003956,"2510":0.001007,"2512":0.0001408,"2514":0.001016,"2516":4.025e-05,"2518":0.001016,"2520":4.285e-05,"2522":0.001006,"2524":0.0007194,"2526":0.0009407,"2528":0.0007006,"2530":0.001003,"2532":0.0008108,"2534":0.0008716,"2536":0.003041,"2538":0.003459,"2540":0.0004843,"2542":0.0005569,"3178":0.0003459,"3182":0.0004725,"3186":0.0004696,"3190":0.0004718,"3194":0.0004707,"3198":0.0004732,"3202":0.0004177,"3206":0.0004058,"3210":0.001521,"3214":0.0002825,"3226":0.0004717,"3230":0.0003396,"3234":0.0004636,"3238":0.0004667,"3242":0.0004664,"3246":0.00047,"3250":0.0004113,"3254":0.0004119,"3258":0.001515,"3262":0.0002801,"3274":0.0004136,"3278":0.0004136,"3282":0.0003096,"3286":0.0004735,"3290":0.000465,"3294":0.0004113,"3298":0.0004139,"3302":0.0004074,"3306":0.00151,"3310":0.0002842,"3322":0.0004177,"3326":0.0004125,"3330":0.0004153,"3334":0.0003058,"3338":0.0004122,"3342":0.0004181,"3346":0.000405,"3350":0.0004067,"3354":0.001507,"3358":0.0002831,"3370":0.00047,"3374":0.0004594,"3378":0.000459,"3382":0.0004654,"3386":0.0003458,"3390":0.0004621,"3394":0.0004085,"3398":0.00041,"3402":0.001503,"3406":0.0002759,"3418":0.0004655,"3422":0.0004641,"3426":0.0004662,"3430":0.0004668,"3434":0.0004613,"3438":0.0003405,"3442":0.0004639,"3446":0.0004102,"3450":0.001504,"3454":0.0002772,"3466":0.0004657,"3470":0.0004655,"3474":0.000469,"3478":0.000463,"3482":0.0004568,"3486":0.0004637,"3490":0.0003385,"3494":0.000456,"3498":0.001701,"3502":0.0003125,"3514":0.0004646,"3518":0.0004571,"3522":0.0004582,"3526":0.0004597,"3530":0.0004616,"3534":0.0004099,"3538":0.00046,"3542":0.0003404,"3546":0.001506,"3550":0.0002795,"3562":0.007267,"3566":0.007263,"3570":0.007229,"3574":0.007221,"3578":0.007204,"3582":0.007224,"3586":0.007197,"3590":0.007211,"3594":0.0248,"3598":0.005082,"3610":0.0004079,"3614":0.0004116,"3618":0.0004131,"3622":0.0004046,"3626":0.0004096,"3630":0.0004133,"3634":0.0004125,"3638":0.0004046,"3642":0.001534,"3646":0.0002068}},"1|1|0|0|any|1.5|60|2":{"base":-0.00292,"n":40000000,"F":[0.2217,0.10794,0.05288,0.2877,0.04783,0.09474,0.02091,0.06121,0.00493,0.03994,0.06022],"eBS":[-0.03381,-0.00997,-0.00705,-0.00044,0.005,0.01031,0.01697,0.02065,0.02857,0.02485,0.03624],"eDev":[-0.03181,-0.0098,-0.00704,-0.00026,0.00455,0.01197,0.01763,0.02267,0.03523,0.03188,0.05368],"devBase":-0.00071,"spots":{"204":2.975e-05,"208":3.078e-05,"212":3.068e-05,"216":2.982e-05,"220":3.078e-05,"250":0.0007488,"252":4.452e-05,"254":0.0007493,"256":0.0001221,"258":0.0009846,"260":0.0001202,"262":0.0009885,"264":0.0001228,"266":0.0009819,"268":0.0001221,"270":0.0009878,"274":0.0009783,"278":0.0009871,"282":0.003582,"286":0.0006689,"296":3.375e-06,"298":0.0007415,"300":6.053e-05,"302":0.0009951,"304":7.81e-05,"306":0.00075,"308":9.075e-05,"310":0.0009812,"312":9.325e-05,"314":0.0009853,"316":9.44e-05,"318":0.0009824,"320":1.513e-05,"322":0.0009923,"324":1.525e-05,"326":0.0009788,"328":5.567e-05,"330":0.003579,"332":1.115e-05,"334":0.0006591,"344":4.702e-05,"346":0.001726,"348":0.000109,"350":0.001715,"352":0.0001785,"354":0.001726,"356":0.0001754,"358":0.001726,"360":0.0001924,"362":0.001961,"364":0.0001909,"366":0.001954,"368":9.095e-05,"370":0.001952,"372":9.168e-05,"374":0.001941,"376":0.00033,"378":0.007137,"380":6.012e-05,"382":0.001313,"392":0.0001626,"394":0.001733,"396":0.0002337,"398":0.001733,"400":0.0003078,"402":0.001963,"404":0.0003063,"406":0.001723,"408":0.0002753,"410":0.001723,"412":0.0002619,"414":0.001963,"416":0.0001836,"418":0.001952,"420":0.0001854,"422":0.001953,"424":0.0006678,"426":0.007138,"428":0.0001207,"430":0.001308,"440":0.0003479,"442":0.002702,"444":0.0004244,"446":0.00271,"448":0.0005064,"450":0.002703,"452":0.0005588,"454":0.002699,"456":0.0005328,"458":0.00269,"460":0.0004761,"462":0.002675,"464":0.0003479,"466":0.002927,"468":0.0003527,"470":0.00292,"472":0.001292,"474":0.01069,"476":0.0002361,"478":0.001977,"488":0.0005678,"490":0.002709,"492":0.0006341,"494":0.002705,"496":0.0007273,"498":0.002691,"500":0.0005872,"502":0.002929,"504":0.0006059,"506":0.00269,"508":0.0006919,"510":0.002681,"512":0.0005572,"514":0.002669,"516":0.000585,"518":0.002908,"520":0.002153,"522":0.01067,"524":0.0003911,"526":0.001965,"536":0.0006996,"538":0.003679,"540":0.000743,"542":0.003665,"544":0.0008182,"546":0.003676,"548":0.0006987,"550":0.003645,"552":0.0007003,"554":0.003659,"556":0.0009729,"558":0.003634,"560":0.0008779,"562":0.003646,"564":0.0008749,"566":0.003637,"568":0.003112,"570":0.01416,"572":0.0005715,"574":0.002614,"584":0.00116,"586":0.005886,"588":0.001409,"590":0.006614,"592":0.00112,"594":0.006589,"596":0.0009698,"598":0.006584,"600":0.0009906,"602":0.006815,"604":0.001715,"606":0.00652,"608":0.001443,"610":0.006524,"612":0.001581,"614":0.006513,"616":0.006705,"618":0.02383,"620":0.001092,"622":0.004663,"632":0.001926,"634":0.006815,"636":0.002132,"638":0.005875,"640":0.001147,"642":0.006548,"644":0.0009924,"646":0.006536,"648":0.0009386,"650":0.006563,"652":0.002564,"654":0.006513,"656":0.002323,"658":0.00655,"660":0.002478,"662":0.006515,"664":0.01004,"666":0.02386,"668":0.001584,"670":0.004654,"680":0.001786,"682":0.005866,"684":0.001867,"686":0.005837,"688":0.0008932,"690":0.00486,"692":0.00073,"694":0.005566,"696":0.0007278,"698":0.005557,"700":0.002898,"702":0.005781,"704":0.002993,"706":0.005525,"708":0.003138,"710":0.005546,"712":0.01259,"714":0.02027,"716":0.002051,"718":0.003982,"728":0.002072,"730":0.005862,"732":0.002046,"734":0.005845,"736":0.001171,"738":0.005829,"740":0.001035,"742":0.004833,"744":0.0009933,"746":0.005535,"748":0.003874,"750":0.005522,"752":0.003813,"754":0.005518,"756":0.003972,"758":0.005523,"760":0.01558,"762":0.02023,"764":0.002657,"766":0.004002,"776":0.002176,"778":0.004867,"780":0.002334,"782":0.004855,"784":0.001212,"786":0.004831,"788":0.001085,"790":0.004816,"792":0.0009838,"794":0.003866,"796":0.004395,"798":0.004563,"800":0.004455,"802":0.004816,"804":0.004598,"806":0.004563,"808":0.01793,"810":0.01666,"812":0.003106,"814":0.003314,"824":0.001935,"826":0.004848,"828":0.002057,"830":0.004841,"832":0.001379,"834":0.004813,"836":0.001203,"838":0.004829,"840":0.001242,"842":0.00481,"844":0.005414,"846":0.003824,"848":0.005225,"850":0.004565,"852":0.005372,"854":0.004539,"856":0.02096,"858":0.01666,"860":0.003674,"862":0.003327,"872":0.001694,"874":0.003873,"876":0.001812,"878":0.003856,"880":0.001231,"882":0.003844,"884":0.0005069,"886":0.003846,"888":0.0005055,"890":0.003837,"892":0.004921,"894":0.003826,"896":0.004791,"898":0.002887,"900":0.005374,"902":0.003826,"904":0.02067,"906":0.0131,"908":0.003814,"910":0.00267,"920":0.001015,"922":0.003849,"924":0.001112,"926":0.003863,"928":0.0005359,"930":0.00386,"932":0.0005284,"934":0.003827,"936":0.0005195,"938":0.003831,"940":0.00453,"942":0.003831,"944":0.004916,"946":0.003813,"948":0.004837,"950":0.002858,"952":0.01834,"954":0.0131,"956":0.003482,"958":0.002659,"968":0.0007927,"972":0.0009005,"976":0.0003061,"980":0.0002516,"984":0.0002561,"988":0.003581,"992":0.003561,"996":0.00376,"1000":0.01765,"1004":0.003333,"2170":0.0007357,"2172":6.07e-05,"2174":0.0009854,"2176":6.16e-05,"2178":0.0009783,"2180":5.872e-05,"2182":0.000974,"2184":5.82e-05,"2186":0.0009778,"2188":5.907e-05,"2190":0.0009719,"2194":0.0009656,"2198":0.0009786,"2202":0.003645,"2206":0.0005007,"2216":4.498e-05,"2218":0.0009789,"2220":6.433e-05,"2222":0.0007362,"2224":6.375e-05,"2226":0.0009774,"2228":6.538e-05,"2230":0.0009759,"2232":6.308e-05,"2234":0.0009721,"2236":0.0001256,"2238":0.00097,"2240":5.95e-05,"2242":0.000967,"2244":6.143e-05,"2246":0.0009618,"2248":0.0002238,"2250":0.003631,"2252":1.86e-05,"2254":0.0004865,"2264":0.000108,"2266":0.000986,"2268":0.0001151,"2270":0.0009824,"2272":8.55e-06,"2274":0.0007289,"2276":9.525e-06,"2278":0.0009707,"2280":8.45e-06,"2282":0.0009788,"2284":0.0001295,"2286":0.0009754,"2288":0.0001506,"2290":0.0009722,"2292":0.0001544,"2294":0.0009747,"2296":0.0005757,"2298":0.003605,"2300":6.485e-05,"2302":0.0004882,"2312":0.0002521,"2314":0.0009754,"2316":0.0002587,"2318":0.0009717,"2320":0.0001014,"2322":0.0009784,"2324":9.825e-05,"2326":0.0007288,"2328":9.78e-05,"2330":0.0009677,"2332":0.0003284,"2334":0.0009685,"2336":0.0003111,"2338":0.0009708,"2340":0.0003111,"2342":0.000973,"2344":0.001163,"2346":0.003594,"2348":0.0001436,"2350":0.0004891,"2360":0.0004172,"2362":0.0009749,"2364":0.000448,"2366":0.0009784,"2368":0.000142,"2370":0.00097,"2372":0.0001604,"2374":0.0009655,"2376":0.0001295,"2378":0.0007242,"2380":0.0004148,"2382":0.0009627,"2384":0.0004224,"2386":0.0009651,"2388":0.0004199,"2390":0.0009636,"2392":0.001577,"2394":0.00361,"2396":0.0001968,"2398":0.000484,"2408":0.0005338,"2410":0.000965,"2412":0.0005506,"2414":0.0009775,"2416":0.0002447,"2418":0.0009734,"2420":0.0002385,"2422":0.0009612,"2424":0.0002575,"2426":0.0009673,"2428":0.0006496,"2430":0.0007305,"2432":0.0006067,"2434":0.0009551,"2436":0.0006056,"2438":0.0009618,"2440":0.002255,"2442":0.003592,"2444":0.0002898,"2446":0.0004863,"2456":0.0005754,"2458":0.0009761,"2460":0.0005743,"2462":0.0009692,"2464":0.0002854,"2466":0.0009745,"2468":0.0001097,"2470":0.00096,"2472":0.0001051,"2474":0.0009654,"2476":0.0007274,"2478":0.0009586,"2480":0.0006808,"2482":0.0007215,"2484":0.0008002,"2486":0.0009555,"2488":0.003006,"2490":0.003587,"2492":0.0003831,"2494":0.0004822,"2504":0.0004523,"2506":0.0009683,"2508":0.0004617,"2510":0.0009774,"2512":0.000132,"2514":0.0009657,"2516":0.0001406,"2518":0.000962,"2520":0.0001359,"2522":0.0009632,"2524":0.0007161,"2526":0.0009497,"2528":0.0007898,"2530":0.0009573,"2532":0.0009001,"2534":0.0007173,"2536":0.003217,"2538":0.003577,"2540":0.0004256,"2542":0.0004833,"3178":0.0001883,"3182":0.0003636,"3186":0.0003725,"3190":0.0003687,"3194":0.0003738,"3198":0.0003692,"3202":0.0003654,"3206":0.0003737,"3210":0.001344,"3214":0.0002539,"3226":0.0003751,"3230":0.0001856,"3234":0.0003724,"3238":0.0003729,"3242":0.0003714,"3246":0.0003684,"3250":0.0003647,"3254":0.0003705,"3258":0.001341,"3262":0.0002522,"3274":0.0003678,"3278":0.0003649,"3282":0.0001848,"3286":0.0003655,"3290":0.0003688,"3294":0.000363,"3298":0.0003717,"3302":0.000366,"3306":0.001323,"3310":0.0002472,"3322":0.0003707,"3326":0.0003686,"3330":0.0003631,"3334":0.0001831,"3338":0.0003662,"3342":0.0003715,"3346":0.0003608,"3350":0.0003649,"3354":0.001327,"3358":0.0002472,"3370":0.0003664,"3374":0.0003624,"3378":0.0003687,"3382":0.0003694,"3386":0.0001846,"3390":0.0003592,"3394":0.0003676,"3398":0.000363,"3402":0.001337,"3406":0.0002441,"3418":0.0003704,"3422":0.0003659,"3426":0.0003621,"3430":0.0003661,"3434":0.000361,"3438":0.0001792,"3442":0.0003581,"3446":0.0003551,"3450":0.001311,"3454":0.0002439,"3466":0.0003587,"3470":0.0003614,"3474":0.0003611,"3478":0.0003601,"3482":0.0003622,"3486":0.0003647,"3490":0.0001824,"3494":0.0003565,"3498":0.001318,"3502":0.0002447,"3514":0.0003695,"3518":0.0003622,"3522":0.0003676,"3526":0.0003645,"3530":0.0003655,"3534":0.0003603,"3538":0.0003574,"3542":0.0001793,"3546":0.001315,"3550":0.0002454,"3562":0.007203,"3566":0.007201,"3570":0.007193,"3574":0.007202,"3578":0.007173,"3582":0.007144,"3586":0.007146,"3590":0.007136,"3594":0.02288,"3598":0.005106,"3610":0.0003624,"3614":0.0003634,"3618":0.0003628,"3622":0.0003616,"3626":0.000361,"3630":0.0003656,"3634":0.0003591,"3638":0.00036,"3642":0.001383,"3646":0.0001224}},"1|1|0|0|any|1.2|60|2":{"base":-0.01722,"n":40000000,"F":[0.22198,0.10802,0.05283,0.28767,0.04785,0.09461,0.02091,0.06118,0.00493,0.03989,0.06013],"eBS":[-0.04443,-0.02277,-0.01983,-0.01487,-0.01046,-0.00571,-0.00036,0.00222,0.00423,0.00757,0.01691],"eDev":[-0.04138,-0.02104,-0.01937,-0.01401,-0.01043,-0.00306,0.00247,0.0063,0.01922,0.01323,0.03195],"devBase":-0.01425,"spots":{"204":3.03e-05,"208":3.04e-05,"212":2.988e-05,"216":2.97e-05,"220":3.062e-05,"250":0.000747,"252":4.68e-05,"254":0.0007374,"256":0.0001203,"258":0.0009884,"260":0.000125,"262":0.000988,"264":0.0001209,"266":0.0009964,"268":0.0001185,"270":0.0009815,"274":0.0009863,"278":0.0009907,"282":0.003584,"286":0.0006616,"296":4.7e-06,"298":0.0007398,"300":6.34e-05,"302":0.0009894,"304":7.645e-05,"306":0.000742,"308":9.058e-05,"310":0.0009827,"312":9.237e-05,"314":0.0009884,"316":9.352e-05,"318":0.0009908,"320":1.582e-05,"322":0.0009701,"324":1.485e-05,"326":0.0009743,"328":5.608e-05,"330":0.003583,"332":1.123e-05,"334":0.0006682,"344":4.615e-05,"346":0.001726,"348":0.0001108,"350":0.001721,"352":0.000177,"354":0.001727,"356":0.0001782,"358":0.001725,"360":0.0001919,"362":0.001973,"364":0.0001896,"366":0.001947,"368":9.095e-05,"370":0.001958,"372":9.213e-05,"374":0.001955,"376":0.0003316,"378":0.007125,"380":5.885e-05,"382":0.001317,"392":0.0001593,"394":0.001729,"396":0.0002403,"398":0.001721,"400":0.0002987,"402":0.001973,"404":0.0003006,"406":0.001718,"408":0.0002717,"410":0.001701,"412":0.0002525,"414":0.001957,"416":0.0001809,"418":0.001947,"420":0.0001833,"422":0.001947,"424":0.0006664,"426":0.007148,"428":0.0001263,"430":0.001323,"440":0.0003528,"442":0.002706,"444":0.0004345,"446":0.002708,"448":0.0005063,"450":0.002695,"452":0.0005611,"454":0.002695,"456":0.0005362,"458":0.002694,"460":0.0004673,"462":0.002691,"464":0.0003538,"466":0.002918,"468":0.0003594,"470":0.002913,"472":0.001288,"474":0.01066,"476":0.0002341,"478":0.001977,"488":0.0005651,"490":0.002703,"492":0.0006316,"494":0.002697,"496":0.0007263,"498":0.002672,"500":0.0005893,"502":0.002932,"504":0.000597,"506":0.002687,"508":0.0006925,"510":0.002669,"512":0.000559,"514":0.002667,"516":0.0005958,"518":0.00292,"520":0.002141,"522":0.01065,"524":0.0003919,"526":0.001968,"536":0.0007025,"538":0.003679,"540":0.00075,"542":0.003674,"544":0.0008073,"546":0.00369,"548":0.0006984,"550":0.003678,"552":0.000697,"554":0.00366,"556":0.0009612,"558":0.003645,"560":0.0008811,"562":0.003645,"564":0.0008864,"566":0.003637,"568":0.003105,"570":0.01418,"572":0.0005687,"574":0.002612,"584":0.001149,"586":0.005872,"588":0.001407,"590":0.006607,"592":0.001112,"594":0.006573,"596":0.000959,"598":0.006555,"600":0.0009907,"602":0.006815,"604":0.001701,"606":0.006535,"608":0.001446,"610":0.006548,"612":0.001577,"614":0.006522,"616":0.006684,"618":0.0239,"620":0.001103,"622":0.004651,"632":0.001939,"634":0.006851,"636":0.002121,"638":0.005856,"640":0.001135,"642":0.006557,"644":0.0009944,"646":0.006563,"648":0.0009294,"650":0.006534,"652":0.002577,"654":0.006506,"656":0.002322,"658":0.006519,"660":0.002462,"662":0.00651,"664":0.01006,"666":0.02385,"668":0.001576,"670":0.004656,"680":0.001778,"682":0.005863,"684":0.001861,"686":0.005828,"688":0.0008913,"690":0.004845,"692":0.0007259,"694":0.005582,"696":0.0007254,"698":0.005557,"700":0.002893,"702":0.005789,"704":0.00299,"706":0.005538,"708":0.003136,"710":0.005521,"712":0.01261,"714":0.02025,"716":0.002057,"718":0.003981,"728":0.002044,"730":0.005861,"732":0.002038,"734":0.005828,"736":0.001185,"738":0.005825,"740":0.001011,"742":0.004827,"744":0.0009947,"746":0.005547,"748":0.003855,"750":0.005542,"752":0.003802,"754":0.005546,"756":0.003983,"758":0.005526,"760":0.01563,"762":0.02024,"764":0.002646,"766":0.003968,"776":0.002182,"778":0.004856,"780":0.002343,"782":0.004842,"784":0.001204,"786":0.004828,"788":0.001099,"790":0.004824,"792":0.0009951,"794":0.003857,"796":0.004395,"798":0.004583,"800":0.004451,"802":0.004805,"804":0.004573,"806":0.00455,"808":0.01794,"810":0.01668,"812":0.003076,"814":0.003301,"824":0.001938,"826":0.004854,"828":0.002075,"830":0.004833,"832":0.001385,"834":0.00483,"836":0.00119,"838":0.004819,"840":0.001251,"842":0.004819,"844":0.005429,"846":0.003839,"848":0.00523,"850":0.004569,"852":0.005376,"854":0.004548,"856":0.0209,"858":0.01665,"860":0.003674,"862":0.003316,"872":0.001696,"874":0.003878,"876":0.001804,"878":0.003867,"880":0.001231,"882":0.003846,"884":0.0005121,"886":0.003853,"888":0.0005027,"890":0.003833,"892":0.004914,"894":0.003817,"896":0.004808,"898":0.002856,"900":0.005359,"902":0.003827,"904":0.02071,"906":0.01311,"908":0.003818,"910":0.002663,"920":0.0009942,"922":0.00387,"924":0.001112,"926":0.003865,"928":0.0005209,"930":0.003857,"932":0.0005206,"934":0.003849,"936":0.0005202,"938":0.003846,"940":0.004549,"942":0.003824,"944":0.004933,"946":0.00382,"948":0.004846,"950":0.00285,"952":0.01834,"954":0.01311,"956":0.00345,"958":0.002646,"968":0.0007968,"972":0.0009043,"976":0.0003091,"980":0.0002531,"984":0.0002502,"988":0.003594,"992":0.003559,"996":0.00375,"1000":0.01763,"1004":0.003331,"2170":0.0007406,"2172":6.03e-05,"2174":0.0009829,"2176":5.952e-05,"2178":0.000982,"2180":5.992e-05,"2182":0.0009796,"2184":6.072e-05,"2186":0.0009725,"2188":5.817e-05,"2190":0.0009706,"2194":0.0009734,"2198":0.0009738,"2202":0.003644,"2206":0.000492,"2216":4.583e-05,"2218":0.0009821,"2220":6.37e-05,"2222":0.0007353,"2224":6.467e-05,"2226":0.000971,"2228":6.47e-05,"2230":0.00097,"2232":6.51e-05,"2234":0.0009709,"2236":0.000121,"2238":0.0009844,"2240":5.975e-05,"2242":0.0009762,"2244":5.9e-05,"2246":0.0009672,"2248":0.0002276,"2250":0.003614,"2252":1.962e-05,"2254":0.000492,"2264":0.0001057,"2266":0.0009844,"2268":0.0001156,"2270":0.0009711,"2272":9e-06,"2274":0.0007342,"2276":8.475e-06,"2278":0.000978,"2280":8.85e-06,"2282":0.0009763,"2284":0.000132,"2286":0.000962,"2288":0.0001521,"2290":0.0009631,"2292":0.0001538,"2294":0.0009661,"2296":0.000568,"2298":0.003627,"2300":6.59e-05,"2302":0.0004856,"2312":0.0002493,"2314":0.0009786,"2316":0.0002563,"2318":0.0009812,"2320":0.0001012,"2322":0.0009826,"2324":0.0001033,"2326":0.000732,"2328":0.0001028,"2330":0.0009759,"2332":0.0003286,"2334":0.0009682,"2336":0.0003137,"2338":0.0009754,"2340":0.0003083,"2342":0.0009634,"2344":0.001162,"2346":0.003611,"2348":0.0001423,"2350":0.0004858,"2360":0.0004152,"2362":0.000982,"2364":0.0004428,"2366":0.0009665,"2368":0.0001392,"2370":0.0009659,"2372":0.0001597,"2374":0.0009648,"2376":0.0001346,"2378":0.0007327,"2380":0.0004072,"2382":0.0009605,"2384":0.0004288,"2386":0.0009617,"2388":0.0004199,"2390":0.0009592,"2392":0.001593,"2394":0.003595,"2396":0.0001963,"2398":0.0004886,"2408":0.0005365,"2410":0.0009704,"2412":0.0005563,"2414":0.0009721,"2416":0.0002425,"2418":0.0009581,"2420":0.0002386,"2422":0.0009752,"2424":0.0002656,"2426":0.0009622,"2428":0.000653,"2430":0.0007185,"2432":0.0006046,"2434":0.0009687,"2436":0.0006034,"2438":0.0009541,"2440":0.002267,"2442":0.00361,"2444":0.0002849,"2446":0.000489,"2456":0.0005793,"2458":0.0009689,"2460":0.0005663,"2462":0.0009669,"2464":0.0002864,"2466":0.0009717,"2468":0.000111,"2470":0.000972,"2472":0.0001042,"2474":0.0009698,"2476":0.000721,"2478":0.0009647,"2480":0.0006756,"2482":0.0007223,"2484":0.0008071,"2486":0.0009603,"2488":0.003013,"2490":0.003584,"2492":0.000382,"2494":0.0004892,"2504":0.0004535,"2506":0.0009732,"2508":0.0004638,"2510":0.0009778,"2512":0.0001308,"2514":0.0009561,"2516":0.0001391,"2518":0.0009562,"2520":0.0001339,"2522":0.0009651,"2524":0.0007202,"2526":0.0009681,"2528":0.0007985,"2530":0.0009576,"2532":0.0008879,"2534":0.0007187,"2536":0.003211,"2538":0.003598,"2540":0.0004274,"2542":0.0004864,"3178":0.0001853,"3182":0.0003748,"3186":0.000369,"3190":0.0003706,"3194":0.0003677,"3198":0.0003659,"3202":0.000371,"3206":0.0003662,"3210":0.001351,"3214":0.0002463,"3226":0.000372,"3230":0.0001871,"3234":0.0003667,"3238":0.0003695,"3242":0.000368,"3246":0.0003647,"3250":0.0003674,"3254":0.0003675,"3258":0.001347,"3262":0.00025,"3274":0.0003714,"3278":0.0003616,"3282":0.0001822,"3286":0.0003645,"3290":0.0003666,"3294":0.0003691,"3298":0.0003637,"3302":0.0003676,"3306":0.001335,"3310":0.0002452,"3322":0.0003668,"3326":0.0003693,"3330":0.0003626,"3334":0.0001854,"3338":0.0003707,"3342":0.000367,"3346":0.0003614,"3350":0.0003663,"3354":0.001327,"3358":0.0002503,"3370":0.0003665,"3374":0.0003718,"3378":0.0003632,"3382":0.0003635,"3386":0.00018,"3390":0.0003699,"3394":0.0003692,"3398":0.0003673,"3402":0.001318,"3406":0.0002467,"3418":0.0003707,"3422":0.0003654,"3426":0.0003635,"3430":0.0003613,"3434":0.0003666,"3438":0.0001792,"3442":0.0003583,"3446":0.0003579,"3450":0.001324,"3454":0.000244,"3466":0.0003625,"3470":0.0003599,"3474":0.0003627,"3478":0.0003605,"3482":0.0003608,"3486":0.000356,"3490":0.0001773,"3494":0.0003601,"3498":0.001317,"3502":0.0002432,"3514":0.0003548,"3518":0.0003622,"3522":0.0003616,"3526":0.0003595,"3530":0.0003638,"3534":0.0003553,"3538":0.0003571,"3542":0.0001788,"3546":0.001309,"3550":0.0002418,"3562":0.007231,"3566":0.007209,"3570":0.007209,"3574":0.007196,"3578":0.007167,"3582":0.007142,"3586":0.007143,"3590":0.007126,"3594":0.02285,"3598":0.005124,"3610":0.000367,"3614":0.0003595,"3618":0.0003664,"3622":0.0003653,"3626":0.0003632,"3630":0.000364,"3634":0.0003537,"3638":0.0003621,"3642":0.001379,"3646":0.0001217}}};
+</script>
+
+<script>
+{
+/* ---------- settings & persistence ---------- */
+const PRESETS=[
+ {id:'strip6',name:'6-deck shoe, S17',sub:'Las Vegas Strip standard: DAS, late surrender',r:{decks:6,h17:false,das:true,ls:true,dbl:'any',bj:1.5,pen:75,max:4}},
+ {id:'h17six',name:'6-deck shoe, H17',sub:'Most common Vegas shoe today: DAS, late surrender',r:{decks:6,h17:true,das:true,ls:true,dbl:'any',bj:1.5,pen:75,max:4}},
+ {id:'eight',name:'8-deck shoe',sub:'S17, DAS, no surrender',r:{decks:8,h17:false,das:true,ls:false,dbl:'any',bj:1.5,pen:80,max:4}},
+ {id:'dd',name:'Double deck',sub:'Hand-pitched, H17, DAS',r:{decks:2,h17:true,das:true,ls:false,dbl:'any',bj:1.5,pen:65,max:4}},
+ {id:'sd',name:'Single deck, 3 to 2',sub:'Downtown classic: H17, no DAS',r:{decks:1,h17:true,das:false,ls:false,dbl:'any',bj:1.5,pen:60,max:2}},
+ {id:'sd65',name:'Single deck, 6 to 5',sub:'Casino-floor single deck: H17, no DAS',r:{decks:1,h17:true,das:false,ls:false,dbl:'any',bj:1.2,pen:60,max:2}},
+];
+const DEF={rules:{...PRESETS[0].r},preset:'strip6',chips:true,ask:'1',tc:false,auto:false,speed:'normal',showCount:false,dkPer:1,dkPace:'tap',playOut:true,rated:true,unit:25,ramp:'8'};
+const CATS=['hard','soft','pair','double','surrender','deviation','insurance'];
+const NEWST=()=>({cat:Object.fromEntries(CATS.map(k=>[k,[0,0]])),cq:0,cqOk:0,tq:0,tqOk:0,miss:[],streak:0,best:0,dk:0,dkOk:0,dkBest:0});
+const NEWRT=()=>({bs:newBS(),ct:newCT()});
+let st={set:structuredClone(DEF),stats:NEWST(),bank:1000,view:'play',dcats:['soft','pair'],rating:NEWRT(),leak:null};
+function save(){try{localStorage.setItem('bjt1',JSON.stringify(st))}catch(e){}}
+function load(d){
+  let s=d&&d.set?d:null;
+  if(!s){try{s=JSON.parse(localStorage.getItem('bjt1')||'null')}catch(e){}}
+  if(s&&s.set){const ns=NEWST();st={...st,...s,set:{...DEF,...s.set,rules:{...DEF.rules,...s.set.rules}},stats:{...ns,...s.stats,cat:{...ns.cat,...(s.stats&&s.stats.cat)}}}
+    if(!['1','2','3','5','10','shoe','never'].includes(st.set.ask))st.set.ask='1';
+    const rt=s.rating;st.rating=rt&&rt.bs&&rt.ct&&rt.ct.H&&rt.ct.H.length===EV_K?rt:NEWRT();if(!RAMPS[st.set.ramp])st.set.ramp='8'}
+}
+const R=()=>st.set.rules;
+const $=id=>document.getElementById(id);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const SPD={fast:140,normal:320,slow:560};
+const sp=()=>SPD[st.set.speed]||320;
+const upName=u=>u===11?'A':String(u);
+const ACT={H:'Hit',S:'Stand',D:'Double',P:'Split',R:'Surrender',I:'Take insurance',N:'No insurance'};
+const fmt=n=>(n>0?'+':'')+n;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+let toastT;
+function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toastT);toastT=setTimeout(()=>t.style.display='none',1900)}
+
+/* ---------- views ---------- */
+const SECS={bs:[['play','Play'],['drill','Drill']],ct:[['cplay','Count play'],['cdrill','Count drill'],['dev','Deviation drill'],['deck','Deck countdown']],st:[]};
+const secOf=v=>v==='stats'?'st':['cplay','cdrill','dev','deck'].includes(v)?'ct':'bs';
+let view='play',gen=0;
+const isCount=()=>view==='cplay'||view==='cdrill';
+const isDrill=()=>view==='drill'||view==='dev';
+const chipsOn=()=>(st.set.chips||view==='cplay')&&!isDrill()&&view!=='cdrill';
+
+/* ---------- game state: one table per mode ---------- */
+const newGame=()=>({shoe:[],pos:0,cut:0,rc:0,seats:Array(7).fill(null),dealer:[],holeUp:false,phase:'bet',cur:null,rounds:0,busy:false,dealerBJ:false,ins:null,stale:false});
+const GS={};let G=newGame();
+let chip=25,erase=false;
+let cid=0;
+function buildShoe(){
+  const s=[];for(let d=0;d<R().decks;d++)for(const su of SUITS)for(const r of RANKS)s.push({r,s:su});
+  for(let i=s.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[s[i],s[j]]=[s[j],s[i]]}
+  G.shoe=s;G.pos=0;G.rc=0;G.cut=Math.floor(s.length*R().pen/100);G.rounds=0;
+}
+function useGame(v){
+  const k=v==='cplay'||v==='cdrill'||v==='drill'||v==='dev'?v:'play';
+  if(!GS[k]){G=GS[k]=newGame();buildShoe();if(k==='play'||k==='cplay'||k==='cdrill'){G.seats[2]={bet:25,hands:[]};G.seats[4]={bet:25,hands:[]}}}
+  G=GS[k];
+  if(G.stale){ // a round was interrupted by switching modes: give the chips back and clear the table
+    if(k==='play'||k==='cplay'||k==='cdrill')mine().forEach(({h})=>{if(st.set.chips||k==='cplay')st.bank+=h.bet});
+    G.stale=false;G.busy=false;G.phase='bet';G.cur=null;G.dealer=[];G.seats.forEach(s=>{if(s)s.hands=[]});
+  }
+}
+function draw(up=true){
+  if(G.pos>=G.shoe.length){buildShoe();toast('Shoe ran out: reshuffled')}
+  const c={...G.shoe[G.pos++],id:++cid,fresh:true};
+  if(up)G.rc+=hilo(c.r);
+  return c;
+}
+const decksLeft=()=>Math.max(0.5,Math.round((G.shoe.length-G.pos)/26)/2);
+const trueCount=()=>G.rc/decksLeft();
+const tc1=()=>Math.round(trueCount()*10)/10;
+const tcNow=()=>view==='dev'?D.tc:trueCount();
+
+function seatPos(i){const th=Math.PI*(0.1+0.8*i/6);return{x:50+41*Math.cos(th),y:34+52*Math.sin(th)}}
+const BOTBET=0;const BOTICON='<svg class="bot" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="2.5" x2="12" y2="6"/><circle cx="12" cy="2.5" r="1.3" fill="currentColor" stroke="none"/><rect x="4" y="6" width="16" height="12" rx="3.5"/><circle cx="9" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r="1.6" fill="currentColor" stroke="none"/><line x1="9.5" y1="15.5" x2="14.5" y2="15.5"/><line x1="2" y1="10" x2="2" y2="14"/><line x1="22" y1="10" x2="22" y2="14"/></svg>';const isBot=i=>!!(G.seats[i]&&G.seats[i].bot);
+const mine=()=>allHands().filter(({i})=>!isBot(i));
+function allHands(){const a=[];G.seats.forEach((s,i)=>{if(s&&s.hands)s.hands.forEach((h,j)=>a.push({h,i,j}))});return a}
+const curHand=()=>G.cur?G.seats[G.cur.i].hands[G.cur.j]:null;
+const upVal=()=>val(G.dealer[0].r);
+const RR=()=>(view==='drill'&&D.cat==='surrender')||(view==='dev'&&D.e&&D.e.sur)?{...R(),ls:true}:R();
+
+function opts(h,seat){
+  const r=RR(),two=h.cards.length===2;
+  const pair=two&&val(h.cards[0].r)===val(h.cards[1].r);
+  const aces=pair&&h.cards[0].r==='A';
+  const afford=!chipsOn()||st.bank>=h.bet;
+  return{H:true,S:true,
+    D:two&&!h.splitAces&&(!h.split||r.das)&&dblTotalOK(h.cards,r)&&afford,
+    P:pair&&seat.hands.length<r.max&&!(aces&&h.split)&&afford,
+    R:two&&r.ls&&!h.split&&seat.hands.length===1};
+}
+function catOf(cs,o){const{soft}=total(cs);if(o.P)return'pair';return soft?'soft':'hard'}
+function spotName(cs,u,o){
+  const{t,soft}=total(cs);const us=' vs '+upName(u);
+  if(o.P){const v=val(cs[0].r);return'Pair of '+(v===11?'aces':v===10?'tens':v+'s')+us}
+  if(soft)return'Soft '+t+(cs.length===2?' (A,'+(t-11)+')':'')+us;
+  return'Hard '+t+us;
+}
+/* chart cells */
+const CODE_TXT={H:'hit',S:'stand',D:'double',Ds:'double (stand if you can’t)',P:'split',Rh:'surrender',Rs:'surrender',Rp:'surrender'};
+function chartCode(kind,k,u){
+  const r=R();
+  let c;
+  if(kind==='pair'){const cs=k===11?[{r:'A'},{r:'A'}]:[{r:String(k)},{r:String(k)}];c=baseCode(cs,u,r,true);if((c==='D'||c==='Ds')&&!dblTotalOK(cs,r))c=c==='D'?'H':'S'}
+  else{c=kind==='soft'?softCode(k,u,r):hardCode(k,u,r);
+    if(c==='D'||c==='Ds'){const ok=kind==='hard'?(r.dbl==='any'||(r.dbl==='9'?inR(k,9,11):inR(k,10,11))):r.dbl==='any';if(!ok)c=c==='D'?'H':'S'}}
+  if(!r.ls&&c[0]==='R')c=c==='R'?'H':c==='Rs'?'S':'P';
+  if(c==='R')c='Rh';
+  return c;
+}
+const rng=us=>{const out=[];let s=us[0],p=us[0];for(const u of us.slice(1).concat(99)){if(u===p+1){p=u;continue}out.push(s===p?upName(s):upName(s)+'–'+upName(p));s=p=u}return out.join(', ')};
+function rowHint(kind,k){
+  const groups=[];UPS.forEach(u=>{const t=CODE_TXT[chartCode(kind,k,u)];const g=groups.find(g=>g.t===t);g?g.u.push(u):groups.push({t,u:[u]})});
+  if(groups.length===1)return groups[0].t+' against everything';
+  return groups.map(g=>g.t+' vs '+rng(g.u)).join(', ');
+}
+function hintFor(cs,o){
+  const{t,soft}=total(cs);
+  if(o.P){const v=val(cs[0].r);return{kind:'pair',k:v,label:'Pair of '+(v===11?'A':v)+'s'}}
+  if(soft&&t<21&&t>=13)return{kind:'soft',k:t-11,label:'Soft '+t};
+  if(!soft&&t>=5&&t<=21)return{kind:'hard',k:Math.min(Math.max(t,7),17),label:'Hard '+t};
+  return null;
+}
+const devWhen=e=>e.note?fmt(e.idx)+' or higher':e.cmp==='ge'?fmt(e.idx)+' or higher':'below '+fmt(e.idx);
+const devPlay=e=>e.note?'Surrender':ACT[e.act];
+const devLab=e=>e.kind==='ins'?'Insurance':e.kind==='pair'?'T,T vs '+upName(e.u):e.t+' vs '+upName(e.u);
+/* index plays that exist for this hand (used to explain count decisions) */
+function devList(cs,u,o){const{t,soft}=total(cs);if(soft)return[];return DEVS.map(e=>devRule(e,RR())).filter(e=>e&&e.kind!=='ins'&&e.u===u&&e.t===t&&(!e.sur||o.R)&&(e.kind==='pair'?o.P&&val(cs[0].r)===10:!(o.P&&val(cs[0].r)===10))&&!(e.act==='D'&&!o.D))}
+let lastSpot=null;
+
+/* ---------- Your Edge: connects the game to the rating models ---------- */
+const RAMPS={'4':[[2,2],[3,3],[4,4]],'8':[[2,2],[3,4],[4,6],[5,8]],'12':[[2,2],[3,4],[4,8],[5,10],[6,12]]};
+const RAMPNAME={'4':'1–4','8':'1–8','12':'1–12'};
+const rampUnits=tc=>{let n=1;for(const[t,u] of RAMPS[st.set.ramp]||RAMPS['8'])if(Math.floor(tc+1e-9)>=t)n=u;return n};
+const clampTc=t=>Math.max(-6,Math.min(10,Math.round(t)));
+let customEdge={};try{customEdge=JSON.parse(localStorage.getItem('bjtEdge')||'{}')}catch(e){}
+let simJob=null;
+function nearestEdge(r){let bp=PRESETS[0],bsc=1e9;for(const p of PRESETS){const q=p.r,s=Math.abs(Math.log(q.decks/r.decks))*3+(q.h17!==r.h17)+(q.das!==r.das)+(q.ls!==r.ls)+(q.bj!==r.bj)*3+(q.dbl!==r.dbl)+Math.abs(q.pen-r.pen)/20;if(s<bsc){bsc=s;bp=p}}return EDGE_DATA[rulesKey(bp.r)]}
+/* edge tables for the current rules: simulated ahead of time for the presets, simulated here for custom rules */
+function edgeData(){
+  const k=rulesKey(R());
+  if(EDGE_DATA[k])return EDGE_DATA[k];
+  if(customEdge[k])return customEdge[k];
+  if(!simJob||simJob.k!==k)startSim(k);
+  const n=nearestEdge(R());return{...n,estimating:true};
+}
+function startSim(k){
+  const r={...R()},job={k,bs:newAcc(),dv:newAcc(),S1:{rc:0},S2:{rc:0},done:0,total:1500000};simJob=job;
+  const step=()=>{
+    if(simJob!==job)return;
+    simRun(r,20000,false,job.bs,job.S1);simRun(r,20000,true,job.dv,job.S2);job.done+=20000;
+    if(job.done<job.total){setTimeout(step,10);return}
+    customEdge[k]=edgeSummary(job.bs,job.dv);const ks=Object.keys(customEdge);while(ks.length>4)delete customEdge[ks.shift()];
+    try{localStorage.setItem('bjtEdge',JSON.stringify(customEdge))}catch(e){}
+    simJob=null;renderEdge();if(view==='stats')renderStats();
+  };
+  setTimeout(step,400);
+}
+const ratable=()=>view==='play'||view==='drill'||(view==='cplay'&&!st.set.auto);
+const fmtE=v=>(v>=0.005?'+':v<=-0.005?'−':'')+Math.abs(v).toFixed(2)+'%';
+function rankOf(v,P){if(v>0)return'Advantage player';const d=v-P;return d>=-0.05?'Perfect basic':d>=-0.5?'Sharp':d>=-1.5?'Regular':'Tourist'}
+function ratings(){const ed=edgeData(),bs=bsRate(st.rating.bs,ed,R());return{bs,ct:ctRate(st.rating.ct,ed,bs.v)}}
+function pushHist(X,v){if(X.hands%10===0&&X.hands>=RT.CAL){X.hist.push(Math.round(v*1000)/1000);if(X.hist.length>300)X.hist.shift()}}
+/* grade one decision for the rating (only in rated rounds) */
+function rateDecision(h,s,o,u,b,a){
+  const r=RR();
+  if(view==='play'||view==='drill'){const ref=best(h.cards,u,r,o),id=spotId(h.cards,u,o);bsUpdate(st.rating.bs,id,evCost(r,0,h.cards,u,ref,a),a!==ref,spotMwc(r,id));return}
+  if(view==='cplay'&&s.rc){
+    const tc=clampTc(trueCount()),ref=best(h.cards,u,r,o);
+    if(a===b.a&&b.a!==ref)s.rc.gain+=Math.max(0,evAction(r,tc,h.cards,u,a)-evAction(r,tc,h.cards,u,ref));
+    else s.rc.cost+=evCost(r,tc,h.cards,u,ref,a);
+  }
+}
+function rateInsurance(a){
+  if(!G.rated)return;
+  if(view==='play'){const mw=spotMwc(R(),RT.INS);G.seats.forEach(s=>{if(s&&s.hands&&s.hands.length)bsUpdate(st.rating.bs,RT.INS,a==='I'?mw:0,a==='I',mw)});return}
+  if(view==='cplay'){const tc=trueCount(),ins=evTable(R(),clampTc(tc),11).ins;G.seats.forEach(s=>{if(s&&s.rc&&a==='I'){if(tc>=3)s.rc.gain+=Math.max(0,ins);else s.rc.cost+=Math.max(0,-ins)}})}
+}
+/* a rated round is over: count the hands and add the counting data */
+function finishRated(){
+  if(!G.rated)return;G.rated=false;
+  if(view==='play'||view==='drill'){
+    const B=st.rating.bs,n=view==='drill'?1:G.seats.filter(s=>s&&!s.bot&&s.hands&&s.hands.length).length;
+    for(let j=0;j<n;j++){B.hands++;if(B.hands%10===0)pushHist(B,bsRate(B,edgeData(),R()).v)}
+  }
+  if(view==='cplay'){const C=st.rating.ct;G.seats.forEach(s=>{if(s&&s.rc){ctUpdate(C,s.rc.k,s.rc.b,s.rc.cost,s.rc.gain);s.rc=null;if(C.hands%10===0)pushHist(C,ratings().ct.v)}})}
+  save();renderEdge();
+}
+function renderEdge(){
+  const p=$('edgePill');if(!p)return;
+  const ct=secOf(view)==='ct',R2=ratings(),r=ct?R2.ct:R2.bs,on=st.set.rated;
+  p.classList.toggle('paused',!on);
+  p.innerHTML=`<small>${ct?'Counting edge':'Your edge'}</small><span>${r.cal?`<b class="cal">Calibrating</b><i>${r.hands}/${RT.CAL}</i>`:`<b>${fmtE(r.v)}</b><i>${rankOf(r.v,r.P)}</i>`}</span>${on?'':'<em>Paused</em>'}`;
+  p.setAttribute('aria-label',`${ct?'Counting edge':'Your edge'}: ${r.cal?'calibrating, '+r.hands+' of '+RT.CAL+' hands':fmtE(r.v)+', '+rankOf(r.v,r.P)}${on?'':'. Unrated, rating paused'}. Open the guide`);
+  const t=$('ratedTog');if(t){t.setAttribute('aria-checked',on);t.classList.toggle('off',!on)}
+}
+/* the edge bar: house wins on the left, you win on the right */
+function edgeBar(r){
+  const lo=Math.min(-3,Math.floor(r.P-2.5)),hi=2,pos=x=>Math.max(0,Math.min(100,(x-lo)/(hi-lo)*100));
+  const ticks=[];for(let x=Math.ceil(lo);x<=hi;x++)ticks.push(`<span style="left:${pos(x)}%">${x>0?'+':x<0?'−':''}${Math.abs(x)}%</span>`);
+  return`<div class="ebar" aria-hidden="true"><div class="track"></div>${r.cal?'':`<s class="band" style="left:${pos(r.v-r.band)}%;width:${pos(r.v+r.band)-pos(r.v-r.band)}%"></s>`}<i class="zero" style="left:${pos(0)}%"></i><i class="gold" style="left:${pos(r.P)}%"></i>${r.cal?'':`<b class="mk" style="left:${pos(r.v)}%"></b>`}</div><div class="eticks" aria-hidden="true">${ticks.join('')}</div><div class="eends"><span>◀ House wins</span><span class="gl">▮ Perfect basic strategy ${fmtE(r.P)}</span><span>You win ▶</span></div>`;
+}
+function spark(h){
+  if(h.length<2)return'<p class="note" style="margin:6px 0 0">Your trend appears once calibration is done.</p>';
+  const lo=Math.min(...h),hi=Math.max(...h),rg=Math.max(hi-lo,0.2),W=300,H=54;
+  const pts=h.map((v,i)=>`${(i/(h.length-1)*W).toFixed(1)},${(H-4-(v-lo)/rg*(H-8)).toFixed(1)}`).join(' ');
+  return`<svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Trend from ${fmtE(h[0])} to ${fmtE(h[h.length-1])}"><polyline points="${pts}" fill="none" stroke="#6fb0ff" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><div class="eends"><span>${fmtE(h[0])}</span><span>trend over your last ${(h.length-1)*10} rated hands</span><span>${fmtE(h[h.length-1])}</span></div>`;
+}
+function edgeCard(title,r,body){
+  const head=r.cal?`<div class="ebig"><b class="cal">Calibrating</b><span>${r.hands} of ${RT.CAL} rated hands</span></div>`:`<div class="ebig"><b>${fmtE(r.v)}</b><span>± ${r.band.toFixed(2)}% · <strong>${rankOf(r.v,r.P)}</strong> · ${r.hands} rated hands</span></div>`;
+  return`<div class="ecard"><h2>${title}</h2>${head}${r.est?'<p class="note" style="margin:0">Estimating the edges for your custom rules…</p>':''}${edgeBar(r)}${body}</div>`;
+}
+function renderEdgeStats(){
+  const{bs,ct}=ratings(),S=st.stats,pc=a=>a[1]?Math.round(a[0]/a[1]*100)+'%':'–';
+  const leaks=bs.leaks.length?`<h3>Biggest leaks</h3><ul class="leaks">${bs.leaks.map(l=>{const s=spotFromId(l.id),ok=l.id!==RT.INS&&spotCards(s).length===2;return`<li><span>${l.id===RT.INS?'Taking insurance':spotLabel(s)}<small>costs you ${l.edge.toFixed(2)}% of edge</small></span>${ok?`<button class="ghost" data-leak="${l.id}">Drill this</button>`:''}</li>`}).join('')}</ul>`:'<p class="note">No leaks yet. Mistakes in rated hands show up here, ranked by what they cost you.</p>';
+  const brk=ct.cal?'':`<div class="ebrk"><div><span>Bet spread</span><b class="${ct.spread>=0?'pos':'neg'}">${fmtE(ct.spread)}</b></div><div><span>Deviations</span><b class="pos">${fmtE(ct.gain)}</b></div><div><span>Misplays</span><b class="neg">${fmtE(-ct.cost)}</b></div></div>`;
+  $('edgeBox').innerHTML=`<div class="ehead"><h2>Your Edge</h2><div class="row" style="margin:0"><button class="ghost" id="edgeHelp">How it works</button><button class="ghost" id="resetRating">Reset ratings</button></div></div>
+  <div class="grid2e">${edgeCard('Basic strategy',bs,spark(st.rating.bs.hist)+leaks)}${edgeCard('Counting',ct,brk+spark(st.rating.ct.hist)+`<div class="stats" style="margin-top:10px"><div><b>${S.cq?Math.round(S.cqOk/S.cq*100)+'%':'–'}</b>count accuracy</div><div><b>${pc(S.cat.deviation)}</b>deviation accuracy</div><div><b>${RAMPNAME[st.set.ramp]}</b>bet ramp, 1 unit = ${st.set.unit}</div></div>`)}</div>
+  ${st.set.rated?'':'<p class="note" style="margin:8px 0 0">Unrated play is on, so these numbers are paused.</p>'}`;
+}
+function renderGuide(){
+  const{bs,ct}=ratings();
+  $('guideNow').innerHTML=`Right now: basic strategy <b>${bs.cal?'calibrating':fmtE(bs.v)}</b>, counting <b>${ct.cal?'calibrating':fmtE(ct.v)}</b>. Perfect basic strategy in this game is <b>${fmtE(bs.P)}</b>.`;
+}
+
+/* ---------- recording & coach ---------- */
+function record(cs,u,o,b,chose){
+  const S=st.stats,ok=b.a===chose;
+  const bump=k=>{S.cat[k][1]++;if(ok)S.cat[k][0]++};
+  bump(catOf(cs,o));if(b.a==='D')bump('double');if(b.a==='R')bump('surrender');
+  if(b.near&&b.near.length)bump('deviation');
+  S.streak=ok?S.streak+1:0;S.best=Math.max(S.best,S.streak);
+  const h=hintFor(cs,o);lastSpot=h?{...h,u}:null;
+  if(!ok){S.miss.unshift({cards:cs.map(c=>c.r),u,best:b.a,chose,name:spotName(cs,u,o)+(b.tc!=null?' (count '+fmt(b.tc)+')':''),dev:b.tc!=null});S.miss=S.miss.slice(0,40)}
+  save();
+}
+let coachLast='';
+function costLine(cs,u,o,b,chose){
+  const counting=b.tc!=null,c=evCost(RR(),counting?clampTc(b.tc):0,cs,u,b.a,chose);
+  if(c<0.0005)return'<p class="cost">Cost: almost nothing. The two plays are nearly equal here.</p>';
+  let t=`<p class="cost">Cost: about <b>${(c*100).toFixed(1)}%</b> of this bet`;
+  if(!counting){const f=edgeSpots(edgeData())[spotId(cs,u,o)]||0;if(f*c>=0.00005)t+=`. Playing it this way every time costs <b>${(f*c*100).toFixed(2)}%</b> of your edge`}
+  return t+'.</p>';
+}
+function feedback(ok,cs,u,o,b,chose){
+  const h=hintFor(cs,o),name=spotName(cs,u,o),counting=b.tc!=null;
+  const basic=h?`<p>Basic strategy for ${h.label}: ${rowHint(h.kind,h.k)}.</p>`:'';
+  let idx='';
+  if(counting){
+    if(b.near.length)idx=b.near.map(e=>{const on=devMet(e,b.tc);return`<div class="idx">Index play: ${devPlay(e)} ${devLab(e)} at true count <b>${devWhen(e)}</b>. The count is ${fmt(b.tc)}, so it ${on?'<span class="ok">applies</span>':'<span class="no">doesn’t apply</span>'}.</div>`}).join('');
+    else idx=`<div class="idx">No count deviation for this hand: play basic strategy at any count.</div>`;
+  }
+  if(ok){coachLast=`<div class="big ok">Correct: ${ACT[chose]}</div><p>${name}${counting?` at true count ${fmt(b.tc)}`:''}. Streak <b>${st.stats.streak}</b>.</p>${counting&&b.near.length?idx:''}`;return}
+  let why;
+  if(!counting)why=basic;
+  else if(b.dev)why=`<p><b>Count deviation.</b> Basic strategy says ${ACT[b.base]}, but the true count is ${fmt(b.tc)}, so ${ACT[b.a].toLowerCase()}.</p>${idx}`;
+  else if(b.near.length)why=`<p>The count isn’t at the index, so play basic strategy: ${ACT[b.a]}.</p>${idx}${basic}`;
+  else why=idx+basic;
+  coachLast=`<div class="big no">Not quite. ${name}: the right play is ${ACT[b.a]}.</div><p>You chose ${ACT[chose]}, and it was played.</p>${costLine(cs,u,o,b,chose)}${why}`;
+}
+function coach(now){const c=$('coach');if(c)c.innerHTML=`<h2>Coach</h2>${coachLast}${now?`<div class="now"${coachLast?'':' style="border:0;margin:0;padding:0"'}>${now}</div>`:''}`}
+
+/* ---------- table rendering ---------- */
+function cardHTML(c,hidden){
+  const f=c.fresh?' data-f="1"':'';c.fresh=false;
+  if(hidden)return`<div class="card back"${f}></div>`;
+  const red=c.s==='♥'||c.s==='♦';
+  return`<div class="card${red?' red':''}"${f}><b>${c.r}</b><i>${c.s}</i><b class="br">${c.r}</b></div>`;
+}
+function flyIn(root){
+  if(reduce.matches)return;
+  const src=root.querySelector('.shoe')||root.querySelector('.deckpile');if(!src)return;
+  const s=src.getBoundingClientRect();
+  root.querySelectorAll('[data-f]').forEach(el=>{const r=el.getBoundingClientRect();
+    el.animate([{transform:`translate(${s.left+s.width/2-r.left-r.width/2}px,${s.top+s.height/2-r.top-r.height/2}px) rotate(-25deg) scale(.8)`},{transform:'none'}],{duration:Math.min(380,sp()*1.1),easing:'cubic-bezier(.2,.7,.3,1)'})});
+}
+const chipFor=v=>v>=500?'c500':v>=100?'c100':v>=25?'c25':v>=5?'c5':'c1';
+function flyChip(i){
+  if(reduce.matches)return;
+  const from=document.querySelector(`.rack [data-chip="${chip}"]`),to=document.querySelector(`[data-bet="${i}"]`);if(!from||!to)return;
+  const a=from.getBoundingClientRect(),b=to.getBoundingClientRect();
+  const el=document.createElement('div');el.className='chip flyer '+chipFor(chip);el.textContent=chip;
+  Object.assign(el.style,{left:a.left+'px',top:a.top+'px',width:a.width+'px',height:a.height+'px'});
+  document.body.appendChild(el);
+  const dx=b.left+b.width/2-a.left-a.width/2,dy=b.top+b.height/2-a.top-a.height/2,sc=b.width/a.width;
+  el.animate([{transform:'none'},{transform:`translate(${dx*0.5}px,${dy*0.5-60}px) scale(${(1+sc)/2})`,offset:.5},{transform:`translate(${dx}px,${dy}px) scale(${sc})`}],{duration:420,easing:'ease-in-out'}).onfinish=()=>el.remove();
+}
+function printSVG(){
+  const r=R();
+  const l1='BLACKJACK PAYS '+(r.bj===1.5?'3 TO 2':r.bj===1.2?'6 TO 5':'EVEN MONEY');
+  const l2=(r.h17?'Dealer hits soft 17':'Dealer stands on all 17s')+' · '+r.decks+(r.decks===1?' deck':' decks')+' · Insurance pays 2 to 1';
+  return`<svg class="print" viewBox="0 0 1000 525" preserveAspectRatio="xMidYMin meet" aria-hidden="true">
+   <defs><path id="arc1" d="M180 175 Q500 365 820 175"/><path id="arc2" d="M200 211 Q500 385 800 211"/></defs>
+   <text font-family="Outfit" font-weight="800" font-size="30" fill="#e9cd7c" letter-spacing="2" text-anchor="middle"><textPath href="#arc1" startOffset="50%">${l1}</textPath></text>
+   <text font-family="Outfit" font-weight="500" font-size="19" fill="#ffffffa0" text-anchor="middle"><textPath href="#arc2" startOffset="50%">${l2}</textPath></text></svg>`;
+}
+function shoeHTML(){
+  const dealt=G.pos/G.shoe.length||0;
+  return`<div class="tray" title="Discard tray"><i style="height:${Math.round(dealt*100)}%"></i></div>${isDrill()?'':`<div class="lbl" style="left:calc(4% + var(--cw)*0.55);top:calc(5% + var(--cw)*1.3)">${(G.pos/52).toFixed(1)} decks out</div>`}`
+   +`<div class="shoe" title="Shoe"><i style="top:${20+Math.round(dealt*60)}%"></i>${G.pos<G.cut?`<b style="left:${12+Math.round((G.cut-G.pos)/(G.shoe.length-G.pos||1)*76)}%"></b>`:''}</div>`;
+}
+function renderFelt(){
+  const f=$('felt');
+  f.innerHTML=view==='deck'?deckFeltHTML():printSVG()+shoeHTML()+tableHTML();
+  flyIn(f);
+}
+function tableHTML(){
+  let h='',dh;
+  if(G.dealer.length){
+    dh=G.dealer.map((c,i)=>cardHTML(c,i===1&&!G.holeUp)).join('');
+    const tt=G.holeUp?total(G.dealer).t:val(G.dealer[0].r);
+    dh=`<div class="hand">${dh}<span class="badge">${G.holeUp?(G.dealerBJ?'Blackjack':tt>21?'Bust '+tt:tt):'Shows '+upName(tt)}</span></div>`;
+  }else dh=`<div class="hand"><div class="card back" style="opacity:.2"></div><div class="card back" style="opacity:.2"></div></div>`;
+  h+=`<div class="dealer">${dh}</div>`;
+  let hud='';
+  if(isCount()&&st.set.showCount)hud=`<div>Running <b>${fmt(G.rc)}</b></div><div>True <b>${fmt(tc1())}</b></div><div>Decks left <b>${decksLeft()}</b></div>`;
+  if(view==='dev')hud=`<div class="tc">True count <b>${fmt(D.tc)}</b></div>`;
+  if(view==='drill')hud=`<div>${DCATS.find(c=>c[0]===D.cat)?.[1]||''} drill</div>`;
+  if(!st.set.rated&&ratable())hud+='<div class="unr">Unrated · rating paused</div>';
+  else if(st.set.rated&&view==='cplay'&&st.set.auto)hud+='<div class="unr">Autoplay · rating paused</div>';
+  h+=`<div class="hud">${hud}</div>`;
+  const betting=!isDrill()&&(G.phase==='bet'||G.phase==='done');
+  G.seats.forEach((s,i)=>{
+    const p=seatPos(i);
+    if(!s){if(betting)h+=`<div class="seat" style="left:${p.x}%;top:${p.y}%">${isCount()&&G.pick===i?`<div class="pick"><button class="add me" data-sit="me" data-i="${i}" aria-label="Take seat ${i+1} yourself">You</button><button class="add ai" data-sit="ai" data-i="${i}" aria-label="Seat an AI player in seat ${i+1}">AI</button></div>`:`<button class="add" data-add="${i}" aria-label="Add a hand in seat ${i+1}">+</button>`}</div>`;return}
+    const hands=(s.hands||[]).map((hd,j)=>{
+      const on=G.cur&&G.cur.i===i&&G.cur.j===j;
+      const tt=total(hd.cards);
+      const badge=hd.cards.length?`<span class="badge">${hd.bj?'BJ':(tt.soft&&tt.t<21&&!hd.done?(tt.t-10)+'/'+tt.t:tt.t)}</span>`:'';
+      const res=hd.res?`<span class="res ${hd.res[0]}">${hd.res[1]}</span>`:'';
+      return`<div class="hand${on?' on':''}">${hd.cards.map(c=>cardHTML(c)).join('')}${badge}${res}</div>`;
+    }).join('');
+    let foot;const who=isCount()?`<button class="who${s.bot?' ai':''}" data-who="${i}" ${betting?'':'disabled'} aria-label="Seat ${i+1} is played by ${s.bot?'an AI player':'you'}${betting?'. Tap to switch':''}">${s.bot?'AI':'You'}</button>`:'';
+    if(chipsOn()){
+      const amt=s.hands&&s.hands.length&&G.phase!=='bet'?s.hands.reduce((a,b)=>a+b.bet,0):(s.bot?BOTBET:s.bet);
+      foot=`<div class="betw"><button class="bet${s.bot?' botbet':''}" data-bet="${i}" aria-label="${s.bot?'AI player in seat '+(i+1)+', no bet':(erase?'Clear the bet on':'Add '+chip+' to')+' seat '+(i+1)}">${s.bot?BOTICON:amt?`<i class="chip ${chipFor(amt)}"></i><span>${amt}</span>`:'Bet'}</button>${betting?`<button class="x" data-rm="${i}" aria-label="Remove this hand">×</button>`:''}${who}</div>`;
+    }else if(isDrill())foot=`<div class="betw" style="display:flex;align-items:center"><span class="note" style="color:#fffc;white-space:nowrap">${s.hands[0]&&s.hands[0].cards.length>=2&&G.dealer.length?spotName(s.hands[0].cards.slice(0,2),upVal(),{P:val(s.hands[0].cards[0].r)===val(s.hands[0].cards[1].r)}):''}</span></div>`;
+    else foot=`<div class="betw">${betting?`<button class="add sit" data-rm="${i}" aria-label="Remove this hand" title="Remove this hand">−</button>`:'<div style="width:var(--bh)"></div>'}${who}</div>`;
+    h+=`<div class="seat${s.hands&&s.hands.length>1?' multi':''}" style="left:${p.x}%;top:${p.y}%${isDrill()?';width:30%':''}"><div class="hands">${hands}</div>${foot}</div>`;
+  });
+  return h;
+}
+const ACTS=[['H','Hit','hit'],['S','Stand','stand'],['D','Double','dbl'],['P','Split','split'],['R','Surrender','sur']];
+function renderBar(){
+  const b=$('bar');
+  if(view==='deck'){deckBar();return}
+  if(G.phase==='ins'){b.innerHTML=`<button class="act stand" data-a="I">Insurance<small>I</small></button><button class="act hit" data-a="N">No insurance<small>N</small></button>`;return}
+  if(G.phase==='play'&&!(isCount()&&st.set.auto)){
+    const h=curHand();const o=h?opts(h,G.seats[G.cur.i]):{};
+    b.innerHTML=ACTS.map(([k,n,c])=>`<button class="act ${c}" data-a="${k}" ${o[k]&&!G.busy?'':'disabled'}>${n}<small>${k}</small></button>`).join('');
+    return;
+  }
+  if(isDrill()){b.innerHTML=G.phase==='done'?`<button class="act deal" id="dNext">Next hand<small>Enter</small></button>`:ACTS.map(([k,n,c])=>`<button class="act ${c}" disabled>${n}<small>${k}</small></button>`).join('');return}
+  let h='';
+  if(chipsOn())h+=`<div class="rack" role="group" aria-label="Pick a chip, then tap a bet circle">${[5,25,100,500].map(v=>`<button class="chip ${chipFor(v)}" data-chip="${v}" aria-pressed="${!erase&&chip===v}" aria-label="Chip ${v}">${v}</button>`).join('')}<button class="tool" id="eraser" aria-pressed="${erase}">Clear a bet</button><button class="tool" id="clrAll">Clear all</button></div>`;
+  h+=`<button class="act deal" id="deal" ${G.busy||!(G.phase==='bet'||G.phase==='done')?'disabled':''}>Deal<small>Enter</small></button>`;
+  if(chipsOn())h+=`<span class="note">Bankroll <b style="color:var(--gold);font-size:18px">${st.bank}</b></span>`;
+  b.innerHTML=h;
+}
+function sessionHTML(){
+  const S=st.stats;let n=0,ok=0;['hard','soft','pair'].forEach(k=>{n+=S.cat[k][1];ok+=S.cat[k][0]});
+  const r=R(),pc=a=>a[1]?Math.round(a[0]/a[1]*100)+'%':'–';
+  let h;
+  if(view==='deck')h=`<div><b>${S.dk?Math.round(S.dkOk/S.dk*100)+'%':'–'}</b>last cards right</div><div><b>${S.dkBest?S.dkBest.toFixed(1)+'s':'–'}</b>best time</div><div><b>${S.dk}</b>decks</div>`;
+  else{
+    h=`<div><b>${n?Math.round(ok/n*100)+'%':'–'}</b>strategy</div><div><b>${S.streak}</b>streak (best ${S.best})</div>`;
+    if(isCount()||view==='dev')h+=`<div><b>${pc(S.cat.deviation)}</b>deviation spots</div>`;
+    if(isCount())h+=`<div><b>${S.cq?Math.round(S.cqOk/S.cq*100)+'%':'–'}</b>count checks</div>`;
+  }
+  return`<div class="stats">${h}</div><p class="rules">${PRESETS.find(p=>p.id===st.set.preset)?.name||'Custom game'}: ${r.decks} deck${r.decks>1?'s':''}, ${r.h17?'H17':'S17'}, ${r.das?'DAS':'no DAS'}, ${r.ls?'late surrender':'no surrender'}, blackjack pays ${r.bj===1.5?'3:2':r.bj===1.2?'6:5':'1:1'}.</p>`;
+}
+function renderMini(){const m=$('mini');if(m)m.innerHTML=sessionHTML()}
+function render(){renderFelt();renderBar();renderMini();if(isCount())renderSideState()}
+
+/* ---------- round flow ---------- */
+const resetTable=()=>{G.phase='bet';G.seats.forEach(s=>{if(s)s.hands=[]});G.dealer=[];G.holeUp=false};
+async function deal(){
+  if(G.busy||!(G.phase==='bet'||G.phase==='done')||isDrill())return;
+  const my=gen;
+  const seats=G.seats.map((s,i)=>s&&(!chipsOn()||s.bot||s.bet>0)?i:-1).filter(i=>i>=0);
+  if(!seats.length){toast(G.seats.some(Boolean)?'Pick a chip and tap a bet circle first':'Tap a plus sign to add a hand');return}
+  if(chipsOn()){const need=seats.filter(i=>!isBot(i)).reduce((a,i)=>a+G.seats[i].bet,0);if(need>st.bank){toast('Not enough chips: lower a bet or reset the bankroll in Stats');return}st.bank-=need}
+  if(Q.open)closeQuiz();
+  if(G.pos>=G.cut){buildShoe();toast('Shuffled a new shoe')}
+  G.busy=true;G.phase='deal';G.dealer=[];G.holeUp=false;G.dealerBJ=false;G.cur=null;G.ins=null;coachLast='';
+  G.rated=st.set.rated&&ratable();G.tc0=trueCount();const k0=tcBucket(G.tc0);
+  G.seats.forEach(s=>{if(s){s.hands=[];s.rc=null}});
+  if(G.rated&&view==='cplay')seats.forEach(i=>{const s=G.seats[i];if(!s.bot)s.rc={k:k0,b:s.bet/st.set.unit,cost:0,gain:0}});
+  seats.forEach(i=>{G.seats[i].hands=[{cards:[],bet:chipsOn()?(isBot(i)?BOTBET:G.seats[i].bet):0}]});
+  coach('Dealing…');render();
+  for(let pass=0;pass<2;pass++){
+    for(const i of seats){G.seats[i].hands[0].cards.push(draw());render();await sleep(sp()*0.6);if(my!==gen)return}
+    G.dealer.push(draw(pass===0));render();await sleep(sp()*0.6);if(my!==gen)return;
+  }
+  seats.forEach(i=>{const h=G.seats[i].hands[0];if(total(h.cards).t===21){h.bj=true;h.done=true}});
+  if(upVal()===11&&allHands().some(({i})=>!G.seats[i].bot)){
+    G.phase='ins';G.busy=false;render();
+    coach(isCount()?'Dealer shows an ace. Insurance? Decide from the true count.':'Dealer shows an ace. Insurance?');
+    if(isCount()&&st.set.auto){await sleep(sp()*2);if(my!==gen)return;insurance(trueCount()>=3?'I':'N')}
+    return;
+  }
+  peek();
+}
+/* drills: deal a chosen starting hand, then play it out with random cards from the shoe */
+async function dealForced(pc,upc){
+  const my=gen;
+  if(G.pos>=G.cut)buildShoe();
+  G.busy=true;G.phase='deal';G.dealer=[];G.holeUp=false;G.dealerBJ=false;G.ins=null;G.cur=null;coachLast='';
+  G.rated=st.set.rated&&view==='drill';
+  G.seats=Array(7).fill(null);G.seats[3]={bet:0,hands:[{cards:[],bet:0}]};
+  const h=G.seats[3].hands[0];
+  coach('');render();
+  const steps=[()=>h.cards.push({...pc[0],fresh:true}),()=>G.dealer.push({...upc,fresh:true}),()=>h.cards.push({...pc[1],fresh:true}),()=>{let c=draw(false);while(total([upc,c]).t===21)c=draw(false);G.dealer.push(c)}];
+  for(const f of steps){await sleep(sp()*0.55);if(my!==gen)return;f();renderFelt()}
+  if(view==='dev'&&val(upc.r)===11){G.phase='ins';G.busy=false;render();coach('Dealer shows an ace. Insurance?');return}
+  G.phase='play';G.busy=false;nextHand();
+}
+function insurance(a){
+  if(G.phase!=='ins')return;
+  const counting=isCount()||view==='dev',tc=tcNow(),tcs=fmt(Math.round(tc*10)/10),right=counting&&tc>=3?'I':'N',ok=a===right,S=st.stats;
+  S.cat.insurance[1]++;if(ok)S.cat.insurance[0]++;
+  if(counting){S.cat.deviation[1]++;if(ok)S.cat.deviation[0]++}
+  S.streak=ok?S.streak+1:0;S.best=Math.max(S.best,S.streak);
+  if(!ok)S.miss.unshift({cards:[],u:11,best:right,chose:a,name:'Insurance'+(counting?' (count '+tcs+')':''),dev:true});
+  save();
+  const why=counting?`<div class="idx">Index play: take insurance at true count <b>+3 or higher</b>. The count is ${tcs}, so it ${tc>=3?'<span class="ok">applies</span>':'<span class="no">doesn’t apply</span>'}.</div>`:'<p>Basic strategy never takes insurance: it loses money unless you are counting.</p>';
+  coachLast=ok?`<div class="big ok">Correct: ${ACT[a]}</div>${why}`:`<div class="big no">Not quite: ${ACT[right]}.</div>${why}`;
+  rateInsurance(a);
+  if(a==='I'&&chipsOn()){const cost=allHands().filter(({i})=>!G.seats[i].bot).reduce((s,{h})=>s+(h.bj?0:h.bet/2),0);st.bank-=cost;G.ins=cost}
+  peek();
+}
+async function peek(){
+  const my=gen;
+  G.busy=true;G.phase='deal';
+  const u=upVal();
+  if(u>=10&&total(G.dealer).t===21){
+    G.dealerBJ=true;await sleep(sp());if(my!==gen)return;G.holeUp=true;G.rc+=hilo(G.dealer[1].r);
+    if(G.ins){st.bank+=G.ins*3;toast('Insurance pays '+G.ins*2)}
+    render();await sleep(sp());if(my!==gen)return;return settle();
+  }
+  if(u>=10&&!isDrill())toast('Dealer checks for blackjack: none'+(G.ins?'. Insurance lost':''));
+  G.phase='play';G.busy=false;
+  nextHand();
+}
+async function nextHand(){
+  const my=gen;
+  for(const {h,i,j} of allHands()){
+    if(h.done)continue;
+    if(h.cards.length===1){G.cur={i,j};h.cards.push(draw());render();await sleep(sp()*0.6);if(my!==gen)return;
+      if(h.splitAces){h.done=true;continue}
+      if(total(h.cards).t===21){h.done=true;continue}}
+    G.cur={i,j};render();
+    const o=opts(h,G.seats[i]);
+    if(G.seats[i].bot){coach(`AI player in seat ${i+1} is playing basic strategy. Keep the count.`);G.busy=true;render();await sleep(sp()*1.3);if(my!==gen)return;apply(best(h.cards,upVal(),RR(),o));return}
+    if(isCount()&&st.set.auto){coach('Autoplay is on: just keep the count.');G.busy=true;render();await sleep(sp()*1.3);if(my!==gen)return;apply(judge(h.cards,upVal(),o).a);return}
+    coach(`Now: <b>${spotName(h.cards,upVal(),o)}</b>${allHands().length>1?` (seat ${i+1}${G.seats[i].hands.length>1?', hand '+(j+1):''})`:''}. What’s your move?`);
+    return;
+  }
+  G.cur=null;dealerPlay();
+}
+function judge(cs,u,o){
+  if(isCount()||view==='dev'){const tc=tcNow(),b=devBest(cs,u,RR(),o,tc);b.tc=Math.round(tc*10)/10;b.near=devList(cs,u,o);return b}
+  return{a:best(cs,u,RR(),o),tc:null,near:[]};
+}
+function act(a){
+  if(G.phase==='ins'){if(a==='I'||a==='N')insurance(a);return}
+  if(G.phase!=='play'||G.busy||!G.cur||a==='I'||a==='N')return;
+  const h=curHand(),s=G.seats[G.cur.i],o=opts(h,s);if(!o[a])return;
+  const u=upVal(),b=judge(h.cards,u,o),ok=a===b.a;
+  record(h.cards,u,o,b,a);
+  if(G.rated){rateDecision(h,s,o,u,b,a);renderEdge()}
+  if(ok&&view==='drill'&&D.cat==='miss'&&h.cards.length===2){const S=st.stats,i=S.miss.findIndex(m=>m.cards.join()===h.cards.map(c=>c.r).join()&&m.u===u);if(i>=0){S.miss.splice(i,1);save()}}
+  feedback(ok,h.cards,u,o,b,a);
+  if(view==='drill'&&!st.set.playOut){const my=gen;G.phase='done';G.cur=null;finishRated();render();coach(ok?'Next hand coming up.':'Press Next hand or Enter.');if(ok)setTimeout(()=>{if(my===gen&&G.phase==='done')newDrill()},sp()*2.6);return}
+  apply(a);
+}
+async function apply(a){
+  const my=gen,h=curHand(),s=G.seats[G.cur.i];
+  G.busy=true;
+  if(a==='H'){h.cards.push(draw());const t=total(h.cards).t;if(t>=21){h.done=true;if(t>21)h.res=['l','Bust']}}
+  else if(a==='S')h.done=true;
+  else if(a==='D'){if(chipsOn()){if(!s.bot)st.bank-=h.bet;h.bet*=2}h.dbl=true;h.cards.push(draw());h.done=true;if(total(h.cards).t>21)h.res=['l','Bust']}
+  else if(a==='P'){
+    if(chipsOn()&&!s.bot)st.bank-=h.bet;
+    const aces=h.cards[0].r==='A';
+    const nh={cards:[h.cards.pop()],bet:h.bet,split:true,splitAces:aces};
+    h.split=true;h.splitAces=aces;
+    s.hands.splice(G.cur.j+1,0,nh);
+    render();await sleep(sp()*0.5);if(my!==gen)return;
+    h.cards.push(draw());
+    if(aces||total(h.cards).t===21)h.done=true;
+  }
+  else if(a==='R'){h.surr=true;h.done=true;h.res=['p','Surrendered']}
+  render();await sleep(sp()*0.7);if(my!==gen)return;
+  G.busy=false;
+  if(h.done){nextHand();return}
+  const o=opts(h,s);
+  if(s.bot){G.busy=true;render();await sleep(sp());if(my!==gen)return;apply(best(h.cards,upVal(),RR(),o));return}
+  if(isCount()&&st.set.auto){G.busy=true;await sleep(sp());if(my!==gen)return;apply(judge(h.cards,upVal(),o).a);return}
+  coach(`Now it’s a new hand: <b>${spotName(h.cards,upVal(),o)}</b>. What’s your move?`);
+  render();
+}
+async function dealerPlay(){
+  const my=gen;
+  G.phase='dealer';G.busy=true;render();
+  await sleep(sp());if(my!==gen)return;G.holeUp=true;G.rc+=hilo(G.dealer[1].r);render();await sleep(sp());if(my!==gen)return;
+  const live=allHands().some(({h})=>!h.surr&&!h.bj&&total(h.cards).t<=21);
+  if(live){for(;;){const{t,soft}=total(G.dealer);if(t<17||(t===17&&soft&&R().h17)){G.dealer.push(draw());render();await sleep(sp());if(my!==gen)return}else break}}
+  settle();
+}
+function betNoteText(){
+  const hs=G.seats.filter(s=>s&&!s.bot&&s.hands&&s.hands.length);if(!hs.length)return'';
+  const tc=Math.round(G.tc0*10)/10,ideal=rampUnits(G.tc0),u=st.set.unit,bets=hs.map(s=>s.bet/u),ok=bets.every(b=>b===ideal);
+  const ub=n=>(Math.round(n*10)/10)+' unit'+(n===1?'':'s');
+  return`<div class="betnote${ok?' ok':''}">This round started at true count <b>${fmt(tc)}</b>. Your ${RAMPNAME[st.set.ramp]} ramp says <b>${ub(ideal)}</b> (${ideal*u} chips). You bet ${bets.map(ub).join(', ')}${ok?' ✓':''}.</div>`;
+}
+function settle(){
+  const d=total(G.dealer).t,r=R();let net=G.ins?(G.dealerBJ?G.ins*2:-G.ins):0;
+  for(const {h,i} of allHands()){
+    const t=total(h.cards).t;let pay=0;
+    if(h.surr){pay=h.bet/2;h.res=['p','Surrendered']}
+    else if(G.dealerBJ){if(h.bj){pay=h.bet;h.res=['p','Push']}else h.res=['l','Lose']}
+    else if(h.bj){pay=h.bet+h.bet*r.bj;h.res=['w','Blackjack']}
+    else if(t>21)h.res=['l','Bust'];
+    else if(d>21||t>d){pay=h.bet*2;h.res=['w','Win']}
+    else if(t===d){pay=h.bet;h.res=['p','Push']}
+    else h.res=['l','Lose'];
+    if(chipsOn()&&!isBot(i)){st.bank+=pay;net+=pay-h.bet}
+  }
+  st.bank=Math.round(st.bank*100)/100;net=Math.round(net*100)/100;
+  G.phase='done';G.cur=null;G.busy=false;G.rounds++;
+  const betNote=view==='cplay'?betNoteText():'';
+  finishRated();
+  if(isDrill()){const hs=allHands().map(({h})=>h.res[1]).join(', ');coach(`Hand over: ${hs}${G.dealerBJ?'':' (dealer '+(d>21?'busts with '+d:'has '+d)+')'}. Press Next hand or Enter.`)}
+  else coach(`Round over${chipsOn()&&mine().length?`: ${net>=0?'+':''}${net} chips`:''}. ${chipsOn()?'Change bets if you like, then deal.':'Press Deal for the next round.'}${betNote}`);
+  save();render();
+  const shoeEnd=G.pos>=G.cut;G.pendingNote='';
+  if(isCount()){
+    const a=st.set.ask,n=+a;
+    if((n&&G.rounds%n===0)||(a==='shoe'&&shoeEnd)){openQuiz(shoeEnd);if(betNote){G.pendingNote=betNote;coach(`Round over. Count check first, then you’ll see how your bet compared with your ramp.`)}}
+    else if(shoeEnd)toast('Cut card reached: new shoe next round');
+  }else if(shoeEnd&&!isDrill())toast('Cut card reached: new shoe next round');
+}
+
+/* ---------- side panels ---------- */
+const coachBox='<div class="box coach" id="coach"><h2>Coach</h2></div>';
+const sessBox=t=>`<div class="box"><h2>${t}</h2><div id="mini"></div></div>`;
+const Q={open:false,done:false,end:false};
+function sideCountHTML(){
+  const s=st.set;
+  return coachBox+`<div class="box" id="qbox"><h2>Count check</h2><p class="note" id="qsub" style="margin:0"></p>
+   <div id="qform"><div class="qrow"><button class="step" data-s="q_rc" data-d="-1" aria-label="Running count minus one">−</button><input type="number" id="q_rc" inputmode="numeric" aria-label="Running count" placeholder="Running"><button class="step" data-s="q_rc" data-d="1" aria-label="Running count plus one">+</button></div>
+   <div class="qrow" id="qtcRow"><button class="step" data-s="q_tc" data-d="-1" aria-label="True count minus one">−</button><input type="number" id="q_tc" inputmode="decimal" step="0.5" aria-label="True count" placeholder="True"><button class="step" data-s="q_tc" data-d="1" aria-label="True count plus one">+</button></div>
+   <div class="row" style="margin-top:4px"><button class="ghost" id="qSkip">Skip</button><button class="prim" id="qGo">Check</button></div></div>
+   <div id="qres"></div><div class="row" style="justify-content:stretch;margin-top:6px"><button class="ghost" id="askNow" style="flex:1">Check my count now</button><button class="ghost" id="cntBtn" style="flex:1"></button></div></div>
+  <details class="box"><summary>Count options</summary>
+   <label>Ask me the count<select id="c_ask">${[['1','After every round'],['2','Every 2 rounds'],['3','Every 3 rounds'],['5','Every 5 rounds'],['10','Every 10 rounds'],['shoe','Only at the end of each shoe'],['never','Only when I ask']].map(([v,n])=>`<option value="${v}"${s.ask===v?' selected':''}>${n}</option>`).join('')}</select></label>
+   <label>Also ask the true count<select id="c_tc"><option value="0"${s.tc?'':' selected'}>No</option><option value="1"${s.tc?' selected':''}>Yes</option></select></label>
+   ${view==='cplay'?`<label>Bet unit<select id="c_unit">${[5,10,25,50,100].map(v=>`<option value="${v}"${s.unit===v?' selected':''}>1 unit = ${v} chips</option>`).join('')}</select></label><label>Bet ramp (for the coach’s bet notes)<select id="c_ramp">${Object.keys(RAMPNAME).map(k=>`<option value="${k}"${s.ramp===k?' selected':''}>${RAMPNAME[k]} units</option>`).join('')}</select></label>`:''}
+   <label>Who plays my hands<select id="c_auto"><option value="0"${s.auto?'':' selected'}>I do (strategy and deviations graded)</option><option value="1"${s.auto?' selected':''}>Autoplay, I just count</option></select></label>
+   <p class="note" style="margin:8px 0 0">Hi-Lo: 2–6 are +1, 7–9 are 0, tens and aces are −1. True count = running count ÷ decks left.</p></details>`+sessBox('This session');
+}
+function nextCheckText(){const a=st.set.ask,n=+a;if(n){const k=n-(G.rounds%n);return k===1?'after this round':'in '+k+' rounds'}return a==='shoe'?'at the end of the shoe':'when you ask'}
+function renderSideState(){
+  if(!$('qbox'))return;
+  const asking=Q.open&&!Q.done;
+  $('qbox').classList.toggle('due',asking);
+  $('qform').hidden=!asking;$('askNow').hidden=asking;
+  $('qtcRow').style.display=st.set.tc?'flex':'none';
+  if(!Q.open)$('qres').innerHTML='';
+  $('qsub').textContent=asking?(Q.end?'Cut card reached. ':'')+'What’s the running count'+(st.set.tc?' and true count':'')+'? Decks left: about '+decksLeft()+'.':Q.done?'':'Next check: '+nextCheckText()+'.';
+  $('cntBtn').textContent=st.set.showCount?'Hide count':'Show count';
+}
+function openQuiz(end){Q.open=true;Q.done=false;Q.end=end;$('qres').innerHTML='';renderSideState();$('q_rc').value='';$('q_tc').value='';setTimeout(()=>$('q_rc')?.focus({preventScroll:true}),30)}
+function checkQuiz(){
+  if(!Q.open||Q.done)return;
+  const S=st.stats,a=parseInt($('q_rc').value||'0',10),ok=a===G.rc;S.cq++;if(ok)S.cqOk++;
+  let h=`<div class="${ok?'ok':'no'}" style="font-weight:700;font-size:17px;margin-top:6px">${ok?'Right':'Not quite'}: running count is ${fmt(G.rc)}</div>`;
+  if(!ok)h+=`<p class="note" style="margin:2px 0">You said ${fmt(a)}.</p>`;
+  if(st.set.tc){const tc=trueCount(),b=parseFloat($('q_tc').value||'0'),tok=Math.abs(b-tc)<1;S.tq++;if(tok)S.tqOk++;
+    h+=`<p class="note" style="margin:2px 0"><span class="${tok?'ok':'no'}">True count ${fmt(tc1())}</span> (${fmt(G.rc)} ÷ ${decksLeft()} decks). ${tok?'Close enough.':'You said '+fmt(b)+'.'}</p>`}
+  Q.done=true;save();renderSideState();$('qres').innerHTML=h;renderMini();showPendingNote();
+  if(Q.end)toast('New shoe next round');
+}
+function closeQuiz(){Q.open=false;Q.done=false;renderSideState();showPendingNote()}
+function showPendingNote(){if(G.pendingNote){coach('Round over. Change bets if you like, then deal.'+G.pendingNote);G.pendingNote=''}}
+
+/* ---------- drills (strategy and deviation) ---------- */
+const DCATS=[['all','Everything'],['hard','Hard totals'],['soft','Soft hands'],['pair','Pairs'],['double','Doubles'],['surrender','Surrender'],['miss','My misses']];
+const D={cat:'',tc:0,e:null};
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const mk=r=>({r:r==='T'?rnd(['10','J','Q','K']):r,s:rnd(SUITS),id:++cid});
+const rk=v=>v===11?'A':v===10?'T':String(v);
+function hardPair(t){const o=[];for(let a=2;a<=10;a++){const b=t-a;if(b>a&&b<=10)o.push([a,b])}return rnd(o.length?o:[[2,t-2]])}
+function spot(cat){
+  if(cat==='hard'){const t=8+Math.floor(Math.random()*10);const[a,b]=hardPair(t);return[mk(rk(b)),mk(rk(a))]}
+  if(cat==='soft'){const k=2+Math.floor(Math.random()*8);return Math.random()<.5?[mk('A'),mk(rk(k))]:[mk(rk(k)),mk('A')]}
+  return(p=>[mk(rk(p)),mk(rk(p))])(2+Math.floor(Math.random()*10));
+}
+function newDrill(){
+  if(G.busy)return;
+  if(view==='dev')return newDev();
+  D.e=null;
+  let cats=st.dcats.length?st.dcats:['all'];
+  const misses=st.stats.miss.filter(m=>!m.dev&&m.cards.length===2);
+  if(cats.includes('miss')&&!misses.length){toast('No misses yet: drilling everything');cats=cats.filter(c=>c!=='miss');if(!cats.length)cats=['all']}
+  if(cats.includes('leak')&&st.leak==null){cats=cats.filter(c=>c!=='leak');if(!cats.length)cats=['all']}
+  const cat=rnd(cats);D.cat=cat;
+  if(cat==='leak'){const sp=spotFromId(st.leak);return dealForced(spotCards(sp).slice(0,2).map(c=>mk(c.r==='10'?'T':c.r)),mk(rk(sp.u)))}
+  if(cat==='miss'){const m=rnd(misses);return dealForced(m.cards.map(r=>mk(val(r)===10?'T':r)),mk(rk(m.u)))}
+  const rr=cat==='surrender'?{...R(),ls:true}:R();
+  for(let n=0;n<400;n++){
+    const base=['all','double','surrender'].includes(cat)?rnd(['hard','hard','soft','pair']):cat;
+    const cs=spot(base),up=mk(rnd(RANKS));
+    const pair=val(cs[0].r)===val(cs[1].r),b=best(cs,val(up.r),rr,{D:dblTotalOK(cs,rr),P:pair,R:rr.ls});
+    if(cat==='double'&&b!=='D')continue;
+    if(cat==='surrender'&&b!=='R')continue;
+    return dealForced(cs,up);
+  }
+}
+function newDev(){
+  D.cat='dev';
+  const e=rnd(DEVS.map(e=>devRule(e,R())).filter(Boolean));D.e=e;
+  D.tc=e.idx+rnd([-3,-2,-1,-1,0,0,1,1,2,3])+(Math.random()<.3?0.5:0);
+  let cs;
+  if(e.kind==='ins'){const[a,b]=hardPair(8+Math.floor(Math.random()*10));cs=[mk(rk(b)),mk(rk(a))]}
+  else if(e.kind==='pair')cs=[mk('T'),mk('T')];
+  else{const[a,b]=hardPair(e.t);cs=[mk(rk(b)),mk(rk(a))]}
+  dealForced(cs,mk(rk(e.u)));
+}
+function sideDrillHTML(){return coachBox+`<div class="box"><h2>What to drill</h2><div class="tog" id="drillCats"></div><h2 style="margin-top:12px">Play the hand out</h2><div class="tog"><button id="poOn" aria-pressed="${st.set.playOut}">On: finish every hand</button><button id="poOff" aria-pressed="${!st.set.playOut}">Off: just the first decision</button></div></div>`+sessBox('This session')}
+function renderCats(){const c=$('drillCats');if(c)c.innerHTML=DCATS.concat(st.leak!=null?[['leak','Leak: '+spotLabel(spotFromId(st.leak))]]:[]).map(([k,n])=>`<button data-dc="${k}" aria-pressed="${st.dcats.includes(k)}">${n}</button>`).join('')}
+
+/* ---------- deck countdown ---------- */
+const K={deck:[],i:0,state:'idle',t0:0,t:0,timer:null,last:[],auto:null};
+function deckFeltHTML(){
+  const left=51-K.i;
+  let mid='';
+  if(K.state==='idle')mid=`<div style="color:#fffd;font-size:18px;text-align:center;max-width:26em;padding:0 16px">Count down a full deck. One card stays hidden at the end: from your running count, call it high, low or neutral.</div>`;
+  else if(K.state==='ask'||K.state==='result')mid=`<div class="hand">${K.state==='result'?cardHTML(K.deck[51]):cardHTML({},true)}</div>`;
+  else mid=`<div class="hand" style="gap:10px">${K.last.map(c=>cardHTML(c)).join('')}</div>`;
+  return`<div class="deckpile" style="position:absolute;left:6%;top:8%;--cw:clamp(40px,5vw,64px)">${K.state!=='idle'&&left>0?'<div class="card back"></div>':''}<div class="lbl" style="left:50%;top:calc(100% + 4px)">${K.state==='run'?left+' to go':''}</div></div><div class="big3">${mid}</div>`;
+}
+function sideDeckHTML(){
+  const s=st.set,S=st.stats;
+  return coachBox+`<div class="box"><h2>Deck countdown</h2><div class="timer" id="ktime">0.0s</div><p class="note" style="margin:4px 0 0">Best ${S.dkBest?S.dkBest.toFixed(1)+'s':'–'} · ${S.dk?S.dkOk+' of '+S.dk+' right':'no runs yet'}</p>
+   <label>Cards per flip<select id="k_per">${[1,2,3].map(n=>`<option value="${n}"${s.dkPer==n?' selected':''}>${n}</option>`).join('')}</select></label>
+   <label>Pace<select id="k_pace">${[['tap','I tap to flip (Space)'],['1.5','Auto, 1.5 s a flip'],['1','Auto, 1 s a flip'],['0.6','Auto, 0.6 s a flip'],['0.35','Auto, 0.35 s a flip']].map(([v,n])=>`<option value="${v}"${s.dkPace===v?' selected':''}>${n}</option>`).join('')}</select></label>
+   <div class="row"><button class="prim" id="kGo" style="width:100%">${K.state==='run'?'Stop':'Start a deck'}</button></div></div>`;
+}
+function deckBar(){
+  const b=$('bar');
+  if(K.state==='run')b.innerHTML=st.set.dkPace==='tap'?`<button class="act deal" id="kFlip">Flip<small>Space</small></button>`:'';
+  else if(K.state==='ask')b.innerHTML=`<button class="act sur" data-k="low">Low (2–6)<small>L</small></button><button class="act hit" data-k="neutral">Neutral (7–9)<small>N</small></button><button class="act split" data-k="high">High (10–A)<small>H</small></button>`;
+  else b.innerHTML=`<button class="act deal" id="kStart">${K.state==='result'?'Another deck':'Start'}<small>Enter</small></button>`;
+}
+function kStart(){
+  const s=[];for(const su of SUITS)for(const r of RANKS)s.push({r,s:su});
+  for(let i=s.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[s[i],s[j]]=[s[j],s[i]]}
+  Object.assign(K,{deck:s,i:0,state:'run',t0:performance.now(),t:0,last:[]});
+  clearInterval(K.timer);K.timer=setInterval(()=>{const e=$('ktime');if(e)e.textContent=((performance.now()-K.t0)/1000).toFixed(1)+'s'},100);
+  coachLast='';
+  kFlip();if(st.set.dkPace!=='tap')kAuto();
+  coach('Keep a running count as the cards go by.');
+}
+function kFlip(){
+  if(K.state!=='run')return;
+  const n=Math.min(st.set.dkPer,51-K.i);
+  K.last=K.deck.slice(K.i,K.i+n).map(c=>({...c,fresh:true}));K.i+=n;
+  if(K.i>=51){K.state='ask';K.t=(performance.now()-K.t0)/1000;clearInterval(K.timer);clearTimeout(K.auto)}
+  kRender();
+  if(K.state==='ask')coach('One card left. Is it low, neutral or high?');
+}
+function kAuto(){clearTimeout(K.auto);if(K.state!=='run')return;K.auto=setTimeout(()=>{kFlip();kAuto()},(+st.set.dkPace)*1000)}
+function kStop(){clearInterval(K.timer);clearTimeout(K.auto);K.state='idle';coachLast='';kRender();coach('Stopped. Start a new deck when you’re ready.')}
+function kAnswer(g){
+  if(K.state!=='ask')return;
+  const c=K.deck[51],h=hilo(c.r),truth=h>0?'low':h<0?'high':'neutral',ok=g===truth,S=st.stats;
+  const rc=K.deck.slice(0,51).reduce((a,c)=>a+hilo(c.r),0);
+  S.dk++;if(ok){S.dkOk++;if(!S.dkBest||K.t<S.dkBest)S.dkBest=K.t}save();
+  K.state='result';
+  coachLast=`<div class="big ${ok?'ok':'no'}">${ok?'Right':'Not quite'}: the last card is ${c.r}${c.s}, a ${truth} card.</div><p>After 51 cards the running count was ${fmt(rc)}. A full deck adds up to 0, so the last card had to be ${rc>0?'−1 (high)':rc<0?'+1 (low)':'0 (neutral)'}. Time ${K.t.toFixed(1)}s.</p>`;
+  kRender();coach('');
+}
+function kRender(){const keep=$('coach')?.innerHTML;renderFelt();deckBar();$('side').innerHTML=sideDeckHTML()+sessBox('Your runs');if(keep)$('coach').innerHTML=keep;$('ktime').textContent=(K.state==='run'?(performance.now()-K.t0)/1000:K.t).toFixed(1)+'s';renderMini()}
+
+/* ---------- chart dialog & stats ---------- */
+function rulesLine(){const r=R();return`${r.decks} deck${r.decks>1?'s':''}, dealer ${r.h17?'hits':'stands on'} soft 17, ${r.das?'double after split':'no double after split'}, ${r.ls?'late surrender':'no surrender'}, double on ${r.dbl==='any'?'any two cards':r.dbl==='9'?'9–11':'10–11'}`}
+function renderChart(){
+  const p=PRESETS.find(p=>p.id===st.set.preset);
+  $('ct').textContent='Strategy chart: '+(p?p.name:'custom game');
+  $('chartRules').textContent=rulesLine()+'. The chart follows Game and rules. The cell you last played is outlined.';
+  const head=`<tr><th></th>${UPS.map(u=>`<th>${upName(u)}</th>`).join('')}</tr>`;
+  const row=(kind,k,lab)=>`<tr><th>${lab}</th>${UPS.map(u=>{const c=chartCode(kind,k,u);const hi=lastSpot&&lastSpot.kind===kind&&lastSpot.k===k&&lastSpot.u===u;return`<td class="${c}${hi?' hi':''}">${c}</td>`}).join('')}</tr>`;
+  const hard=[17,16,15,14,13,12,11,10,9,8,7].map(t=>row('hard',t,t===17?'17+':t===7?'5–7':t)).join('');
+  const soft=[9,8,7,6,5,4,3,2].map(k=>row('soft',k,'A,'+k)).join('');
+  const pair=[11,10,9,8,7,6,5,4,3,2].map(p=>row('pair',p,p===11?'A,A':p===10?'T,T':p+','+p)).join('');
+  $('charts').innerHTML=[['Hard totals',hard],['Soft totals',soft],['Pairs',pair]].map(([n,b])=>`<div><h3>${n}</h3><table class="ch"><thead>${head}</thead><tbody>${b}</tbody></table></div>`).join('');
+  const r=R(),rows=DEVS.map(e=>devRule(e,r)).filter(Boolean);
+  $('devRules').textContent='Shown for your rules: '+rulesLine()+'.';
+  const tbl=(set,title)=>`<div><h3>${title}</h3><table class="dv"><thead><tr><th>Hand</th><th>Play</th><th>When the true count is</th></tr></thead><tbody>${rows.filter(e=>e.set===set).map(e=>`<tr><td>${e.kind==='ins'?'Insurance (dealer shows A)':devLab(e)}</td><td>${devPlay(e)}</td><td><b>${devWhen(e)}</b></td></tr>`).join('')}</tbody></table></div>`;
+  $('devTables').innerHTML=tbl('I18','Illustrious 18')+tbl('Fab 4','Fab 4 surrenders'+(r.ls?'':' (only where surrender is offered)'));
+}
+function chartTab(t){document.querySelectorAll('[data-ctab]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ctab===t));$('chartBasic').hidden=t!=='bs';$('chartHilo').hidden=t!=='hilo';$('chartDev').hidden=t!=='dev'}
+function renderStats(){
+  renderEdgeStats();
+  const S=st.stats;
+  $('bars').innerHTML=[['hard','Hard totals'],['soft','Soft hands'],['pair','Pairs'],['double','Doubles'],['surrender','Surrender'],['deviation','Deviations'],['insurance','Insurance']].map(([k,n])=>{const[o,t]=S.cat[k];const p=t?Math.round(o/t*100):0;return`<div><span>${n}</span><i><s style="width:${p}%;background:${p>=90?'var(--good)':p>=75?'var(--gold)':'var(--bad)'}"></s></i><span>${t?p+'% of '+t:'none yet'}</span></div>`}).join('');
+  $('cstats').innerHTML=`<div><b>${S.cq?Math.round(S.cqOk/S.cq*100)+'%':'–'}</b>running count right (${S.cq})</div><div><b>${S.tq?Math.round(S.tqOk/S.tq*100)+'%':'–'}</b>true count within 1 (${S.tq})</div><div><b>${S.dkBest?S.dkBest.toFixed(1)+'s':'–'}</b>best deck countdown (${S.dkOk}/${S.dk} right)</div>${st.set.chips?`<div><b>${st.bank}</b>bankroll <button class="ghost" id="resetBank" style="min-height:36px">Reset to 1000</button></div>`:''}`;
+  $('misses').innerHTML=S.miss.length?`<thead><tr><th>Hand</th><th>Right play</th><th>You chose</th></tr></thead><tbody>${S.miss.slice(0,15).map(m=>`<tr><td>${m.name}</td><td>${ACT[m.best]}</td><td>${ACT[m.chose]}</td></tr>`).join('')}</tbody>`:'<tbody><tr><td class="note">No misses yet. Wrong plays show up here so you can drill them.</td></tr></tbody>';
+}
+
+/* ---------- view switching ---------- */
+function setView(v){
+  if(view==='deck'&&v!=='deck'&&K.state==='run')kStop();
+  if(G.busy)G.stale=true;
+  gen++;view=v;st.view=v;save();
+  const sec=secOf(v);
+  document.querySelectorAll('#nav [data-sec]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sec===sec));
+  const subs=SECS[sec];$('sub').hidden=!subs.length;
+  $('sub').innerHTML=subs.map(([k,n])=>`<button data-v="${k}" aria-pressed="${k===v}">${n}</button>`).join('');
+  $('vTable').hidden=v==='stats';$('vStats').hidden=v!=='stats';
+  coachLast='';
+  renderEdge();
+  if(v==='stats'){renderStats();return}
+  useGame(v);
+  if(v==='play'){$('side').innerHTML=coachBox+sessBox('This session');coach(G.phase==='play'?'Pick up where you left off.':'Add hands with the plus signs. '+(chipsOn()?'Pick a chip below the table, then tap any bet circle to stack it. ':'')+'Every play is checked against basic strategy for your rules.');render()}
+  if(v==='cplay'||v==='cdrill'){$('side').innerHTML=sideCountHTML();Q.open=false;Q.done=false;coach((v==='cdrill'?'No chips here. ':'')+'Tap a plus sign and choose You or AI for that seat; AI players play basic strategy so you can just count'+(v==='cplay'&&chipsOn()?' (they don’t bet, so your bankroll is untouched)':'')+'. Tap a seat’s You/AI tag to switch it. '+'Count every card you see. Plays are graded with the count deviations (Illustrious 18 and Fab 4).'+(v==='cplay'?' Size your bets by the true count: your bets and plays set your counting edge.':''));render()}
+  if(v==='drill'){$('side').innerHTML=sideDrillHTML();renderCats();coach('Each drill hand is played out to the end, and every decision is graded.');render();newDrill()}
+  if(v==='dev'){$('side').innerHTML=coachBox+sessBox('This session');coach('Each hand comes with a true count. Play it like a counter: basic strategy, unless the count calls for a deviation.');render();newDev()}
+  if(v==='deck'){$('side').innerHTML='';kRender();coach(K.state==='idle'?'Press Start, then keep a running count as the cards go by.':'')}
+}
+
+/* ---------- rules dialog ---------- */
+function fillRules(){
+  const s=st.set;
+  $('presets').innerHTML=PRESETS.map(p=>`<button data-p="${p.id}" aria-pressed="${p.id===s.preset}"><b>${p.name}</b><small>${p.sub}</small></button>`).join('')+`<button data-p="custom" aria-pressed="${s.preset==='custom'}"><b>Custom</b><small>Set every rule yourself below</small></button>`;
+  setForm(s.rules);$('t_chips').value=s.chips?'1':'0';$('t_speed').value=s.speed;
+}
+function setForm(r){$('r_decks').value=r.decks;$('r_h17').value=r.h17?'1':'0';$('r_das').value=r.das?'1':'0';$('r_ls').value=r.ls?'1':'0';$('r_dbl').value=r.dbl;$('r_bj').value=r.bj;$('r_max').value=r.max;$('r_pen').value=r.pen;$('penOut').textContent=r.pen+'% dealt'}
+function readForm(){return{decks:+$('r_decks').value,h17:$('r_h17').value==='1',das:$('r_das').value==='1',ls:$('r_ls').value==='1',dbl:$('r_dbl').value,bj:+$('r_bj').value,max:+$('r_max').value,pen:+$('r_pen').value}}
+function applyRules(){
+  const s=st.set;
+  s.rules=readForm();
+  const pm=PRESETS.find(p=>JSON.stringify(p.r)===JSON.stringify(s.rules));s.preset=pm?pm.id:'custom';
+  const chipsWas=s.chips;s.chips=$('t_chips').value==='1';s.speed=$('t_speed').value;
+  save();$('rulesDlg').classList.remove('open');
+  const cur=G;
+  for(const k in GS){const g=GS[k];if(s.chips&&!chipsWas)g.seats.forEach(x=>{if(x&&!x.bet)x.bet=chip});if(g===G&&['play','deal','dealer','ins'].includes(g.phase))g.cut=0;else{G=g;buildShoe();if(g.phase==='done')resetTable()}}
+  G=cur;
+  toast('New shoe: '+(pm?pm.name:'custom game'));
+  setView(view);
+}
+
+/* ---------- events ---------- */
+function betTap(i){
+  const s=G.seats[i];if(!s||s.bot||!chipsOn()||!(G.phase==='bet'||G.phase==='done'))return;
+  if(G.phase==='done')resetTable();
+  s.bet=erase?0:Math.min(5000,s.bet+chip);render();if(!erase)flyChip(i);
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.sec){const sec=t.dataset.sec;setView(sec==='st'?'stats':SECS[sec][0][0]);return}
+  if(t.dataset.v){setView(t.dataset.v);return}
+  if(t.id==='chartBtn'){renderChart();$('chartDlg').classList.add('open');return}
+  if(t.id==='chartClose'){$('chartDlg').classList.remove('open');return}
+  if(t.dataset.ctab){chartTab(t.dataset.ctab);return}
+  if(t.id==='rulesBtn'){fillRules();$('rulesDlg').classList.add('open');return}
+  if(t.id==='rulesCancel'){$('rulesDlg').classList.remove('open');return}
+  if(t.id==='rulesApply'){applyRules();return}
+  if(t.dataset.p){document.querySelectorAll('#presets button').forEach(b=>b.setAttribute('aria-pressed',b===t));const p=PRESETS.find(p=>p.id===t.dataset.p);if(p)setForm(p.r);return}
+  if(t.dataset.a){act(t.dataset.a);return}
+  if(t.id==='dNext'){newDrill();return}
+  if(t.id==='poOn'||t.id==='poOff'){st.set.playOut=t.id==='poOn';save();$('poOn').setAttribute('aria-pressed',st.set.playOut);$('poOff').setAttribute('aria-pressed',!st.set.playOut);return}
+  if(t.dataset.dc){const k=t.dataset.dc;let c=st.dcats;if(k==='all')c=['all'];else{c=c.filter(x=>x!=='all');c=c.includes(k)?c.filter(x=>x!==k):[...c,k];if(!c.length)c=['all']}st.dcats=c;save();renderCats();if(G.phase!=='play')newDrill();return}
+  if(t.dataset.sit){const i=+t.dataset.i;if(G.phase==='done')resetTable();G.seats[i]={bet:0,hands:[],bot:t.dataset.sit==='ai'};G.pick=null;render();return}
+  if(t.dataset.who!==undefined){const s=G.seats[+t.dataset.who];if(!s||!(G.phase==='bet'||G.phase==='done'))return;if(G.phase==='done')resetTable();s.bot=!s.bot;render();return}
+  if(t.dataset.add!==undefined&&isCount()){G.pick=+t.dataset.add;render();return}
+  if(t.dataset.add!==undefined){const i=+t.dataset.add;if(G.phase==='done')resetTable();const add=chipsOn()&&!erase;G.seats[i]={bet:add?chip:0,hands:[]};render();if(add)flyChip(i);return}
+  if(t.dataset.rm!==undefined){if(G.phase==='done')resetTable();G.seats[+t.dataset.rm]=null;render();return}
+  if(t.dataset.bet!==undefined){betTap(+t.dataset.bet);return}
+  if(t.dataset.chip){chip=+t.dataset.chip;erase=false;renderBar();renderFelt();return}
+  if(t.id==='eraser'){erase=!erase;renderBar();renderFelt();toast(erase?'Tap a bet circle to clear it':'Back to adding chips');return}
+  if(t.id==='clrAll'){if(G.phase==='done')resetTable();G.seats.forEach(s=>{if(s)s.bet=0});render();return}
+  if(t.id==='deal'){deal();return}
+  if(t.id==='cntBtn'){st.set.showCount=!st.set.showCount;save();render();return}
+  if(t.id==='askNow'){openQuiz(false);return}
+  if(t.id==='qGo'){checkQuiz();return}
+  if(t.id==='qSkip'){closeQuiz();return}
+  if(t.dataset.s){const inp=$(t.dataset.s);inp.value=(parseFloat(inp.value||'0')+ +t.dataset.d);return}
+  if(t.id==='kGo'){K.state==='run'?kStop():kStart();return}
+  if(t.id==='kStart'){kStart();return}
+  if(t.id==='kFlip'){kFlip();return}
+  if(t.dataset.k){kAnswer(t.dataset.k);return}
+  if(t.id==='drillMiss'){st.dcats=['miss'];save();setView('drill');return}
+  if(t.id==='ratedTog'){st.set.rated=!st.set.rated;save();renderEdge();if(!$('vTable').hidden)renderFelt();if(view==='stats')renderStats();
+    const mid=ratable()&&!(G.phase==='bet'||G.phase==='done');toast(mid?'Takes effect from the next hand':st.set.rated?'Rated: your hands count toward your edge':'Unrated: your rating is paused');
+    t.classList.remove('flash');void t.offsetWidth;t.classList.add('flash');return}
+  if(t.id==='edgePill'||t.id==='edgeHelp'){renderGuide();$('edgeDlg').classList.add('open');return}
+  if(t.id==='edgeClose'){$('edgeDlg').classList.remove('open');return}
+  if(t.dataset.leak){st.leak=+t.dataset.leak;st.dcats=['leak'];save();setView('drill');return}
+  if(t.id==='resetRating'){if(t.dataset.arm){st.rating=NEWRT();save();renderStats();renderEdge();toast('Ratings reset')}else{t.dataset.arm='1';t.textContent='Tap again to reset';setTimeout(()=>{if(t.isConnected){delete t.dataset.arm;t.textContent='Reset ratings'}},3000)}return}
+  if(t.id==='resetStats'){st.stats=NEWST();save();renderStats();toast('Stats cleared');return}
+  if(t.id==='resetBank'){st.bank=1000;save();renderStats();toast('Bankroll reset to 1000');return}
+});
+document.addEventListener('change',e=>{
+  const id=e.target.id,v=e.target.value,s=st.set;
+  if(id==='c_ask'){s.ask=v;save();renderSideState()}
+  if(id==='c_tc'){s.tc=v==='1';save();renderSideState()}
+  if(id==='c_auto'){s.auto=v==='1';save();render();renderEdge()}
+  if(id==='c_unit'){s.unit=+v;save();render()}
+  if(id==='c_ramp'){s.ramp=v;save()}
+  if(id==='k_per'){s.dkPer=+v;save()}
+  if(id==='k_pace'){s.dkPace=v;save();if(K.state==='run'){if(v!=='tap')kAuto();else clearTimeout(K.auto);deckBar()}}
+});
+$('r_pen').addEventListener('input',e=>$('penOut').textContent=e.target.value+'% dealt');
+document.addEventListener('keydown',e=>{
+  if(e.target.matches('input')){if(e.key==='Enter'){e.preventDefault();checkQuiz()}return}
+  if(e.target.matches('select,textarea'))return;
+  for(const d of ['rulesDlg','chartDlg','edgeDlg'])if($(d).classList.contains('open')){if(e.key==='Escape')$(d).classList.remove('open');return}
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  const k=e.key.toUpperCase();
+  if(view==='deck'){
+    if(K.state==='run'&&e.key===' '){e.preventDefault();if(st.set.dkPace==='tap')kFlip()}
+    else if(K.state==='ask'&&'LNH'.includes(k)&&k.length===1)kAnswer({L:'low',N:'neutral',H:'high'}[k]);
+    else if((K.state==='idle'||K.state==='result')&&e.key==='Enter'){e.preventDefault();kStart()}
+    return;
+  }
+  if(view==='stats')return;
+  if('HSDPRIN'.includes(k)&&k.length===1){act(k);return}
+  if(e.key==='Enter'&&(G.phase==='bet'||G.phase==='done')){e.preventDefault();isDrill()?newDrill():deal();return}
+  if(k==='C'&&isCount()){st.set.showCount=!st.set.showCount;save();render()}
+});
+
+/* ---------- boot ---------- */
+function start(d){
+  load(d);
+  window.claude?.hot?.snapshot?.(()=>st);
+  const v=['play','drill','cplay','cdrill','dev','deck','stats'].includes(st.view)?st.view:'play';
+  setView(v);
+  if(v==='play'||v==='cplay'||v==='cdrill')deal();
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
