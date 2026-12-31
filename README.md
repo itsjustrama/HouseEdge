@@ -1,6 +1,6 @@
 # HouseEdge
 
-A blackjack trainer that runs in the browser: a home screen with your progress, basic strategy with a coach, targeted drills, Hi-Lo count play with AI players, count deviations, a deck countdown game, and the **Your Edge** rating, which turns your decisions into an edge percentage against the house.
+A blackjack trainer that runs in the browser: a home screen with your progress, basic strategy with a coach, targeted drills, custom plays (pick hands on the strategy chart), Hi-Lo count play with AI players, count deviations, a deck countdown game, and the **Your Edge** rating, which turns your decisions into an edge percentage against the house.
 
 The whole game is one file, `index.html`, with no build step. Open it in a browser, or host it anywhere.
 

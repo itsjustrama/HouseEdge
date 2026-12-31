@@ -279,6 +279,16 @@ body.athome #edgePill{display:none}
 .tl svg{position:absolute;right:11px;top:15px;width:9px;height:15px;fill:none;stroke:var(--mute);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:700px){#nav [data-sec=hm]{grid-column:1/-1}body.athome .menubtn{margin-left:auto}}
 @media(min-width:800px){.home{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;padding-top:10px}.hero{grid-row:span 2;padding:26px}.hero strong{font-size:76px}.hero .prim{margin-top:auto}.hero .eends,.hero .prog{margin-bottom:18px}.strip{padding:18px 22px}.strip b{font-size:18px}.tl{min-height:78px}}
+/* custom plays */
+.pkh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin-bottom:10px}.pkh h2{margin:0;font-size:22px;color:var(--gold)}.pkh p{margin:2px 0 0;color:var(--mute);max-width:46em}
+.pkgo{display:flex;gap:8px;align-items:center}.pkgo .prim{min-width:190px}.pkgo .prim:disabled{background:#24402f;color:var(--mute);cursor:default}#chartPick{margin-left:auto;min-height:36px;padding:2px 14px;font-size:14px;color:var(--ink);border-color:#2f5a43}.legend:has(#chartPick){align-items:center;margin:0 0 6px}
+table.pk{user-select:none;-webkit-user-select:none}table.pk td,table.pk th{padding:0}
+table.pk button{display:block;width:100%;min-height:30px;padding:0;border:0;border-radius:4px;background:none;color:inherit;font:inherit;transition:opacity .15s}
+table.pk th button:hover{color:var(--gold)}table.pk th:first-child button{text-align:right}
+table.pk td:hover{box-shadow:0 0 0 2px #fff}table.pk td.on{box-shadow:inset 0 0 0 3px #10140f,0 0 0 2px var(--gold)}
+.picked table.pk td:not(.on){background-color:#24402f;color:var(--mute)}
+@media(max-width:700px){table.pk button{min-height:36px}.pkgo{position:sticky;bottom:0;z-index:3;margin:12px -8px -24px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#07130d;border-top:1px solid var(--line)}.pkgo .prim{flex:1}.pkh{margin-bottom:4px}}
+@media(min-width:701px){#vPick{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 16px;align-items:center}#vPick .legend,#vPick .cols3{grid-column:1/-1}#vPick .pkgo{grid-row:1;grid-column:2}}
 /* account */
 .acct{border:1px solid var(--gold);color:var(--gold);background:transparent;border-radius:999px;min-height:44px;padding:8px 16px;font-weight:700;white-space:nowrap}
 .acct.in{width:44px;padding:0;background:var(--gold);color:#1b1408;font-size:18px}
@@ -355,6 +365,7 @@ table.ev td button.dv{box-shadow:inset 0 0 0 2px var(--gold)}table.ev td button.
     <aside id="side"></aside>
   </section>
   <section id="vLab" hidden><div class="labg"><div class="box" id="labIn"></div><div class="box" id="labOut"></div></div></section>
+  <section id="vPick" hidden></section>
   <section id="vStats" hidden>
     <div class="box" id="edgeBox" style="margin-bottom:14px"></div>
     <div class="grid2">
@@ -370,7 +381,7 @@ table.ev td button.dv{box-shadow:inset 0 0 0 2px var(--gold)}table.ev td button.
   <div class="dhead"><h2 id="ct">Strategy chart</h2>
     <div class="tog" style="margin:0"><button data-ctab="bs" aria-pressed="true">Basic strategy</button><button data-ctab="ev" aria-pressed="false">Hand values</button><button data-ctab="hilo" aria-pressed="false">Hi-Lo count</button><button data-ctab="dev" aria-pressed="false">Count deviations</button><button class="ghost" id="chartClose">Close</button></div></div>
   <div id="chartBasic"><p class="note" id="chartRules" style="margin:0"></p>
-    <div class="legend"><i><span style="background:#f4f1e8"></span>H hit</i><i><span style="background:#f1c75a"></span>S stand</i><i><span style="background:#5fd39a"></span>D double, else hit</i><i><span style="background:#2fae8f"></span>Ds double, else stand</i><i><span style="background:#6fb0ff"></span>P split</i><i><span style="background:#ff8a80"></span>Rh / Rs / Rp surrender, else hit / stand / split</i></div>
+    <div class="legend"><i><span style="background:#f4f1e8"></span>H hit</i><i><span style="background:#f1c75a"></span>S stand</i><i><span style="background:#5fd39a"></span>D double, else hit</i><i><span style="background:#2fae8f"></span>Ds double, else stand</i><i><span style="background:#6fb0ff"></span>P split</i><i><span style="background:#ff8a80"></span>Rh / Rs / Rp surrender, else hit / stand / split</i><button class="ghost" id="chartPick">Pick hands to practice</button></div>
     <div class="cols3" id="charts"></div></div>
   <div id="chartEv" hidden>
     <p class="note" style="margin:0 0 6px">What you’d win or lose on average for a $100 starting bet, making the right play. Values are for a large shoe, after the dealer has checked for blackjack, so close calls can differ slightly from your game.</p>
@@ -772,7 +783,7 @@ const CATS=['hard','soft','pair','double','surrender','deviation','insurance'];
 const NEWST=()=>({cat:Object.fromEntries(CATS.map(k=>[k,[0,0]])),cq:0,cqOk:0,tq:0,tqOk:0,miss:[],streak:0,best:0,dk:0,dkOk:0,dkBest:0});
 const NEWRT=()=>({bs:newBS(),ct:newCT()});
 const A={frozen:false,user:null,on:false}; // account state, see "account" near the end
-let st={set:structuredClone(DEF),stats:NEWST(),bank:1000,view:'play',dcats:['soft','pair'],rating:NEWRT(),leak:null,daily:{run:null,hist:{},last:null,best:0},lab:{roll:10000,unit:10,hph:80,hrs:4,u:[1,2,4,6,8,8]}};
+let st={set:structuredClone(DEF),stats:NEWST(),bank:1000,view:'play',dcats:['soft','pair'],picks:[],rating:NEWRT(),leak:null,daily:{run:null,hist:{},last:null,best:0},lab:{roll:10000,unit:10,hph:80,hrs:4,u:[1,2,4,6,8,8]}};
 function save(){if(A.frozen)return;try{localStorage.setItem('bjt1',JSON.stringify(st))}catch(e){}acctTouch()}
 function load(d){
   let s=d&&d.set?d:null;
@@ -795,7 +806,7 @@ let toastT;
 function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toastT);toastT=setTimeout(()=>t.style.display='none',1900)}
 
 /* ---------- views ---------- */
-const SECS={hm:[],bs:[['play','Play'],['drill','Drill']],ct:[['cplay','Count play'],['cdrill','Count drill'],['dev','Deviation drill'],['deck','Deck countdown'],['lab','Bankroll lab']],dy:[],st:[]};
+const SECS={hm:[],bs:[['play','Play'],['drill','Drill'],['custom','Custom plays']],ct:[['cplay','Count play'],['cdrill','Count drill'],['dev','Deviation drill'],['deck','Deck countdown'],['lab','Bankroll lab']],dy:[],st:[]};
 const MODES=['play','drill','cplay','cdrill','dev','deck'];
 const secOf=v=>v==='home'?'hm':v==='stats'?'st':v==='daily'?'dy':['cplay','cdrill','dev','deck','lab'].includes(v)?'ct':'bs';
 let view='play',gen=0;
@@ -1378,6 +1389,7 @@ function newDrill(){
   if(view==='daily')return dailyNext();
   if(view==='dev')return newDev();
   D.e=null;
+  if(onPicks()){if(picks().length){D.cat='custom';return dealPick()}st.dcats=['soft','pair']}
   let cats=st.dcats.length?st.dcats:['all'];
   const misses=st.stats.miss.filter(m=>!m.dev&&m.cards.length===2);
   if(cats.includes('miss')&&!misses.length){toast('No misses yet: drilling everything');cats=cats.filter(c=>c!=='miss');if(!cats.length)cats=['all']}
@@ -1405,8 +1417,53 @@ function newDev(){
   else{const[a,b]=hardPair(e.t);cs=[mk(rk(b)),mk(rk(a))]}
   dealForced(cs,mk(rk(e.u)));
 }
-function sideDrillHTML(){return coachBox+`<div class="box"><h2>What to drill</h2><div class="tog" id="drillCats"></div><h2 style="margin-top:12px">Play the hand out</h2><div class="tog"><button id="poOn" aria-pressed="${st.set.playOut}">On: finish every hand</button><button id="poOff" aria-pressed="${!st.set.playOut}">Off: just the first decision</button></div></div>`+sessBox('This session')}
+function sideDrillHTML(){return coachBox+`<div class="box">${onPicks()?`<h2>Custom plays</h2><p class="note" style="margin:0 0 8px">Practicing the ${picks().length===1?'hand':nHands(picks().length)} you picked.</p><button class="ghost" data-v="custom" style="width:100%;color:var(--ink)">Change hands</button>`:'<h2>What to drill</h2><div class="tog" id="drillCats"></div>'}<h2 style="margin-top:12px">Play the hand out</h2><div class="tog"><button id="poOn" aria-pressed="${st.set.playOut}">On: finish every hand</button><button id="poOff" aria-pressed="${!st.set.playOut}">Off: just the first decision</button></div></div>`+sessBox('This session')}
 function renderCats(){const c=$('drillCats');if(c)c.innerHTML=DCATS.concat(st.leak!=null?[['leak','Leak: '+spotLabel(spotFromId(st.leak))]]:[]).map(([k,n])=>`<button data-dc="${k}" aria-pressed="${st.dcats.includes(k)}">${n}</button>`).join('')}
+
+/* ---------- custom plays: pick cells on the strategy chart, then drill only those ----------
+   A pick is "kind,row,dealer card", like the chart. Practicing uses the drill table with st.dcats=['custom']. */
+const PKROWS=[['Hard totals','hard',[17,16,15,14,13,12,11,10,9,8,7],t=>t===17?'17+':t===7?'5–7':String(t)],['Soft totals','soft',[9,8,7,6,5,4,3,2],k=>'A,'+k],['Pairs','pair',[11,10,9,8,7,6,5,4,3,2],p=>p===11?'A,A':p===10?'T,T':p+','+p]];
+const PKALL=new Set(PKROWS.flatMap(([,kind,ks])=>ks.flatMap(k=>UPS.map(u=>kind+','+k+','+u))));
+const picks=()=>(Array.isArray(st.picks)?st.picks:[]).filter(id=>PKALL.has(id));
+const onPicks=()=>st.dcats.length===1&&st.dcats[0]==='custom';
+const nHands=n=>n+' hand'+(n===1?'':'s');
+let pkBag=[];
+function renderPick(){
+  $('vPick').innerHTML=`<div class="pkh"><div><h2>Custom plays</h2><p>Pick the hands you want to practice. A row or dealer card label picks the whole line.</p></div></div>`
+   +`<div class="legend">${[['#f4f1e8','H hit'],['#f1c75a','S stand'],['#5fd39a','D double, else hit'],['#2fae8f','Ds double, else stand'],['#6fb0ff','P split'],...(R().ls?[['#ff8a80','Rh / Rs / Rp surrender, else hit / stand / split']]:[])].map(([c,t])=>`<i><span style="background:${c}"></span>${t}</i>`).join('')}</div>`
+   +`<div class="cols3" id="pkCharts">${PKROWS.map(([n,kind,ks,lab])=>`<div><h3>${n}</h3><table class="ch pk"><thead><tr><th></th>${UPS.map(u=>`<th><button data-pkl="${kind},*,${u}" aria-label="${n}, every hand against ${upName(u)}">${upName(u)}</button></th>`).join('')}</tr></thead><tbody>${ks.map(k=>`<tr><th><button data-pkl="${kind},${k},*" aria-label="${lab(k)}, every dealer card">${lab(k)}</button></th>${UPS.map(u=>{const c=chartCode(kind,k,u);return`<td class="${c}"><button data-pk="${kind},${k},${u}" aria-label="${lab(k)} against ${upName(u)}">${c}</button></td>`}).join('')}</tr>`).join('')}</tbody></table></div>`).join('')}</div>`
+   +`<div class="pkgo"><button class="ghost" id="pkClear">Clear</button><button class="prim" id="pkGo"></button></div>`;
+  paintPicks();
+}
+function paintPicks(){
+  const P=new Set(picks());
+  document.querySelectorAll('[data-pk]').forEach(b=>{const on=P.has(b.dataset.pk);b.parentNode.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+  $('pkCharts').classList.toggle('picked',P.size>0);
+  $('pkGo').disabled=!P.size;$('pkGo').textContent=P.size?'Practice '+nHands(P.size):'Pick a hand';$('pkClear').style.visibility=P.size?'':'hidden';
+}
+function setPicks(ids,on){const P=new Set(picks());ids.forEach(id=>on?P.add(id):P.delete(id));st.picks=[...P];pkBag=[];save();paintPicks()}
+/* a row or column label: picks the whole line, or clears it if it's all picked already */
+function pickLine(line){const[kind,k,u]=line.split(','),ids=[...PKALL].filter(id=>{const a=id.split(',');return a[0]===kind&&(k==='*'||a[1]===k)&&(u==='*'||a[2]===u)}),P=new Set(picks());setPicks(ids,!ids.every(id=>P.has(id)))}
+function pickStart(){if(!picks().length){setView('custom');return}st.dcats=['custom'];save();setView('drill')}
+/* every picked hand comes up once, in random order, before any repeats */
+function dealPick(){
+  if(!pkBag.length){pkBag=picks();for(let i=pkBag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pkBag[i],pkBag[j]]=[pkBag[j],pkBag[i]]}
+    if(pkBag.length>1&&pkBag[pkBag.length-1]===D.pick)pkBag.unshift(pkBag.pop())}
+  const id=D.pick=pkBag.pop(),[kind,ks,us]=id.split(','),k=+ks,u=+us;let cs;
+  if(kind==='soft')cs=[mk('A'),mk(rk(k))];
+  else if(kind==='pair')cs=[mk(rk(k)),mk(rk(k))];
+  else{ // "17+" and "5–7" cover several totals: use any that play the way the chart says
+    const play=t=>{const[a,b]=hardPair(t),h=[mk(rk(b)),mk(rk(a))];return{h,a:best(h,u,R(),{D:dblTotalOK(h,R()),P:false,R:R().ls})}},want=play(k).a;
+    cs=rnd((k===17?[17,18,19]:k===7?[5,6,7]:[k]).map(play).filter(x=>x.a===want)).h}
+  if(kind!=='pair'&&Math.random()<.5)cs.reverse();
+  return dealForced(cs,mk(rk(u)));
+}
+{ // with a mouse you can also drag across cells
+  let on=null;const at=e=>e.target.closest&&e.target.closest('[data-pk]');
+  document.addEventListener('pointerdown',e=>{const b=at(e);if(b&&e.pointerType==='mouse'&&!e.button){e.preventDefault();D.byMouse=true;on=b.getAttribute('aria-pressed')!=='true';setPicks([b.dataset.pk],on)}});
+  document.addEventListener('pointerover',e=>{const b=on!==null&&at(e);if(b)setPicks([b.dataset.pk],on)});
+  for(const ev of['pointerup','pointercancel'])document.addEventListener(ev,()=>{on=null;setTimeout(()=>D.byMouse=false)}); // after the click that follows
+}
 
 /* ---------- deck countdown ---------- */
 const K={deck:[],i:0,state:'idle',t0:0,t:0,timer:null,last:[],auto:null};
@@ -1697,8 +1754,8 @@ function homeHero(last,bs,ct){
   const body=r.cal
     ?`<strong>${r.hands}<small> of ${RT.CAL} hands</small></strong><p>Play ${RT.CAL} rated hands${isCt?' in Count play':''} to see how much you give up to the house.</p><div class="prog" aria-hidden="true"><i style="width:${r.hands/RT.CAL*100}%"></i></div>`
     :`<strong>${fmtE(r.v)}</strong><p>${rankOf(r.v,r.P)}. ${r.est?'Estimating the edges for your custom rules…':d>=0.005?d.toFixed(2)+'% short of perfect basic strategy.':'You’re matching or beating perfect basic strategy.'}</p>${edgeBar(r)}`;
-  const go=last!=='play'?'Continue: '+MODENAME[last]:fresh?'Play':'Continue playing';
-  return`<section class="hero">${top}${body}<button class="prim" data-v="${last}">${go}</button></section>`;
+  const pk=last==='drill'&&onPicks()&&picks().length,go=pk?'Continue: Custom plays':last!=='play'?'Continue: '+MODENAME[last]:fresh?'Play':'Continue playing';
+  return`<section class="hero">${top}${body}<button class="prim" ${pk?'id="goPicks"':`data-v="${last}"`}>${go}</button></section>`;
 }
 function homeDaily(){
   const k=dayKey(),t=dailyToday(),r=dailyRun(),on=r&&r.day===k&&r.i<DAILY_N;
@@ -1714,7 +1771,7 @@ function homeLeak(bs){
 function renderHome(){
   const{bs,ct}=ratings(),last=MODES.includes(st.view)?st.view:'play';
   $('vHome').innerHTML=homeHero(last,bs,ct)+homeDaily()+homeLeak(bs)+homeAcct()
-   +`<section class="grp"><h2>Basic strategy</h2><div>${tile('data-v="play"','Play','Full table with a coach')}${tile('data-v="drill"','Drill','Soft hands, pairs, doubles')}${tile('data-chart="bs"','Strategy chart','The right play for every hand')}</div></section>`
+   +`<section class="grp"><h2>Basic strategy</h2><div>${tile('data-v="play"','Play','Full table with a coach')}${tile('data-v="drill"','Drill','Soft hands, pairs, doubles')}${tile('data-v="custom"','Custom plays','Pick hands on the chart')}${tile('data-chart="bs"','Strategy chart','The right play for every hand')}</div></section>`
    +`<section class="grp"><h2>Counting</h2><div>${tile('data-v="cplay"','Count play','Bet and play with the count')}${tile('data-v="cdrill"','Count drill','No chips, just the count')}${tile('data-v="dev"','Deviation drill','When the count changes the play')}${tile('data-v="deck"','Deck countdown','Count one deck, fast')}${tile('data-v="lab"','Bankroll lab','What a bet spread wins, and the risk of going broke')}</div></section>`;
 }
 /* a table opened from the home screen starts with a hand, unless one is already in progress */
@@ -1730,13 +1787,14 @@ function setView(v){
   const sec=secOf(v);
   document.querySelectorAll('#nav [data-sec]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sec===sec));
   const subs=SECS[sec];$('sub').hidden=!subs.length;
-  $('sub').innerHTML=subs.map(([k,n])=>`<button data-v="${k}" aria-pressed="${k===v}">${n}</button>`).join('');
-  document.body.classList.toggle('athome',v==='home');$('vHome').hidden=v!=='home';$('vTable').hidden=v==='home'||v==='stats'||v==='lab';$('vLab').hidden=v!=='lab';$('vStats').hidden=v!=='stats';
+  $('sub').innerHTML=subs.map(([k,n])=>`<button data-v="${k}" aria-pressed="${k===(v==='drill'&&onPicks()?'custom':v)}">${n}</button>`).join('');
+  document.body.classList.toggle('athome',v==='home');$('vHome').hidden=v!=='home';$('vTable').hidden=['home','stats','lab','custom'].includes(v);$('vPick').hidden=v!=='custom';$('vLab').hidden=v!=='lab';$('vStats').hidden=v!=='stats';
   coachLast='';
   renderEdge();
   if(v==='home'){renderHome();return}
   if(v==='stats'){renderStats();return}
   if(v==='lab'){renderLab();return}
+  if(v==='custom'){renderPick();return}
   useGame(v);
   if(v==='play'){$('side').innerHTML=coachBox+sessBox('This session');coach(G.phase==='play'?'Pick up where you left off.':'Add hands with the plus signs. '+(chipsOn()?'Pick a chip below the table, then tap any bet circle to stack it. ':'')+'Every play is checked against basic strategy for your rules.');render()}
   if(v==='cplay'||v==='cdrill'){$('side').innerHTML=sideCountHTML();Q.open=false;Q.done=false;coach((v==='cdrill'?'No chips here. ':'')+'Tap a plus sign and choose You or AI for that seat; AI players play basic strategy so you can just count'+(v==='cplay'&&chipsOn()?' (they don’t bet, so your bankroll is untouched)':'')+'. Tap a seat’s You/AI tag to switch it. '+'Count every card you see. Plays are graded with the count deviations (Illustrious 18 and Fab 4).'+(v==='cplay'?' Size your bets by the true count: your bets and plays set your counting edge.':''));render()}
@@ -1781,6 +1839,12 @@ document.addEventListener('click',e=>{
   if(t.closest('#nav'))closeMenu();
   if(t.dataset.sec){const sec=t.dataset.sec;setView(sec==='hm'?'home':sec==='st'?'stats':sec==='dy'?'daily':SECS[sec][0][0]);return}
   if(t.id==='homeBtn'){closeMenu();setView('home');return}
+  if(t.dataset.pk){if(!(D.byMouse&&e.detail))setPicks([t.dataset.pk],t.getAttribute('aria-pressed')!=='true');return} // the mouse is handled as it goes down
+  if(t.dataset.pkl){pickLine(t.dataset.pkl);return}
+  if(t.id==='pkClear'){setPicks(picks(),false);return}
+  if(t.id==='pkGo'||t.id==='goPicks'){pickStart();return}
+  if(t.id==='chartPick'){$('chartDlg').classList.remove('open');setView('custom');return}
+  if(t.dataset.v==='drill'&&onPicks()){st.dcats=['soft','pair']}
   if(t.dataset.v){view==='home'?openFromHome(t.dataset.v):setView(t.dataset.v);return}
   if(t.id==='acctBtn'||t.dataset.acct){acctClick(t.dataset.acct||'open',t);return}
   if(t.id==='chartBtn'||t.dataset.chart){if(t.dataset.chart)chartTab(t.dataset.chart);if(view==='daily'&&dailyOn()){toast('No chart until you finish the daily');return}renderChart();$('chartDlg').classList.add('open');if(!$('chartEv').hidden)renderEV();return}
@@ -1860,7 +1924,7 @@ document.addEventListener('keydown',e=>{
     else if((K.state==='idle'||K.state==='result')&&e.key==='Enter'){e.preventDefault();kStart()}
     return;
   }
-  if(view==='home'||view==='stats'||view==='lab')return;
+  if(view==='home'||view==='stats'||view==='lab'||view==='custom')return;
   if('HSDPRIN'.includes(k)&&k.length===1){act(k);return}
   if(e.key==='Enter'&&!e.target.closest('button')&&(G.phase==='bet'||G.phase==='done')){e.preventDefault();isDrill()?newDrill():deal();return}
   if(k==='C'&&isCount()){st.set.showCount=!st.set.showCount;save();render()}
@@ -2024,7 +2088,7 @@ function start(d){
   acctInit();
   window.claude?.hot?.snapshot?.(()=>st);
   // a normal visit opens on the home screen; a live update keeps you where you were
-  const at=d&&d.set&&[...MODES,'lab','daily','stats'].includes(d.at)?d.at:'home';
+  const at=d&&d.set&&[...MODES,'lab','daily','stats','custom'].includes(d.at)?d.at:'home';
   setView(at);
   if(['play','cplay','cdrill'].includes(at))deal();
   acctStart();
