@@ -7,7 +7,6 @@
   "preview_urls": false,
   "keep_vars": true, // GOOGLE_CLIENT_ID is set in the dashboard
   "assets": { "directory": ".", "binding": "ASSETS" }, // .assetsignore lists what is not public
-  "d1_databases": [
-    { "binding": "DB", "database_name": "houseedge", "database_id": "PASTE_DATABASE_ID" }
-  ]
+  // Turn on accounts: fill in the database ID and uncomment. Until then the game hides the sign-in button.
+  // "d1_databases": [{ "binding": "DB", "database_name": "houseedge", "database_id": "" }],
 }
