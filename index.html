@@ -306,8 +306,10 @@ body:not(.athome) .acct{display:none} /* the account lives on the home screen: o
 .leaks em{font-style:normal;font-weight:400;font-size:13px;color:var(--mute)}.leaks li>small{font-size:16px;font-weight:700}
 .sharetx{width:100%;max-width:320px;height:130px;font:inherit;font-size:14px;background:#0a1b13;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px}
 /* hand values */
-.evtc{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-weight:600}.evtc output{color:var(--gold)}.evtc input{flex:1 1 200px;max-width:360px}
+.evtc{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-weight:600}.evtc output{color:var(--gold);flex:0 0 9.5em;white-space:nowrap;font-variant-numeric:tabular-nums} /* fixed width, so the slider never moves */
+.evtc input{flex:0 0 360px;margin:0;touch-action:pan-y}@media(max-width:700px){.evtc input{flex-basis:100%}}
 table.ev td{padding:0}table.ev td button{display:block;width:100%;min-height:26px;padding:0;border:0;border-radius:4px;color:#fff;font-size:12px;font-weight:600}
+table.ev td button{transition:background-color .15s}@media(prefers-reduced-motion:reduce){table.ev td button{transition:none}}
 table.ev td button.dv{box-shadow:inset 0 0 0 2px var(--gold)}table.ev td button.on{outline:3px solid #fff;outline-offset:-1px}
 .evd{position:sticky;top:-16px;z-index:2;background:#0a1b13;border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:0 0 10px;font-size:15px;color:var(--mute);min-height:42px}
 .evd b{color:var(--ink);margin-right:8px}.evd span{display:inline-block;margin-right:12px}.evd .on{color:var(--gold);font-weight:700}.evd em{display:block;font-style:normal;font-size:13px}
@@ -1575,18 +1577,37 @@ function evSpot(kind,k,u){
 }
 /* red = you lose, gray = even, blue = you win */
 function evColor(v){const a=Math.min(1,Math.sqrt(Math.abs(v)/0.8)),m=[56,56,53],e=v<0?[196,58,58]:[42,120,214];return`rgb(${m.map((x,i)=>Math.round(x+(e[i]-x)*a)).join()})`}
+const EVK=[['Hard totals','hard',[17,16,15,14,13,12,11,10,9,8,7],t=>t],['Soft totals','soft',[9,8,7,6,5,4,3,2],k=>'A,'+k],['Pairs','pair',[11,10,9,8,7,6,5,4,3,2],p=>p===11?'A,A':p===10?'T,T':p+','+p]];
+let evCells=null; // the chart is built once; moving the slider only updates its cells
 function renderEV(){
   $('evTcOut').textContent=evTc?fmt(evTc):'0 (basic strategy)';
-  const head=`<tr><th></th>${UPS.map(u=>`<th>${upName(u)}</th>`).join('')}</tr>`;
-  const row=(kind,k,lab)=>`<tr><th>${lab}</th>${UPS.map(u=>{const x=evSpot(kind,k,u),id=kind+','+k+','+u;return`<td><button data-ev="${id}" class="${x.play!==x.base?'dv':''}${evSel===id?' on':''}" style="background:${evColor(x.v)}" aria-label="${lab} vs ${upName(u)}: ${ACT[x.play]}, ${evUSD(x.v)}">${evUSD(x.v)}</button></td>`}).join('')}</tr>`;
-  $('evCharts').innerHTML=[['Hard totals',[17,16,15,14,13,12,11,10,9,8,7].map(t=>row('hard',t,t===17?'17':t))],['Soft totals',[9,8,7,6,5,4,3,2].map(k=>row('soft',k,'A,'+k))],['Pairs',[11,10,9,8,7,6,5,4,3,2].map(p=>row('pair',p,p===11?'A,A':p===10?'T,T':p+','+p))]].map(([n,b])=>`<div><h3>${n}</h3><table class="ch ev"><thead>${head}</thead><tbody>${b.join('')}</tbody></table></div>`).join('');
+  $('evTc').setAttribute('aria-valuetext',evTc?fmt(evTc):'0, basic strategy');
+  if(!evCells){
+    const head=`<tr><th></th>${UPS.map(u=>`<th>${upName(u)}</th>`).join('')}</tr>`;
+    $('evCharts').innerHTML=EVK.map(([n,kind,ks,lab])=>`<div><h3>${n}</h3><table class="ch ev"><thead>${head}</thead><tbody>${ks.map(k=>`<tr><th>${lab(k)}</th>${UPS.map(u=>`<td><button data-ev="${kind},${k},${u}"></button></td>`).join('')}</tr>`).join('')}</tbody></table></div>`).join('');
+    evCells=[...$('evCharts').querySelectorAll('[data-ev]')].map(b=>{const[kind,k,u]=b.dataset.ev.split(',');return{b,kind,k:+k,u:+u,lab:EVK.find(e=>e[1]===kind)[3](+k)+' vs '+upName(+u)}});
+  }
+  for(const{b,kind,k,u,lab}of evCells){
+    const x=evSpot(kind,k,u),t=evUSD(x.v);
+    b.classList.toggle('dv',x.play!==x.base);b.classList.toggle('on',evSel===b.dataset.ev);
+    b.style.backgroundColor=evColor(x.v);b.textContent=t;b.setAttribute('aria-label',`${lab}: ${ACT[x.play]}, ${t}`);
+  }
   evDetail(evSel);
+}
+/* the thumb follows your finger freely, the chart changes at each whole count, and the thumb settles on it when you let go */
+{const s=$('evTc');let drag=false,raf=0;
+  const set=v=>{v=Math.round(v)||0;if(v!==evTc){evTc=v;renderEV()}};
+  const settle=()=>{if(!drag)return;drag=false;const from=+s.value,to=evTc,t0=performance.now();
+    const go=t=>{const p=reduce.matches?1:Math.min(1,Math.max(0,(t-t0)/140));s.value=from+(to-from)*(1-(1-p)**3);if(p<1)raf=requestAnimationFrame(go);else{s.step=1;s.value=to}};raf=requestAnimationFrame(go)};
+  s.addEventListener('pointerdown',e=>{if(e.button)return;cancelAnimationFrame(raf);drag=true;s.step='any'});
+  s.addEventListener('input',()=>set(+s.value));
+  for(const ev of['pointerup','pointercancel'])addEventListener(ev,settle);
 }
 function evDetail(id){
   const d=$('evDetail');if(!id){d.innerHTML='Tap a hand to see what every option is worth.';return}
   const[kind,ks,us]=id.split(','),k=+ks,u=+us,x=evSpot(kind,k,u);
   const acts=['H','S','D','P','R'].filter(a=>x.o[a]).map(a=>[a,evAction(R(),evTc,x.cs,u,a)]).sort((a,b)=>b[1]-a[1]);
-  d.innerHTML=`<b>${spotName(x.cs,u,x.o)}</b> ${acts.map(([a,v])=>`<span class="${a===x.play?'on':''}">${ACT[a]} ${(v>0?'+':v<0?'−':'')+Math.abs(v*100).toFixed(1)}${a===x.play?' ✓':''}</span>`).join('')}${x.play!==x.base?`<em>Basic strategy says ${ACT[x.base]}. The count changes it.</em>`:''}`;
+  d.innerHTML=`<b>${spotName(x.cs,u,x.o)}</b> ${acts.map(([a,v])=>`<span class="${a===x.play?'on':''}">${ACT[a]} ${(v>0?'+':v<0?'−':'')+Math.abs(v*100).toFixed(1)}${a===x.play?' ✓':''}</span>`).join('')}<em${x.play===x.base?' style="visibility:hidden"':''}>Basic strategy says ${ACT[x.base]}. The count changes it.</em>`;
 }
 
 /* ---------- bankroll lab: what a bet spread earns, and how risky it is ---------- */
@@ -1817,7 +1838,6 @@ document.addEventListener('change',e=>{
   if(id==='k_pace'){s.dkPace=v;save();if(K.state==='run'){if(v!=='tap')kAuto();else clearTimeout(K.auto);deckBar()}}
 });
 document.addEventListener('input',e=>{
-  if(e.target.id==='evTc'){evTc=+e.target.value;renderEV();return}
   const k=e.target.dataset&&e.target.dataset.lab;if(!k)return;
   const v=parseFloat(e.target.value),[lo,hi]=LABF[k]?LABF[k].slice(1):[0,100];if(!(v>=lo&&v<=hi))return;
   if(LABF[k])st.lab[k]=v;else st.lab.u[+k[1]]=v;save();renderLabOut();
