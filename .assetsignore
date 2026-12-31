@@ -1,4 +1,4 @@
 # everything stays private except the files named here
 *
 !index.html
-# add !privacy.html once CONTACT_EMAIL and EFFECTIVE_DATE in it are filled in, and unhide its link (class "foot") in index.html
+!privacy.html
