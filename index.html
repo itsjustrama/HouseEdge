@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HouseEdge</title>
-<meta name="claude:search" content="HouseEdge is a blackjack trainer with two sections. Basic strategy: play hands at a green felt table with up to seven seats and a coach beside the table, or drill only soft hands, pairs, doubles or surrender and play each hand out. Counting: Hi-Lo count play with or without chips, AI players who take seats and play basic strategy, count checks beside the table, Illustrious 18 and Fab 4 deviations, a deviation drill and a deck countdown game. A strategy chart, a Hi-Lo counting guide and the deviation indexes are one tap away from every screen. Choose single deck, double deck, six or eight deck shoe rules, or custom rules, with or without chips. A Your Edge rating turns your decisions into an edge percentage against the house: basic strategy is rated in Play and Drill, counting (bets, deviations and plays) in Count play, with ranks from Tourist to Advantage player, your biggest leaks, a trend line, and a Rated or Unrated switch.">
+<meta name="claude:search" content="HouseEdge is a blackjack trainer with two sections. Basic strategy: play hands at a green felt table with up to seven seats and a coach beside the table, or drill only soft hands, pairs, doubles or surrender and play each hand out. Counting: Hi-Lo count play with or without chips, AI players who take seats and play basic strategy, count checks beside the table, Illustrious 18 and Fab 4 deviations, a deviation drill and a deck countdown game. A strategy chart, a Hi-Lo counting guide and the deviation indexes are one tap away from every screen. Choose single deck, double deck, six or eight deck shoe rules, or custom rules, with or without chips. A Your Edge rating turns your decisions into an edge percentage against the house: basic strategy is rated in Play and Drill, counting (bets, deviations and plays) in Count play, with ranks from Tourist to Advantage player, your biggest leaks, a trend line, and a Rated or Unrated switch. A daily challenge deals everyone the same 15 hands, a hand values chart shows what every hand is worth at any true count, and a bankroll lab estimates hourly win and risk of going broke for a bet spread.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,800;1,900&display=swap" rel="stylesheet">
 <style>
@@ -256,6 +256,30 @@ input[type=range]{min-height:44px;accent-color:var(--gold)}
   .hud{top:calc(6% + var(--cw)*1.4 + 30px)}
 }
 @media(prefers-reduced-motion:reduce){.rtog .knob{transition:none}.rtog.flash .knob,.rtog.flash .knob::after{animation:none}}
+@media(min-width:701px) and (max-width:1400px){nav{gap:4px}nav button{padding:8px 11px}}
+/* daily challenge */
+.dcover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:12px 8% 7%;color:#fffd}
+.dcover h2{margin:0;font-size:24px;color:var(--gold)}.dcover p{margin:0;max-width:30em}.dcover small{color:#ffffffb0;max-width:34em}
+.dscore{display:flex;align-items:center;gap:10px;text-align:left;font-weight:600}.dscore b{font-size:64px;line-height:1;color:#fff}
+.dsq{display:grid;grid-template-columns:repeat(5,38px);gap:5px}.dsq i{font-style:normal;font-weight:700;font-size:13px;height:28px;border-radius:6px;display:grid;place-items:center;color:#10140f}
+.dsq .good{background:var(--good)}.dsq .mid{background:#f1c75a}.dsq .bad{background:#ff8a80}
+.leaks em{font-style:normal;font-weight:400;font-size:13px;color:var(--mute)}.leaks li>small{font-size:16px;font-weight:700}
+.sharetx{width:100%;max-width:320px;height:130px;font:inherit;font-size:14px;background:#0a1b13;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px}
+/* hand values */
+.evtc{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-weight:600}.evtc output{color:var(--gold)}.evtc input{flex:1 1 200px;max-width:360px}
+table.ev td{padding:0}table.ev td button{display:block;width:100%;min-height:26px;padding:0;border:0;border-radius:4px;color:#fff;font-size:12px;font-weight:600}
+table.ev td button.dv{box-shadow:inset 0 0 0 2px var(--gold)}table.ev td button.on{outline:3px solid #fff;outline-offset:-1px}
+.evd{position:sticky;top:-16px;z-index:2;background:#0a1b13;border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:0 0 10px;font-size:15px;color:var(--mute);min-height:42px}
+.evd b{color:var(--ink);margin-right:8px}.evd span{display:inline-block;margin-right:12px}.evd .on{color:var(--gold);font-weight:700}.evd em{display:block;font-style:normal;font-size:13px}
+/* bankroll lab */
+.labg{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:14px;align-items:start}@media(max-width:860px){.labg{grid-template-columns:minmax(0,1fr)}}
+#vLab .form{grid-template-columns:1fr 1fr}#vLab input[type=number]{width:100%}
+.spread{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.spread label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute)}
+.verdict{font-size:18px;font-weight:700;margin:2px 0 10px}.verdict.mid{color:#f1c75a}
+.labn{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.labn div{background:#0a1b13;border-radius:8px;padding:8px 10px;font-size:13px;color:var(--mute)}.labn b{display:block;font-size:22px;color:var(--ink);line-height:1.2}
+#labOut h3{margin:16px 0 4px;font-size:16px}#labOut .note b{color:var(--ink)}
+.labc{display:block;width:100%;touch-action:pan-y}.labc text{fill:var(--mute);font-size:12px}.labc .gr{stroke:#ffffff1a}.labc .b2{fill:#1b3a50}.labc .b1{fill:#2b5a85}.labc .ln{fill:none;stroke:#6fb0ff;stroke-width:2}.labc .cx{stroke:#fff;opacity:0}
+@media(max-width:600px){table.ev td button{font-size:11px;letter-spacing:-.3px;font-weight:500}#chartDlg .in{padding:14px 10px}.labc text{font-size:19px}.dcover h2{font-size:20px}.dcover{padding:8px 16px 24px;font-size:15px}.dscore b{font-size:52px}}
 </style>
 </head>
 <body>
@@ -269,6 +293,7 @@ input[type=range]{min-height:44px;accent-color:var(--gold)}
   <nav id="nav">
     <button data-sec="bs" aria-pressed="true">Basic strategy</button>
     <button data-sec="ct" aria-pressed="false">Counting</button>
+    <button data-sec="dy" aria-pressed="false">Daily</button>
     <button data-sec="st" aria-pressed="false">Stats</button>
     <button class="tool2" id="chartBtn">Strategy chart</button>
     <button class="tool2" id="rulesBtn">Game and rules</button>
@@ -284,6 +309,7 @@ input[type=range]{min-height:44px;accent-color:var(--gold)}
     </div>
     <aside id="side"></aside>
   </section>
+  <section id="vLab" hidden><div class="labg"><div class="box" id="labIn"></div><div class="box" id="labOut"></div></div></section>
   <section id="vStats" hidden>
     <div class="box" id="edgeBox" style="margin-bottom:14px"></div>
     <div class="grid2">
@@ -296,10 +322,16 @@ input[type=range]{min-height:44px;accent-color:var(--gold)}
 
 <div class="dlg" id="chartDlg" role="dialog" aria-modal="true" aria-labelledby="ct"><div class="in wide">
   <div class="dhead"><h2 id="ct">Strategy chart</h2>
-    <div class="tog" style="margin:0"><button data-ctab="bs" aria-pressed="true">Basic strategy</button><button data-ctab="hilo" aria-pressed="false">Hi-Lo count</button><button data-ctab="dev" aria-pressed="false">Count deviations</button><button class="ghost" id="chartClose">Close</button></div></div>
+    <div class="tog" style="margin:0"><button data-ctab="bs" aria-pressed="true">Basic strategy</button><button data-ctab="ev" aria-pressed="false">Hand values</button><button data-ctab="hilo" aria-pressed="false">Hi-Lo count</button><button data-ctab="dev" aria-pressed="false">Count deviations</button><button class="ghost" id="chartClose">Close</button></div></div>
   <div id="chartBasic"><p class="note" id="chartRules" style="margin:0"></p>
     <div class="legend"><i><span style="background:#f4f1e8"></span>H hit</i><i><span style="background:#f1c75a"></span>S stand</i><i><span style="background:#5fd39a"></span>D double, else hit</i><i><span style="background:#2fae8f"></span>Ds double, else stand</i><i><span style="background:#6fb0ff"></span>P split</i><i><span style="background:#ff8a80"></span>Rh / Rs / Rp surrender, else hit / stand / split</i></div>
     <div class="cols3" id="charts"></div></div>
+  <div id="chartEv" hidden>
+    <p class="note" style="margin:0 0 6px">What you’d win or lose on average for a $100 starting bet, making the right play. Values are for a large shoe, after the dealer has checked for blackjack, so close calls can differ slightly from your game.</p>
+    <label class="evtc">True count <output id="evTcOut"></output><input type="range" id="evTc" min="-3" max="6" step="1" value="0"></label>
+    <div class="legend"><i><span style="background:#c43a3a"></span>You lose</i><i><span style="background:#383835"></span>Even</i><i><span style="background:#2a78d6"></span>You win</i><i><span style="border:2px solid var(--gold)"></span>The count changes the play</i></div>
+    <p class="evd" id="evDetail" aria-live="polite"></p>
+    <div class="cols3" id="evCharts"></div></div>
   <div id="chartHilo" hidden>
     <div class="cols3" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:18px 28px">
       <div><h3>1. Give every card a value</h3>
@@ -692,7 +724,7 @@ const DEF={rules:{...PRESETS[0].r},preset:'strip6',chips:true,ask:'1',tc:false,a
 const CATS=['hard','soft','pair','double','surrender','deviation','insurance'];
 const NEWST=()=>({cat:Object.fromEntries(CATS.map(k=>[k,[0,0]])),cq:0,cqOk:0,tq:0,tqOk:0,miss:[],streak:0,best:0,dk:0,dkOk:0,dkBest:0});
 const NEWRT=()=>({bs:newBS(),ct:newCT()});
-let st={set:structuredClone(DEF),stats:NEWST(),bank:1000,view:'play',dcats:['soft','pair'],rating:NEWRT(),leak:null};
+let st={set:structuredClone(DEF),stats:NEWST(),bank:1000,view:'play',dcats:['soft','pair'],rating:NEWRT(),leak:null,daily:{run:null,hist:{},last:null,best:0},lab:{roll:10000,unit:10,hph:80,hrs:4,u:[1,2,4,6,8,8]}};
 function save(){try{localStorage.setItem('bjt1',JSON.stringify(st))}catch(e){}}
 function load(d){
   let s=d&&d.set?d:null;
@@ -701,7 +733,8 @@ function load(d){
     if(!['1','2','3','5','10','shoe','never'].includes(st.set.ask))st.set.ask='1';
     const rt=s.rating;st.rating=rt&&rt.bs&&rt.ct&&rt.ct.H&&rt.ct.H.length===EV_K?rt:NEWRT();if(!RAMPS[st.set.ramp])st.set.ramp='8'}
 }
-const R=()=>st.set.rules;
+const UR=()=>st.set.rules;                              // the rules you picked
+const R=()=>view==='daily'?DAILY_RULES:UR();             // the rules on the table: the daily challenge has its own
 const $=id=>document.getElementById(id);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const SPD={fast:140,normal:320,slow:560};
@@ -714,11 +747,11 @@ let toastT;
 function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toastT);toastT=setTimeout(()=>t.style.display='none',1900)}
 
 /* ---------- views ---------- */
-const SECS={bs:[['play','Play'],['drill','Drill']],ct:[['cplay','Count play'],['cdrill','Count drill'],['dev','Deviation drill'],['deck','Deck countdown']],st:[]};
-const secOf=v=>v==='stats'?'st':['cplay','cdrill','dev','deck'].includes(v)?'ct':'bs';
+const SECS={bs:[['play','Play'],['drill','Drill']],ct:[['cplay','Count play'],['cdrill','Count drill'],['dev','Deviation drill'],['deck','Deck countdown'],['lab','Bankroll lab']],dy:[],st:[]};
+const secOf=v=>v==='stats'?'st':v==='daily'?'dy':['cplay','cdrill','dev','deck','lab'].includes(v)?'ct':'bs';
 let view='play',gen=0;
 const isCount=()=>view==='cplay'||view==='cdrill';
-const isDrill=()=>view==='drill'||view==='dev';
+const isDrill=()=>view==='drill'||view==='dev'||view==='daily';
 const chipsOn=()=>(st.set.chips||view==='cplay')&&!isDrill()&&view!=='cdrill';
 
 /* ---------- game state: one table per mode ---------- */
@@ -732,7 +765,7 @@ function buildShoe(){
   G.shoe=s;G.pos=0;G.rc=0;G.cut=Math.floor(s.length*R().pen/100);G.rounds=0;
 }
 function useGame(v){
-  const k=v==='cplay'||v==='cdrill'||v==='drill'||v==='dev'?v:'play';
+  const k=v==='cplay'||v==='cdrill'||v==='drill'||v==='dev'||v==='daily'?v:'play';
   if(!GS[k]){G=GS[k]=newGame();buildShoe();if(k==='play'||k==='cplay'||k==='cdrill'){G.seats[2]={bet:25,hands:[]};G.seats[4]={bet:25,hands:[]}}}
   G=GS[k];
   if(G.stale){ // a round was interrupted by switching modes: give the chips back and clear the table
@@ -818,28 +851,28 @@ let simJob=null;
 function nearestEdge(r){let bp=PRESETS[0],bsc=1e9;for(const p of PRESETS){const q=p.r,s=Math.abs(Math.log(q.decks/r.decks))*3+(q.h17!==r.h17)+(q.das!==r.das)+(q.ls!==r.ls)+(q.bj!==r.bj)*3+(q.dbl!==r.dbl)+Math.abs(q.pen-r.pen)/20;if(s<bsc){bsc=s;bp=p}}return EDGE_DATA[rulesKey(bp.r)]}
 /* edge tables for the current rules: simulated ahead of time for the presets, simulated here for custom rules */
 function edgeData(){
-  const k=rulesKey(R());
+  const k=rulesKey(UR());
   if(EDGE_DATA[k])return EDGE_DATA[k];
   if(customEdge[k])return customEdge[k];
   if(!simJob||simJob.k!==k)startSim(k);
-  const n=nearestEdge(R());return{...n,estimating:true};
+  const n=nearestEdge(UR());return{...n,estimating:true};
 }
 function startSim(k){
-  const r={...R()},job={k,bs:newAcc(),dv:newAcc(),S1:{rc:0},S2:{rc:0},done:0,total:1500000};simJob=job;
+  const r={...UR()},job={k,bs:newAcc(),dv:newAcc(),S1:{rc:0},S2:{rc:0},done:0,total:1500000};simJob=job;
   const step=()=>{
     if(simJob!==job)return;
     simRun(r,20000,false,job.bs,job.S1);simRun(r,20000,true,job.dv,job.S2);job.done+=20000;
     if(job.done<job.total){setTimeout(step,10);return}
     customEdge[k]=edgeSummary(job.bs,job.dv);const ks=Object.keys(customEdge);while(ks.length>4)delete customEdge[ks.shift()];
     try{localStorage.setItem('bjtEdge',JSON.stringify(customEdge))}catch(e){}
-    simJob=null;renderEdge();if(view==='stats')renderStats();
+    simJob=null;renderEdge();if(view==='stats')renderStats();if(view==='lab')renderLabOut();
   };
   setTimeout(step,400);
 }
 const ratable=()=>view==='play'||view==='drill'||(view==='cplay'&&!st.set.auto);
 const fmtE=v=>(v>=0.005?'+':v<=-0.005?'−':'')+Math.abs(v).toFixed(2)+'%';
 function rankOf(v,P){if(v>0)return'Advantage player';const d=v-P;return d>=-0.05?'Perfect basic':d>=-0.5?'Sharp':d>=-1.5?'Regular':'Tourist'}
-function ratings(){const ed=edgeData(),bs=bsRate(st.rating.bs,ed,R());return{bs,ct:ctRate(st.rating.ct,ed,bs.v)}}
+function ratings(){const ed=edgeData(),bs=bsRate(st.rating.bs,ed,UR());return{bs,ct:ctRate(st.rating.ct,ed,bs.v)}}
 function pushHist(X,v){if(X.hands%10===0&&X.hands>=RT.CAL){X.hist.push(Math.round(v*1000)/1000);if(X.hist.length>300)X.hist.shift()}}
 /* grade one decision for the rating (only in rated rounds) */
 function rateDecision(h,s,o,u,b,a){
@@ -991,7 +1024,7 @@ function shoeHTML(){
 }
 function renderFelt(){
   const f=$('felt');
-  f.innerHTML=view==='deck'?deckFeltHTML():printSVG()+shoeHTML()+tableHTML();
+  f.innerHTML=view==='deck'?deckFeltHTML():view==='daily'&&DY.reveal?dailyFeltHTML():printSVG()+shoeHTML()+tableHTML();
   flyIn(f);
 }
 function tableHTML(){
@@ -1005,6 +1038,7 @@ function tableHTML(){
   let hud='';
   if(isCount()&&st.set.showCount)hud=`<div>Running <b>${fmt(G.rc)}</b></div><div>True <b>${fmt(tc1())}</b></div><div>Decks left <b>${decksLeft()}</b></div>`;
   if(view==='dev')hud=`<div class="tc">True count <b>${fmt(D.tc)}</b></div>`;
+  if(view==='daily')hud=`<div>Hand <b>${dailyOn()?Math.min(DAILY_N,dailyRun().i+(G.phase==='done'?0:1)):DAILY_N}</b> of ${DAILY_N}</div>`;
   if(!st.set.rated&&ratable())hud+='<div class="unr">Unrated · rating paused</div>';
   else if(st.set.rated&&view==='cplay'&&st.set.auto)hud+='<div class="unr">Autoplay · rating paused</div>';
   h+=`<div class="hud">${hud}</div>`;
@@ -1039,6 +1073,7 @@ function renderBar(){
     b.innerHTML=ACTS.map(([k,n,c])=>`<button class="act ${c}" data-a="${k}" aria-label="${n}" ${o[k]&&!G.busy?'':'disabled'}>${phone.matches&&k==='R'?'Surr.':n}<small>${k}</small></button>`).join('');
     return;
   }
+  if(view==='daily'&&!['deal','dealer'].includes(G.phase)){b.innerHTML=dailyBar();return}
   if(isDrill()){b.innerHTML=G.phase==='done'?`<button class="act deal" id="dNext">Next hand<small>Enter</small></button>`:ACTS.map(([k,n,c])=>`<button class="act ${c}" aria-label="${n}" disabled>${phone.matches&&k==='R'?'Surr.':n}<small>${k}</small></button>`).join('');return}
   let h='';
   if(chipsOn())h+=`<div class="rack" role="group" aria-label="Pick a chip, then tap a bet circle">${[5,25,100,500].map(v=>`<button class="chip ${chipFor(v)}" data-chip="${v}" aria-pressed="${!erase&&chip===v}" aria-label="Chip ${v}">${v}</button>`).join('')}<button class="tool" id="eraser" aria-pressed="${erase}">Clear a bet</button><button class="tool" id="clrAll">Clear all</button></div>`;
@@ -1135,10 +1170,11 @@ async function nextHand(){
   const my=gen;
   for(const {h,i,j} of allHands()){
     if(h.done)continue;
-    if(h.cards.length===1){G.cur={i,j};h.cards.push(draw());render();await sleep(sp()*0.6);if(my!==gen)return;
+    if(h.cards.length===1){G.busy=true;G.cur={i,j};h.cards.push(draw());render();await sleep(sp()*0.6);if(my!==gen)return;G.busy=false;
       if(h.splitAces){h.done=true;continue}
       if(total(h.cards).t===21){h.done=true;continue}}
     G.cur={i,j};render();
+    if(view==='daily'&&DY.replay.length){G.busy=true;render();await sleep(sp()*0.5);if(my!==gen)return;apply(DY.replay.shift());return}
     const o=opts(h,G.seats[i]);
     if(G.seats[i].bot){coach(`AI player in seat ${i+1} is playing basic strategy. Keep the count.`);G.busy=true;render();await sleep(sp()*1.3);if(my!==gen)return;apply(best(h.cards,upVal(),RR(),o));return}
     if(isCount()&&st.set.auto){coach('Autoplay is on: just keep the count.');G.busy=true;render();await sleep(sp()*1.3);if(my!==gen)return;apply(judge(h.cards,upVal(),o).a);return}
@@ -1156,6 +1192,7 @@ function act(a){
   if(G.phase!=='play'||G.busy||!G.cur||a==='I'||a==='N')return;
   const h=curHand(),s=G.seats[G.cur.i],o=opts(h,s);if(!o[a])return;
   const u=upVal(),b=judge(h.cards,u,o),ok=a===b.a;
+  if(view==='daily'){dailyAct(h,o,u,b,a);apply(a);return}
   record(h.cards,u,o,b,a);
   if(G.rated){rateDecision(h,s,o,u,b,a);renderEdge()}
   if(ok&&view==='drill'&&D.cat==='miss'&&h.cards.length===2){const S=st.stats,i=S.miss.findIndex(m=>m.cards.join()===h.cards.map(c=>c.r).join()&&m.u===u);if(i>=0){S.miss.splice(i,1);save()}}
@@ -1182,7 +1219,7 @@ async function apply(a){
   else if(a==='R'){h.surr=true;h.done=true;h.res=['p','Surrendered']}
   render();await sleep(sp()*0.7);if(my!==gen)return;
   G.busy=false;
-  if(h.done){nextHand();return}
+  if(h.done||(view==='daily'&&DY.replay.length)){nextHand();return}
   const o=opts(h,s);
   if(s.bot){G.busy=true;render();await sleep(sp());if(my!==gen)return;apply(best(h.cards,upVal(),RR(),o));return}
   if(isCount()&&st.set.auto){G.busy=true;await sleep(sp());if(my!==gen)return;apply(judge(h.cards,upVal(),o).a);return}
@@ -1220,7 +1257,8 @@ function settle(){
   G.phase='done';G.cur=null;G.busy=false;G.rounds++;
   const betNote=view==='cplay'?betNoteText():'';
   finishRated();
-  if(isDrill()){const hs=allHands().map(({h})=>h.res[1]).join(', ');coach(`Hand over: ${hs}${G.dealerBJ?'':' (dealer '+(d>21?'busts with '+d:'has '+d)+')'}. Press Next hand or Enter.`)}
+  if(view==='daily')dailyHandOver(allHands().map(({h})=>h.res[1]).join(', '),d);
+  else if(isDrill()){const hs=allHands().map(({h})=>h.res[1]).join(', ');coach(`Hand over: ${hs}${G.dealerBJ?'':' (dealer '+(d>21?'busts with '+d:'has '+d)+')'}. Press Next hand or Enter.`)}
   else coach(`Round over${chipsOn()&&mine().length?`: ${net>=0?'+':''}${net} chips`:''}. ${chipsOn()?'Change bets if you like, then deal.':'Press Deal for the next round.'}${betNote}`);
   save();render();
   const shoeEnd=G.pos>=G.cut;G.pendingNote='';
@@ -1288,6 +1326,7 @@ function spot(cat){
 }
 function newDrill(){
   if(G.busy)return;
+  if(view==='daily')return dailyNext();
   if(view==='dev')return newDev();
   D.e=null;
   let cats=st.dcats.length?st.dcats:['all'];
@@ -1373,11 +1412,192 @@ function kAnswer(g){
 }
 function kRender(){const keep=$('coach')?.innerHTML;renderFelt();deckBar();$('side').innerHTML=sideDeckHTML()+sessBox('Your runs');if(keep)$('coach').innerHTML=keep;$('ktime').textContent=(K.state==='run'?(performance.now()-K.t0)/1000:K.t).toFixed(1)+'s';renderMini()}
 
+/* ---------- daily challenge: the same 15 hands for everyone, one try a day, no help until the end ----------
+   The hands come from the date alone. Changing anything in dayHands() changes every past and future challenge. */
+const DAILY_N=15,DAILY_RULES={...PRESETS[0].r};
+const DY={replay:[],reveal:true,cache:null};
+const dayKey=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const dayUTC=k=>{const[y,m,d]=k.split('-').map(Number);return Date.UTC(y,m-1,d)/864e5};
+const dayNo=k=>dayUTC(k)-dayUTC('2026-12-31')+1;
+function seeded(str){let h=2166136261;for(const c of str){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}
+  return()=>{h=(h+0x6D2B79F5)|0;let t=Math.imul(h^h>>>15,1|h);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function dayHands(key){
+  if(DY.cache&&DY.cache.key===key)return DY.cache.hands;
+  const rand=seeded('houseedge-daily-'+key),pick=n=>Math.floor(rand()*n),mix=a=>{for(let i=a.length-1;i>0;i--){const j=pick(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+  const kinds=mix([...Array(8).fill('hard'),...Array(3).fill('soft'),...Array(4).fill('pair')]),seen=new Set(),hands=[];
+  for(const kind of kinds)for(;;){
+    const s=[];for(let d=0;d<DAILY_RULES.decks;d++)for(const su of SUITS)for(const r of RANKS)s.push({r,s:su});mix(s);
+    const take=v=>s.splice(s.findIndex(c=>val(c.r)===v),1)[0];
+    let a,b;
+    if(kind==='pair')a=b=2+pick(10);
+    else if(kind==='soft'){a=11;b=2+pick(8)}
+    else{const t=9+pick(8),o=[];for(let x=2;x<=10;x++){const y=t-x;if(y>x&&y<=10)o.push([x,y])}[a,b]=o[pick(o.length)];if(pick(2))[a,b]=[b,a]}
+    const pc=[take(a),take(b)],up=s.shift(),id=kind+(a+b)+'v'+val(up.r);
+    if(seen.has(id))continue;seen.add(id);
+    while(total([up,s[0]]).t===21)s.push(s.shift()); // the dealer never has blackjack, so every hand is played
+    hands.push({pc,up,shoe:s});break;
+  }
+  DY.cache={key,hands};return hands;
+}
+const dailyRun=()=>st.daily.run;
+const dailyOn=()=>!!dailyRun()&&dailyRun().i<DAILY_N;
+const dailyToday=()=>st.daily.hist[dayKey()];
+function dailyStreak(){const h=st.daily.hist,t=dayUTC(dayKey()),days=new Set(Object.keys(h).map(dayUTC));let d=days.has(t)?t:t-1,n=0;while(days.has(d)){n++;d--}return n}
+function dailyEnter(){
+  const r=dailyRun();
+  if(r&&r.day!==dayKey()&&G.phase!=='play'){st.daily.run=null;save()} // an unfinished challenge from an earlier day
+  if(dailyOn())DY.reveal=false;else if(G.phase!=='play')DY.reveal=true;
+}
+function dailyNext(){
+  if(G.busy||G.phase==='play')return;
+  if(!dailyOn()){
+    if(!DY.reveal){DY.reveal=true;dailyRender();return}
+    if(dailyToday())return;
+    st.daily.run={day:dayKey(),i:0,log:[],acts:[],pts:[],cur:0,net:0};save();
+  }
+  DY.reveal=false;
+  const r=dailyRun(),h=dayHands(r.day)[r.i];
+  G.shoe=h.shoe.map(c=>({...c}));G.pos=0;G.rc=0;G.cut=G.shoe.length;
+  DY.replay=[...r.acts]; // after a reload, repeat the moves already made in this hand
+  dailySide();
+  dealForced(h.pc.map(c=>({...c,id:++cid})),{...h.up,id:++cid});
+}
+/* one point for every 1% of a bet the mistake costs, at least one */
+function dailyAct(h,o,u,b,a){
+  const r=dailyRun(),p=a===b.a?0:Math.max(1,Math.round(evCost(R(),0,h.cards,u,b.a,a)*100));
+  r.log.push({c:h.cards.map(c=>c.r),u,o:{P:!!o.P,D:!!o.D,R:!!o.R},best:b.a,chose:a,p,h:r.i});r.acts.push(a);r.cur+=p;save();
+}
+function dailyHandOver(res,d){
+  const r=dailyRun();let net=0;
+  for(const{h}of allHands()){const k=h.res[0],m=h.dbl?2:1;net+=h.surr?-0.5:k==='w'?m:k==='l'?-m:0}
+  r.net+=net;r.pts.push(r.cur);r.cur=0;r.acts=[];r.i++;
+  const last=r.i>=DAILY_N;
+  if(last){
+    const D=st.daily,tot=r.pts.reduce((x,y)=>x+y,0);
+    D.hist[r.day]={s:Math.max(0,100-tot),ok:r.log.filter(l=>!l.p).length,n:r.log.length,net:r.net,g:r.pts};
+    D.last={day:r.day,log:r.log};D.run=null;D.best=Math.max(D.best,dailyStreak());
+    for(const l of r.log)record(l.c.map(x=>({r:x})),l.u,l.o,{a:l.best,tc:null,near:[]},l.chose); // now it counts toward your accuracy and "My misses"
+  }
+  coach(`Hand over: ${res} (dealer ${d>21?'busts with '+d:'has '+d}). ${last?'That was the last hand.':'Press Next hand or Enter.'}`);
+}
+const dailySquares=g=>g.map((p,i)=>`<i class="${p?p<10?'mid':'bad':'good'}" title="Hand ${i+1}: ${p?'lost '+p+' points':'perfect'}">${p?'−'+p:'✓'}</i>`).join('');
+const units=n=>(n>0?'+':n<0?'−':'')+Math.abs(n)+' unit'+(Math.abs(n)===1?'':'s');
+function dailyFeltHTML(){
+  const k=dayKey(),t=dailyToday();
+  if(!t)return`<div class="dcover"><h2>Daily challenge #${dayNo(k)}</h2><p>15 hands, the same for everyone today. One try, and no coach until the end.</p><p>You start with 100 points. A mistake loses 1 point for every 1% of your bet it costs.</p><small>${rulesLine()}</small></div>`;
+  const w=t.s===100?'Perfect':t.s>=90?'Sharp':t.s>=75?'Solid':'Keep practicing';
+  return`<div class="dcover"><h2>Daily challenge #${dayNo(k)}</h2><div class="dscore"><b>${t.s}</b><span>/ 100<br>${w}</span></div><div class="dsq">${dailySquares(t.g)}</div><p>${t.ok} of ${t.n} decisions right. The cards gave you ${units(t.net)}, which doesn’t affect your score.</p></div>`;
+}
+function dailyBar(){
+  if(DY.reveal&&dailyToday())return`<button class="act deal" id="dShare">Share my score</button><button class="act hit" id="drillMiss">Drill my misses</button>`;
+  const r=dailyRun(),n=r?r.i+1:0;
+  return`<button class="act deal" id="dNext" ${G.busy?'disabled':''}>${dailyOn()?(G.phase==='done'?'Next hand':n===1?'Start':'Continue'):DY.reveal?'Start':'See my score'}<small>Enter</small></button>`;
+}
+function dailySide(){
+  const D=st.daily,h=Object.values(D.hist),L=D.last,avg=h.length?Math.round(h.reduce((a,x)=>a+x.s,0)/h.length):0;
+  let rev='';
+  if(DY.reveal&&L&&L.day===dayKey()){
+    const bad=L.log.filter(l=>l.p);
+    rev=`<div class="box"><h2>Your mistakes</h2>${bad.length?`<ul class="leaks">${bad.map(l=>`<li><span>${spotName(l.c.map(r=>({r})),l.u,l.o)}<em>Right play: ${ACT[l.best]}. You chose ${ACT[l.chose]}.</em></span><small>−${l.p}</small></li>`).join('')}</ul>`:'<p class="note">None. You played all 15 hands perfectly.</p>'}</div>`;
+  }
+  $('side').innerHTML=coachBox+rev+`<div class="box"><h2>Your dailies</h2><div class="stats"><div><b>${dailyStreak()}</b>day streak (best ${Math.max(D.best,dailyStreak())})</div><div><b>${h.length?avg:'–'}</b>average score</div><div><b>${h.length?Math.max(...h.map(x=>x.s)):'–'}</b>best score</div><div><b>${h.length}</b>played</div></div><p class="note" style="margin:8px 0 0">The daily doesn’t change your edge rating.</p></div>`;
+}
+function dailyRender(){
+  dailySide();coachLast='';
+  const m=new Date(),left=Math.ceil((new Date(m.getFullYear(),m.getMonth(),m.getDate()+1)-m)/6e4);
+  coach(DY.reveal?(dailyToday()?`Done for today. The next challenge starts in ${Math.floor(left/60)}h ${left%60}m.`:'Press Start when you’re ready. You can close the page and pick up where you left off, until midnight.'):G.phase==='play'?'Pick up where you left off.':G.phase==='done'?'Press the button for the next step.':`You’re on hand ${dailyRun().i+1} of ${DAILY_N}. Press the button to carry on.`);
+  render();
+}
+async function dailyShare(btn){
+  const k=dayKey(),t=dailyToday();if(!t)return;
+  const g=t.g.map(p=>p?p<10?'🟨':'🟥':'🟩'),s=dailyStreak();
+  const text=`HouseEdge Daily #${dayNo(k)}: ${t.s}/100\n${[0,5,10].map(i=>g.slice(i,i+5).join('')).join('\n')}\n${s>1?s+' day streak\n':''}https://houseedge.win`;
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({text});return}catch(e){if(e.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(text);toast('Copied. Paste it anywhere')}
+  catch(e){const p=document.createElement('textarea');p.className='sharetx';p.readOnly=true;p.value=text;btn.after(p);p.select();toast('Copy the text below')}
+}
+
+/* ---------- EV chart: what each starting hand is worth ---------- */
+let evTc=0,evSel=null;
+const evUSD=v=>{const n=Math.round(v*100);return n>0?'+'+n:n<0?'−'+-n:'0'};
+/* the play the app recommends at this count, and the value of every option */
+function evSpot(kind,k,u){
+  const r=R(),cs=spotCards({kind:{hard:0,soft:1,pair:2}[kind],k:kind==='soft'?k+11:k}),o={H:true,S:true,D:dblTotalOK(cs,r),P:kind==='pair',R:r.ls};
+  const base=best(cs,u,r,o),play=evTc?devBest(cs,u,r,o,evTc).a:base;
+  return{cs,o,base,play,v:evAction(r,evTc,cs,u,play)};
+}
+/* red = you lose, gray = even, blue = you win */
+function evColor(v){const a=Math.min(1,Math.sqrt(Math.abs(v)/0.8)),m=[56,56,53],e=v<0?[196,58,58]:[42,120,214];return`rgb(${m.map((x,i)=>Math.round(x+(e[i]-x)*a)).join()})`}
+function renderEV(){
+  $('evTcOut').textContent=evTc?fmt(evTc):'0 (basic strategy)';
+  const head=`<tr><th></th>${UPS.map(u=>`<th>${upName(u)}</th>`).join('')}</tr>`;
+  const row=(kind,k,lab)=>`<tr><th>${lab}</th>${UPS.map(u=>{const x=evSpot(kind,k,u),id=kind+','+k+','+u;return`<td><button data-ev="${id}" class="${x.play!==x.base?'dv':''}${evSel===id?' on':''}" style="background:${evColor(x.v)}" aria-label="${lab} vs ${upName(u)}: ${ACT[x.play]}, ${evUSD(x.v)}">${evUSD(x.v)}</button></td>`}).join('')}</tr>`;
+  $('evCharts').innerHTML=[['Hard totals',[17,16,15,14,13,12,11,10,9,8,7].map(t=>row('hard',t,t===17?'17':t))],['Soft totals',[9,8,7,6,5,4,3,2].map(k=>row('soft',k,'A,'+k))],['Pairs',[11,10,9,8,7,6,5,4,3,2].map(p=>row('pair',p,p===11?'A,A':p===10?'T,T':p+','+p))]].map(([n,b])=>`<div><h3>${n}</h3><table class="ch ev"><thead>${head}</thead><tbody>${b.join('')}</tbody></table></div>`).join('');
+  evDetail(evSel);
+}
+function evDetail(id){
+  const d=$('evDetail');if(!id){d.innerHTML='Tap a hand to see what every option is worth.';return}
+  const[kind,ks,us]=id.split(','),k=+ks,u=+us,x=evSpot(kind,k,u);
+  const acts=['H','S','D','P','R'].filter(a=>x.o[a]).map(a=>[a,evAction(R(),evTc,x.cs,u,a)]).sort((a,b)=>b[1]-a[1]);
+  d.innerHTML=`<b>${spotName(x.cs,u,x.o)}</b> ${acts.map(([a,v])=>`<span class="${a===x.play?'on':''}">${ACT[a]} ${(v>0?'+':v<0?'−':'')+Math.abs(v*100).toFixed(1)}${a===x.play?' ✓':''}</span>`).join('')}${x.play!==x.base?`<em>Basic strategy says ${ACT[x.base]}. The count changes it.</em>`:''}`;
+}
+
+/* ---------- bankroll lab: what a bet spread earns, and how risky it is ---------- */
+/* average squared result per round (1 unit bet) by true count: 6 million rounds per preset with this app's engine, playing the deviations */
+const EDGE_SQ={"6|0|1|1|any|1.5|75|4":[1.36,1.334,1.321,1.305,1.295,1.284,1.273,1.288,1.316,1.33,1.311],"6|1|1|1|any|1.5|75|4":[1.371,1.343,1.331,1.314,1.301,1.292,1.277,1.297,1.324,1.338,1.334],"8|0|1|0|any|1.5|80|4":[1.379,1.35,1.338,1.332,1.333,1.328,1.323,1.355,1.382,1.398,1.387],"2|1|1|0|any|1.5|65|4":[1.41,1.37,1.361,1.35,1.342,1.334,1.34,1.354,1.361,1.377,1.387],"1|1|0|0|any|1.5|60|2":[1.379,1.332,1.328,1.314,1.314,1.311,1.316,1.315,1.304,1.312,1.283],"1|1|0|0|any|1.2|60|2":[1.351,1.299,1.292,1.278,1.276,1.269,1.275,1.269,1.264,1.263,1.226]};
+const LABSP={Flat:[1,1,1,1,1,1],'1–4':[1,2,3,4,4,4],'1–8':[1,2,4,6,8,8],'1–12':[1,2,4,8,10,12]};
+const LABF={roll:['Bankroll ($)',1,1e8],unit:['Bet unit ($)',1,1e5],hph:['Hands per hour',10,400],hrs:['Hours per session',1,24]};
+function normCdf(z){const t=1/(1+0.2316419*Math.abs(z)),p=Math.exp(-z*z/2)*0.3989423*t*(0.3193815+t*(-0.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return z>0?1-p:p}
+function labCalc(){
+  const L=st.lab,ed=edgeData(),sq=EDGE_SQ[rulesKey(R())]||EDGE_SQ[rulesKey(PRESETS[0].r)];
+  let E=0,S=0,B=0,F=0;
+  for(let k=0;k<EV_K;k++){const tc=k+EV_TC_MIN,b=L.unit*L.u[Math.max(0,Math.min(5,tc-1))],f=ed.F[k];F+=f;B+=f*b;E+=f*b*ed.eDev[k];S+=f*b*b*sq[k]}
+  E/=F;S/=F;B/=F;const V=S-E*E;
+  return{E,V,B,est:!!ed.estimating,ph:E*L.hph,sdh:Math.sqrt(V*L.hph),ror:E>0?Math.exp(-2*E*L.roll/V):1,n0:E>0?V/(E*E)/L.hph:Infinity,need:E>0?-Math.log(0.05)*V/(2*E):Infinity,
+    lose:normCdf(-E*Math.sqrt(L.hph*L.hrs)/Math.sqrt(V))};
+}
+const usd=(v,sign)=>{const a=Math.abs(v),t='$'+(a<10&&a>0?a.toFixed(2):Math.round(a).toLocaleString('en-US'));return(Math.abs(v)<0.005?'':v<0?'−':sign?'+':'')+t};
+function renderLab(){
+  const L=st.lab,num=(k,lab,v,min,max)=>`<label>${lab}<input type="number" inputmode="numeric" min="${min}" max="${max}" data-lab="${k}" value="${v}"></label>`;
+  $('labIn').innerHTML=`<h2>Your plan</h2><div class="form">${Object.entries(LABF).map(([k,[n,a,b]])=>num(k,n,L[k],a,b)).join('')}</div>
+   <h2 style="margin-top:14px">Bet spread</h2><div class="tog" id="labSp"></div>
+   <div class="spread">${['+1 or less','+2','+3','+4','+5','+6 or more'].map((n,i)=>num('u'+i,n,L.u[i],0,100)).join('')}</div>
+   <p class="note" style="margin:8px 0 0">Units to bet at each true count. Enter 0 to sit out.</p><p class="rules">Game: ${rulesLine()}, blackjack pays ${R().bj===1.5?'3:2':R().bj===1.2?'6:5':'1:1'}, ${R().pen}% dealt. Change it in Game and rules.</p>`;
+  renderLabOut();
+}
+function renderLabOut(){
+  const L=st.lab,c=labCalc(),pct=x=>x>0.995&&x<1?'over 99%':x<0.001?'under 0.1%':(x*100).toFixed(x<0.1?1:0)+'%';
+  $('labSp').innerHTML=Object.entries(LABSP).map(([n,u])=>`<button data-labsp="${n}" aria-pressed="${u.join()===L.u.join()}">${n}</button>`).join('');
+  const[cls,verdict]=c.E<=0?['no','No edge: this plan loses money over time, whatever your bankroll.']:c.ror<=0.01?['ok','Very safe: you’d almost never go broke.']:c.ror<=0.05?['ok','Solid: a small risk of going broke.']:c.ror<=0.2?['mid','Risky: expect real pressure on your bankroll.']:['no','Too big for your bankroll: going broke is a real possibility.'];
+  const sN=L.hph*L.hrs,sE=c.E*sN,sS=Math.sqrt(c.V*sN);
+  $('labOut').innerHTML=`<h2>What to expect</h2><p class="verdict ${cls}">${verdict}</p>${c.est?'<p class="note">Estimating the edges for your custom rules. These numbers will update.</p>':''}
+   <div class="labn"><div><b>${usd(c.ph,true)}</b>average per hour</div><div><b>${pct(c.ror)}</b>chance of ever going broke</div><div><b>${c.E>0?usd(c.need):'–'}</b>bankroll for a 5% risk</div><div><b>${c.E>0?Math.round(c.n0).toLocaleString('en-US')+' h':'–'}</b>until skill outweighs luck</div><div><b>${usd(c.B)}</b>average bet</div><div><b>${c.B?fmtE(c.E/c.B*100):'–'}</b>edge on money bet</div></div>
+   <h3>One ${L.hrs}-hour session</h3><p class="note" style="font-size:15px;margin:0">Two out of three sessions end between <b>${usd(sE-sS,true)}</b> and <b>${usd(sE+sS,true)}</b>. You’d lose money in <b>${c.V?Math.round(c.lose*100):0}%</b> of them.</p>
+   <h3>Your bankroll over 200 hours</h3>${labChart(c)}
+   <p class="note">Assumes perfect counting, plays and deviations at one seat. Real results will be lower. Until skill outweighs luck: the point where your average win equals one typical swing.</p>`;
+}
+const LC={W:600,H:230,l:62,r:10,t:10,b:26,T:200};
+function labBand(c,h,z){return Math.max(0,st.lab.roll+c.ph*h+z*c.sdh*Math.sqrt(h))}
+function labChart(c){
+  const{W,H,l,r,t,b,T}=LC,xs=Array.from({length:41},(_,i)=>i*T/40),hi=Math.max(...xs.map(h=>labBand(c,h,2)))||1;
+  const mag=10**Math.floor(Math.log10(hi/4)),step=[1,2,2.5,5,10].map(m=>m*mag).find(s=>hi/s<=5),X=h=>l+(W-l-r)*h/T,Y=v=>H-b-(H-t-b)*v/hi;
+  const band=z=>'M'+xs.map(h=>X(h).toFixed(1)+' '+Y(labBand(c,h,z)).toFixed(1)).join('L')+'L'+[...xs].reverse().map(h=>X(h).toFixed(1)+' '+Y(labBand(c,h,-z)).toFixed(1)).join('L')+'Z';
+  let g='';for(let v=0;v<=hi;v+=step)g+=`<line x1="${l}" x2="${W-r}" y1="${Y(v)}" y2="${Y(v)}" class="gr"/><text x="${l-6}" y="${Y(v)+4}" text-anchor="end">${hi>=2e6?'$'+v/1e6+'M':hi>=1e4?'$'+v/1e3+'k':usd(v)}</text>`;
+  for(const h of[0,50,100,150,200])g+=`<text x="${X(h)}" y="${H-6}" text-anchor="${h===200?'end':'middle'}">${h} h</text>`;
+  return`<svg class="labc" id="labSvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Expected bankroll over 200 hours, with the range of likely results"><path d="${band(2)}" class="b2"/><path d="${band(1)}" class="b1"/>${g}<path d="M${xs.map(h=>X(h).toFixed(1)+' '+Y(labBand(c,h,0)).toFixed(1)).join('L')}" class="ln"/><line id="labX" y1="${t}" y2="${H-b}" class="cx"/></svg>
+  <div class="legend"><i><span style="background:#6fb0ff;height:3px;vertical-align:4px"></span>Average</i><i><span style="background:#2b5a85"></span>2 in 3 players</i><i><span style="background:#1b3a50"></span>19 in 20 players</i></div><p class="note" id="labRead" style="margin:-6px 0 0"></p>`;
+}
+function labRead(h){
+  const c=labCalc();h=Math.max(0,Math.min(LC.T,Math.round(h)));const x=LC.l+(LC.W-LC.l-LC.r)*h/LC.T;
+  const e=$('labX');e.setAttribute('x1',x);e.setAttribute('x2',x);e.style.opacity=1;
+  $('labRead').innerHTML=`After ${h} hours: average <b>${usd(labBand(c,h,0))}</b>, 19 in 20 between <b>${usd(labBand(c,h,-2))}</b> and <b>${usd(labBand(c,h,2))}</b>.`;
+}
+
 /* ---------- chart dialog & stats ---------- */
 function rulesLine(){const r=R();return`${r.decks} deck${r.decks>1?'s':''}, dealer ${r.h17?'hits':'stands on'} soft 17, ${r.das?'double after split':'no double after split'}, ${r.ls?'late surrender':'no surrender'}, double on ${r.dbl==='any'?'any two cards':r.dbl==='9'?'9–11':'10–11'}`}
 function renderChart(){
   const p=PRESETS.find(p=>p.id===st.set.preset);
-  $('ct').textContent='Strategy chart: '+(p?p.name:'custom game');
+  $('ct').textContent='Strategy chart: '+(view==='daily'?'daily challenge':p?p.name:'custom game');
   $('chartRules').textContent=rulesLine()+'. The chart follows Game and rules. The cell you last played is outlined.';
   const head=`<tr><th></th>${UPS.map(u=>`<th>${upName(u)}</th>`).join('')}</tr>`;
   const row=(kind,k,lab)=>`<tr><th>${lab}</th>${UPS.map(u=>{const c=chartCode(kind,k,u);const hi=lastSpot&&lastSpot.kind===kind&&lastSpot.k===k&&lastSpot.u===u;return`<td class="${c}${hi?' hi':''}">${c}</td>`}).join('')}</tr>`;
@@ -1390,7 +1610,7 @@ function renderChart(){
   const tbl=(set,title)=>`<div><h3>${title}</h3><table class="dv"><thead><tr><th>Hand</th><th>Play</th><th>When the true count is</th></tr></thead><tbody>${rows.filter(e=>e.set===set).map(e=>`<tr><td>${e.kind==='ins'?'Insurance (dealer shows A)':devLab(e)}</td><td>${devPlay(e)}</td><td><b>${devWhen(e)}</b></td></tr>`).join('')}</tbody></table></div>`;
   $('devTables').innerHTML=tbl('I18','Illustrious 18')+tbl('Fab 4','Fab 4 surrenders'+(r.ls?'':' (only where surrender is offered)'));
 }
-function chartTab(t){document.querySelectorAll('[data-ctab]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ctab===t));$('chartBasic').hidden=t!=='bs';$('chartHilo').hidden=t!=='hilo';$('chartDev').hidden=t!=='dev'}
+function chartTab(t){document.querySelectorAll('[data-ctab]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ctab===t));$('chartBasic').hidden=t!=='bs';$('chartEv').hidden=t!=='ev';if(t==='ev')renderEV();$('chartHilo').hidden=t!=='hilo';$('chartDev').hidden=t!=='dev'}
 function renderStats(){
   renderEdgeStats();
   const S=st.stats;
@@ -1408,15 +1628,17 @@ function setView(v){
   document.querySelectorAll('#nav [data-sec]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sec===sec));
   const subs=SECS[sec];$('sub').hidden=!subs.length;
   $('sub').innerHTML=subs.map(([k,n])=>`<button data-v="${k}" aria-pressed="${k===v}">${n}</button>`).join('');
-  $('vTable').hidden=v==='stats';$('vStats').hidden=v!=='stats';
+  $('vTable').hidden=v==='stats'||v==='lab';$('vLab').hidden=v!=='lab';$('vStats').hidden=v!=='stats';
   coachLast='';
   renderEdge();
   if(v==='stats'){renderStats();return}
+  if(v==='lab'){renderLab();return}
   useGame(v);
   if(v==='play'){$('side').innerHTML=coachBox+sessBox('This session');coach(G.phase==='play'?'Pick up where you left off.':'Add hands with the plus signs. '+(chipsOn()?'Pick a chip below the table, then tap any bet circle to stack it. ':'')+'Every play is checked against basic strategy for your rules.');render()}
   if(v==='cplay'||v==='cdrill'){$('side').innerHTML=sideCountHTML();Q.open=false;Q.done=false;coach((v==='cdrill'?'No chips here. ':'')+'Tap a plus sign and choose You or AI for that seat; AI players play basic strategy so you can just count'+(v==='cplay'&&chipsOn()?' (they don’t bet, so your bankroll is untouched)':'')+'. Tap a seat’s You/AI tag to switch it. '+'Count every card you see. Plays are graded with the count deviations (Illustrious 18 and Fab 4).'+(v==='cplay'?' Size your bets by the true count: your bets and plays set your counting edge.':''));render()}
   if(v==='drill'){$('side').innerHTML=sideDrillHTML();renderCats();coach('Each drill hand is played out to the end, and every decision is graded.');render();newDrill()}
   if(v==='dev'){$('side').innerHTML=coachBox+sessBox('This session');coach('Each hand comes with a true count. Play it like a counter: basic strategy, unless the count calls for a deviation.');render();newDev()}
+  if(v==='daily'){dailyEnter();dailyRender()}
   if(v==='deck'){$('side').innerHTML='';kRender();coach(K.state==='idle'?'Press Start, then keep a running count as the cards go by.':'')}
 }
 
@@ -1435,7 +1657,7 @@ function applyRules(){
   const chipsWas=s.chips;s.chips=$('t_chips').value==='1';s.speed=$('t_speed').value;
   save();$('rulesDlg').classList.remove('open');
   const cur=G;
-  for(const k in GS){const g=GS[k];if(s.chips&&!chipsWas)g.seats.forEach(x=>{if(x&&!x.bet)x.bet=chip});if(g===G&&['play','deal','dealer','ins'].includes(g.phase))g.cut=0;else{G=g;buildShoe();if(g.phase==='done')resetTable()}}
+  for(const k in GS){if(k==='daily')continue;const g=GS[k];if(s.chips&&!chipsWas)g.seats.forEach(x=>{if(x&&!x.bet)x.bet=chip});if(g===G&&['play','deal','dealer','ins'].includes(g.phase))g.cut=0;else{G=g;buildShoe();if(g.phase==='done')resetTable()}}
   G=cur;
   toast('New shoe: '+(pm?pm.name:'custom game'));
   setView(view);
@@ -1453,9 +1675,9 @@ document.addEventListener('click',e=>{
   const t=e.target.closest('button');if(!t)return;
   if(t.id==='menuBtn'){const o=document.querySelector('header').classList.toggle('open');t.setAttribute('aria-expanded',o);return}
   if(t.closest('#nav'))closeMenu();
-  if(t.dataset.sec){const sec=t.dataset.sec;setView(sec==='st'?'stats':SECS[sec][0][0]);return}
+  if(t.dataset.sec){const sec=t.dataset.sec;setView(sec==='st'?'stats':sec==='dy'?'daily':SECS[sec][0][0]);return}
   if(t.dataset.v){setView(t.dataset.v);return}
-  if(t.id==='chartBtn'){renderChart();$('chartDlg').classList.add('open');return}
+  if(t.id==='chartBtn'){if(view==='daily'&&dailyOn()){toast('No chart until you finish the daily');return}renderChart();$('chartDlg').classList.add('open');if(!$('chartEv').hidden)renderEV();return}
   if(t.id==='chartClose'){$('chartDlg').classList.remove('open');return}
   if(t.dataset.ctab){chartTab(t.dataset.ctab);return}
   if(t.id==='rulesBtn'){fillRules();$('rulesDlg').classList.add('open');return}
@@ -1485,6 +1707,9 @@ document.addEventListener('click',e=>{
   if(t.id==='kStart'){kStart();return}
   if(t.id==='kFlip'){kFlip();return}
   if(t.dataset.k){kAnswer(t.dataset.k);return}
+  if(t.id==='dShare'){dailyShare(t);return}
+  if(t.dataset.ev){evSel=t.dataset.ev;document.querySelectorAll('[data-ev].on').forEach(b=>b.classList.remove('on'));t.classList.add('on');evDetail(evSel);return}
+  if(t.dataset.labsp){st.lab.u=[...LABSP[t.dataset.labsp]];save();renderLab();return}
   if(t.id==='drillMiss'){st.dcats=['miss'];save();setView('drill');return}
   if(t.id==='ratedTog'){st.set.rated=!st.set.rated;save();renderEdge();if(!$('vTable').hidden)renderFelt();if(view==='stats')renderStats();
     const mid=ratable()&&!(G.phase==='bet'||G.phase==='done');toast(mid?'Takes effect from the next hand':st.set.rated?'Rated: your hands count toward your edge':'Unrated: your rating is paused');
@@ -1506,9 +1731,18 @@ document.addEventListener('change',e=>{
   if(id==='k_per'){s.dkPer=+v;save()}
   if(id==='k_pace'){s.dkPace=v;save();if(K.state==='run'){if(v!=='tap')kAuto();else clearTimeout(K.auto);deckBar()}}
 });
+document.addEventListener('input',e=>{
+  if(e.target.id==='evTc'){evTc=+e.target.value;renderEV();return}
+  const k=e.target.dataset&&e.target.dataset.lab;if(!k)return;
+  const v=parseFloat(e.target.value),[lo,hi]=LABF[k]?LABF[k].slice(1):[0,100];if(!(v>=lo&&v<=hi))return;
+  if(LABF[k])st.lab[k]=v;else st.lab.u[+k[1]]=v;save();renderLabOut();
+});
+document.addEventListener('focusout',e=>{const k=e.target.dataset&&e.target.dataset.lab;if(k)e.target.value=LABF[k]?st.lab[k]:st.lab.u[+k[1]]});
+document.addEventListener('pointermove',e=>{const s=e.target.closest&&e.target.closest('#labSvg');if(s){const b=s.getBoundingClientRect();labRead(((e.clientX-b.left)/b.width*LC.W-LC.l)/(LC.W-LC.l-LC.r)*LC.T)}});
+document.addEventListener('pointerover',e=>{const b=e.pointerType==='mouse'&&e.target.closest&&e.target.closest('[data-ev]');if(b)evDetail(b.dataset.ev)});
 $('r_pen').addEventListener('input',e=>$('penOut').textContent=e.target.value+'% dealt');
 document.addEventListener('keydown',e=>{
-  if(e.target.matches('input')){if(e.key==='Enter'){e.preventDefault();checkQuiz()}return}
+  if(e.target.matches('input')){if(e.key==='Enter'&&e.target.id.startsWith('q_')){e.preventDefault();checkQuiz()}return}
   if(e.target.matches('select,textarea'))return;
   for(const d of ['rulesDlg','chartDlg','edgeDlg'])if($(d).classList.contains('open')){if(e.key==='Escape')$(d).classList.remove('open');return}
   if(e.metaKey||e.ctrlKey||e.altKey)return;
@@ -1519,9 +1753,9 @@ document.addEventListener('keydown',e=>{
     else if((K.state==='idle'||K.state==='result')&&e.key==='Enter'){e.preventDefault();kStart()}
     return;
   }
-  if(view==='stats')return;
+  if(view==='stats'||view==='lab')return;
   if('HSDPRIN'.includes(k)&&k.length===1){act(k);return}
-  if(e.key==='Enter'&&(G.phase==='bet'||G.phase==='done')){e.preventDefault();isDrill()?newDrill():deal();return}
+  if(e.key==='Enter'&&!e.target.closest('button')&&(G.phase==='bet'||G.phase==='done')){e.preventDefault();isDrill()?newDrill():deal();return}
   if(k==='C'&&isCount()){st.set.showCount=!st.set.showCount;save();render()}
 });
 
@@ -1529,7 +1763,7 @@ document.addEventListener('keydown',e=>{
 function start(d){
   load(d);
   window.claude?.hot?.snapshot?.(()=>st);
-  const v=['play','drill','cplay','cdrill','dev','deck','stats'].includes(st.view)?st.view:'play';
+  const v=['play','drill','cplay','cdrill','dev','deck','lab','daily','stats'].includes(st.view)?st.view:'play';
   setView(v);
   if(v==='play'||v==='cplay'||v==='cdrill')deal();
 }
