@@ -279,6 +279,24 @@ body.athome #edgePill{display:none}
 .tl svg{position:absolute;right:11px;top:15px;width:9px;height:15px;fill:none;stroke:var(--mute);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:700px){#nav [data-sec=hm]{grid-column:1/-1}body.athome .menubtn{margin-left:auto}}
 @media(min-width:800px){.home{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;padding-top:10px}.hero{grid-row:span 2;padding:26px}.hero strong{font-size:76px}.hero .prim{margin-top:auto}.hero .eends,.hero .prog{margin-bottom:18px}.strip{padding:18px 22px}.strip b{font-size:18px}.tl{min-height:78px}}
+/* account */
+.acct{border:1px solid var(--gold);color:var(--gold);background:transparent;border-radius:999px;min-height:44px;padding:8px 16px;font-weight:700;white-space:nowrap}
+.acct.in{width:44px;padding:0;background:var(--gold);color:#1b1408;font-size:18px}
+.savestrip{grid-column:1/-1}
+.foot{max-width:1100px;margin:18px auto 0;text-align:center;font-size:14px}.foot a{color:var(--mute);display:inline-block;padding:10px}body:not(.athome) .foot{display:none}
+.dlg .in.sm{max-width:440px;padding:24px}.dlg .in.sm h2{font-size:24px}.dlg .in.sm p{margin:6px 0 0}
+.goog{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:52px;margin-top:20px;border:0;border-radius:12px;background:#fff;color:#1f1f1f;font-weight:600;font-size:17px}.goog svg{width:20px;height:20px}
+.plain{display:block;width:100%;min-height:48px;margin-top:8px;border:0;background:none;color:var(--ink);font-weight:600}
+.dlg .in.sm .fine{font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:14px;margin-top:14px}.fine a,.fine button{color:var(--ink);text-decoration:underline}.fine button{background:none;border:0;padding:0;font-weight:400}
+.who2{display:flex;align-items:center;gap:14px;margin:14px 0 10px}.who2 i{font:700 22px/52px Outfit,sans-serif;width:52px;text-align:center;border-radius:50%;background:var(--gold);color:#1b1408;flex:none}
+.who2 b{display:block;font-size:19px;line-height:1.3;overflow-wrap:anywhere}.who2 small{color:var(--good);font-size:15px}.who2 small.bad,.dlg .in.sm .aerr{color:var(--bad)}
+.arow{display:flex;align-items:center;justify-content:space-between;gap:14px;border-top:1px solid var(--line);padding:12px 0}.arow b{display:block;line-height:1.3}.arow small{display:block;color:var(--mute);font-size:14px;line-height:1.4}.arow .ghost{flex:none;color:var(--ink);border-color:#2f5a43}.arow .del{color:var(--bad);border-color:#ff6b6b66}
+.arow input{font:inherit;font-size:16px;flex:1;background:#0a1b13;color:var(--ink);border:1px solid #2f5a43;border-radius:10px;min-height:44px;padding:6px 10px}
+.pickp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.pickp button{text-align:left;background:#0c2017;border:1px solid var(--line);border-radius:14px;padding:14px;line-height:1.35}.pickp button[aria-pressed=true]{border:2px solid var(--gold);padding:13px;background:#e9cd7c18}.pickp small{display:block;color:var(--mute);font-size:14px}.pickp strong{display:block;font-size:28px;line-height:1.3}
+#acctKeep{width:100%;min-height:50px;margin-top:16px}
+body:not(.athome) .acct{display:none} /* the account lives on the home screen: other screens need the room */
+@media(min-width:701px){.acct{margin-left:auto}}@media(min-width:1290px){header nav{margin-left:auto}.acct{order:6;margin-left:0}}
+@media(max-width:700px){.acct{order:2;margin-left:auto;padding:6px 14px}body.athome .acct:not([hidden])~.menubtn{margin-left:0}}
 /* daily challenge */
 .dcover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:12px 8% 7%;color:#fffd}
 .dcover h2{margin:0;font-size:24px;color:var(--gold)}.dcover p{margin:0;max-width:30em}.dcover small{color:#ffffffb0;max-width:34em}
@@ -311,6 +329,7 @@ table.ev td button.dv{box-shadow:inset 0 0 0 2px var(--gold)}table.ev td button.
     <button id="ratedTog" class="rtog" role="switch" aria-checked="true" aria-label="Rated play"><span class="knob" aria-hidden="true"></span><span class="lab l">Rated</span><span class="lab r">Unrated</span></button>
     <button id="edgePill" class="epill"></button>
   </div>
+  <button id="acctBtn" class="acct" hidden>Sign in</button>
   <button id="menuBtn" class="menubtn" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
   <nav id="nav">
     <button data-sec="hm" aria-pressed="false">Home</button>
@@ -342,6 +361,7 @@ table.ev td button.dv{box-shadow:inset 0 0 0 2px var(--gold)}table.ev td button.
         <div class="row" style="justify-content:flex-start"><button class="prim" id="drillMiss">Drill my misses</button><button class="ghost" id="resetStats">Reset stats</button></div></div>
     </div>
   </section>
+  <p class="foot" hidden><a href="https://houseedge.win/privacy">Privacy policy</a></p>
 </main>
 
 <div class="dlg" id="chartDlg" role="dialog" aria-modal="true" aria-labelledby="ct"><div class="in wide">
@@ -416,6 +436,7 @@ table.ev td button.dv{box-shadow:inset 0 0 0 2px var(--gold)}table.ev td button.
   <p class="note">Your first 50 hands are calibration. After that, the ± shows how sure the number is, and it narrows as you play. Recent hands count most. Basic strategy is rated in Play and Drill, and counting in Count play. Switch to <b>Unrated</b> to play without your rating changing.</p>
   <p class="note" id="guideNow"></p>
 </div></div>
+<div class="dlg" id="acctDlg" role="dialog" aria-modal="true" aria-labelledby="at"><div class="in sm" id="acctIn"></div></div>
 <div class="toast" id="toast"></div>
 
 <script id="engine">
@@ -748,8 +769,9 @@ const DEF={rules:{...PRESETS[0].r},preset:'strip6',chips:true,ask:'1',tc:false,a
 const CATS=['hard','soft','pair','double','surrender','deviation','insurance'];
 const NEWST=()=>({cat:Object.fromEntries(CATS.map(k=>[k,[0,0]])),cq:0,cqOk:0,tq:0,tqOk:0,miss:[],streak:0,best:0,dk:0,dkOk:0,dkBest:0});
 const NEWRT=()=>({bs:newBS(),ct:newCT()});
+const A={frozen:false,user:null,on:false}; // account state, see "account" near the end
 let st={set:structuredClone(DEF),stats:NEWST(),bank:1000,view:'play',dcats:['soft','pair'],rating:NEWRT(),leak:null,daily:{run:null,hist:{},last:null,best:0},lab:{roll:10000,unit:10,hph:80,hrs:4,u:[1,2,4,6,8,8]}};
-function save(){try{localStorage.setItem('bjt1',JSON.stringify(st))}catch(e){}}
+function save(){if(A.frozen)return;try{localStorage.setItem('bjt1',JSON.stringify(st))}catch(e){}acctTouch()}
 function load(d){
   let s=d&&d.set?d:null;
   if(!s){try{s=JSON.parse(localStorage.getItem('bjt1')||'null')}catch(e){}}
@@ -1670,7 +1692,7 @@ function homeLeak(bs){
 }
 function renderHome(){
   const{bs,ct}=ratings(),last=MODES.includes(st.view)?st.view:'play';
-  $('vHome').innerHTML=homeHero(last,bs,ct)+homeDaily()+homeLeak(bs)
+  $('vHome').innerHTML=homeHero(last,bs,ct)+homeDaily()+homeLeak(bs)+homeAcct()
    +`<section class="grp"><h2>Basic strategy</h2><div>${tile('data-v="play"','Play','Full table with a coach')}${tile('data-v="drill"','Drill','Soft hands, pairs, doubles')}${tile('data-chart="bs"','Strategy chart','The right play for every hand')}</div></section>`
    +`<section class="grp"><h2>Counting</h2><div>${tile('data-v="cplay"','Count play','Bet and play with the count')}${tile('data-v="cdrill"','Count drill','No chips, just the count')}${tile('data-v="dev"','Deviation drill','When the count changes the play')}${tile('data-v="deck"','Deck countdown','Count one deck, fast')}${tile('data-v="lab"','Bankroll lab','What a bet spread wins, and the risk of going broke')}</div></section>`;
 }
@@ -1739,6 +1761,7 @@ document.addEventListener('click',e=>{
   if(t.dataset.sec){const sec=t.dataset.sec;setView(sec==='hm'?'home':sec==='st'?'stats':sec==='dy'?'daily':SECS[sec][0][0]);return}
   if(t.id==='homeBtn'){closeMenu();setView('home');return}
   if(t.dataset.v){view==='home'?openFromHome(t.dataset.v):setView(t.dataset.v);return}
+  if(t.id==='acctBtn'||t.dataset.acct){acctClick(t.dataset.acct||'open',t);return}
   if(t.id==='chartBtn'||t.dataset.chart){if(t.dataset.chart)chartTab(t.dataset.chart);if(view==='daily'&&dailyOn()){toast('No chart until you finish the daily');return}renderChart();$('chartDlg').classList.add('open');if(!$('chartEv').hidden)renderEV();return}
   if(t.id==='chartClose'){$('chartDlg').classList.remove('open');return}
   if(t.dataset.ctab){chartTab(t.dataset.ctab);return}
@@ -1804,6 +1827,8 @@ document.addEventListener('pointermove',e=>{const s=e.target.closest&&e.target.c
 document.addEventListener('pointerover',e=>{const b=e.pointerType==='mouse'&&e.target.closest&&e.target.closest('[data-ev]');if(b)evDetail(b.dataset.ev)});
 $('r_pen').addEventListener('input',e=>$('penOut').textContent=e.target.value+'% dealt');
 document.addEventListener('keydown',e=>{
+  if(e.target.id==='nickIn'&&e.key==='Enter'){acctClick('nickSave');return}
+  if($('acctDlg').classList.contains('open')){if(e.key==='Escape'&&!A.choose)$('acctDlg').classList.remove('open');return}
   if(e.target.matches('input')){if(e.key==='Enter'&&e.target.id.startsWith('q_')){e.preventDefault();checkQuiz()}return}
   if(e.target.matches('select,textarea'))return;
   for(const d of ['rulesDlg','chartDlg','edgeDlg'])if($(d).classList.contains('open')){if(e.key==='Escape')$(d).classList.remove('open');return}
@@ -1821,14 +1846,168 @@ document.addEventListener('keydown',e=>{
   if(k==='C'&&isCount()){st.set.showCount=!st.set.showCount;save();render()}
 });
 
+/* ---------- account: optional Google sign-in that keeps your progress on the server (server/worker.js) ----------
+   This browser always keeps its own copy, so the game works the same signed out or offline.
+   M remembers which saved version this copy came from: uid (whose), rev (version), h (fingerprint of what was saved),
+   pw/ph (a save that was sent but not confirmed yet). */
+let M=null;
+const acctSite=/^https?:$/.test(location.protocol)&&['houseedge.win','localhost','127.0.0.1'].includes(location.hostname); // not in the Claude artifact
+const progText=o=>{const{view,at,...p}=o;return JSON.stringify(p)}; // which screen you're on is not progress
+function hashOf(s){let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}
+  a=Math.imul(a^a>>>16,2246822507)^Math.imul(b^b>>>13,3266489909);b=Math.imul(b^b>>>16,2246822507)^Math.imul(a^a>>>13,3266489909);return(b>>>0).toString(36)+'.'+(a>>>0).toString(36)}
+const hands=o=>Math.round((o.rating?.bs?.hands||0)+(o.rating?.ct?.hands||0));
+const hasProg=o=>!!(hands(o)||Object.values(o.stats.cat).some(c=>c[1])||o.stats.cq||o.stats.dk||o.daily?.run||Object.keys(o.daily?.hist||{}).length);
+const dirty=()=>!M||hashOf(progText(st))!==M.h;
+const keepM=()=>{try{M?localStorage.setItem('bjtAcct',JSON.stringify(M)):localStorage.removeItem('bjtAcct')}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+async function api(path,method='GET',body,keep){
+  const r=await fetch('/api/'+path,{method,credentials:'same-origin',cache:'no-store',keepalive:!!keep,headers:{...(body?{'Content-Type':'application/json'}:{}),...(A.user?{'X-Player':A.user.id}:{})},body});
+  let j=null;try{j=await r.json()}catch(e){}
+  if(!j)throw Error('no answer');
+  return{code:r.status,...j};
+}
+/* runs right after the saved game is loaded, before anything can write to it */
+function acctInit(){
+  if(!acctSite)return;
+  try{M=JSON.parse(localStorage.getItem('bjtAcct')||'null');
+    // an app update can add new fields on load: that alone doesn't count as unsaved progress
+    if(M&&hashOf(progText(JSON.parse(localStorage.getItem('bjt1'))))===M.h)M.h=hashOf(progText(st))}catch(e){}
+}
+function acctStart(){
+  if(!acctSite)return;
+  const q=new URLSearchParams(location.search).get('signin');
+  if(q){history.replaceState(null,'','/');if(q==='failed')toast('Google sign-in didn’t work. Please try again.')}
+  A.fresh=q==='ok';
+  acctCheck();
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)acctPush(true);else acctCheck()});
+  addEventListener('online',()=>acctCheck());
+  // signed out, or signed in as someone else, in another tab
+  addEventListener('storage',e=>{if(e.key!=='bjtAcct'||A.frozen)return;let n=null;try{n=JSON.parse(e.newValue)}catch(x){}if((n&&n.uid)!==(M&&M.uid)){A.frozen=true;location.reload()}});
+}
+function acctUI(){
+  const b=$('acctBtn');b.hidden=!A.on;b.className='acct'+(A.user?' in':'');
+  b.textContent=A.user?[...A.user.nick][0].toUpperCase():'Sign in';
+  if(A.user)b.setAttribute('aria-label','Your account');else b.removeAttribute('aria-label');
+  if(view==='home')renderHome();
+  if($('acctDlg').classList.contains('open')&&A.panel==='account'&&!$('nickIn'))acctPanel('account');
+}
+async function acctCheck(){
+  if(A.frozen||A.checking||A.choose||A.busy)return;A.checking=true;
+  try{
+    const r=await api('me');
+    if(A.frozen||A.busy||A.choose)return; // a save went out meanwhile, so this answer may be old
+    A.on=!!r.enabled;A.user=r.user||null;A.err=false;
+    if(A.user){if(r.save)A.saved=r.save.updated;reconcile(r.save)}
+    if(A.user&&A.fresh&&!A.choose&&!A.frozen){A.fresh=false;toast('Signed in. Your progress now saves to your account.')}
+  }catch(e){A.err=true}
+  finally{A.checking=false;if(!A.frozen)acctUI()}
+}
+/* the account and this browser each have a copy: work out which one goes where */
+function reconcile(s){
+  const same=M&&M.uid===A.user.id;
+  if(s&&same&&M.pw&&s.wid===M.pw){M.rev=s.rev;M.h=M.ph;M.pw=null;keepM()} // our last save did arrive
+  if(s&&same&&s.rev===M.rev){acctPush();return}
+  const mine=same?dirty():hasProg(st),other=M&&!same;
+  if(!s){if(other&&mine)choose(null);else{M={uid:A.user.id,rev:0,h:''};keepM();acctPush()}return}
+  if(progText(s.data)===progText(st)){M={uid:A.user.id,rev:s.rev,h:hashOf(progText(st))};keepM();return}
+  if(mine&&!M&&!hasProg(s.data)){M={uid:A.user.id,rev:s.rev,h:''};keepM();acctPush();return} // nothing in the account yet to lose
+  if(mine)choose(s);else useAccount(s);
+}
+function restart(data,m){ // swap the saved game and start again from the home screen
+  A.frozen=true;
+  try{
+    data?localStorage.setItem('bjt1',data):localStorage.removeItem('bjt1');M=m;keepM();
+    if((localStorage.getItem('bjt1')||'')===(data||'')){location.reload();return}
+  }catch(e){}
+  A.frozen=false;A.user=null;toast('This browser is blocking saved data, so your account can’t load here.');
+}
+const useAccount=s=>restart(JSON.stringify(s.data),{uid:A.user.id,rev:s.rev,h:hashOf(progText(s.data))});
+function choose(s){A.choose={s,keep:s&&hands(s.data)>=hands(st)?'account':'device'};acctPanel('choose');$('acctDlg').classList.add('open')}
+/* at most one save a minute while you play, plus one when you leave the page */
+function acctTouch(){if(!A.user||A.choose)return;if(!A.timer)A.timer=setTimeout(()=>{A.timer=0;acctPush()},60000)}
+async function acctPush(leaving){
+  if(!A.user||A.choose||A.frozen||!M)return;
+  if(A.busy){A.again=true;return A.busy}
+  const text=progText(st),h=hashOf(text);if(h===M.h)return;
+  const wid=Math.random().toString(36).slice(2)+Date.now().toString(36);
+  M.pw=wid;M.ph=h;keepM();
+  const body=JSON.stringify({rev:M.rev,wid,data:JSON.parse(text)});
+  const b=A.busy=(async()=>{
+    try{
+      const r=await api('save','PUT',body,leaving&&body.length<60000);
+      if(A.frozen)return;
+      if(r.code===200){M.rev=r.rev;M.h=h;M.pw=null;keepM();A.saved=r.updated;A.err=false}
+      else if(r.code===409){A.busy=null;reconcile(r.save)}
+      else if(r.code===401){A.user=null}
+      else throw Error('not saved');
+    }catch(e){A.err=true;acctTouch()}
+  })();
+  await b;if(A.busy===b)A.busy=null;if(A.frozen)return;
+  acctUI();if(A.again){A.again=false;await acctPush()}
+}
+function homeAcct(){return A.on&&!A.user&&hasProg(st)?'<section class="strip savestrip"><div><b>Your progress is only on this device</b><small>Sign in to save it and use it anywhere.</small></div><button class="ghost" data-acct="open">Save progress</button></section>':''}
+function ago(t){const m=Math.floor((Date.now()-t)/6e4);if(m<1)return'just now';if(m<60)return m+' minute'+(m>1?'s':'')+' ago';if(m<1440){const h=Math.floor(m/60);return h+' hour'+(h>1?'s':'')+' ago'}const d=Math.floor(m/1440);return d===1?'yesterday':d+' days ago'}
+const GLOGO='<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
+function acctPanel(p,msg=''){
+  A.panel=p;const row=(t,s,b)=>`<div class="arow"><div><b>${t}</b><small>${s}</small></div>${b}</div>`,err=msg?`<p class="aerr" role="alert">${msg}</p>`:'';
+  let h;
+  if(p==='signin')h=`<h2 id="at">Save your progress</h2><p>Sign in to keep your rating, stats and daily results, and pick up on any device.${hasProg(st)?' What you’ve already played here comes with you.':''}</p><button class="goog" data-acct="google">${GLOGO}Continue with Google</button><button class="plain" data-acct="close">Keep playing without an account</button><p class="fine">We save your game progress and an ID number from Google. We don’t save your email or your Google name. <a href="/privacy">Privacy policy</a></p>`;
+  if(p==='account'){
+    const n=esc(A.user.nick);
+    h=`<div class="dhead"><h2 id="at">Your account</h2><button class="ghost" data-acct="close">Close</button></div><div class="who2"><i>${esc([...A.user.nick][0].toUpperCase())}</i><div><b>${n}</b>${A.err?'<small class="bad">Can’t reach your account. Saving on this device for now.</small>':`<small>${A.saved?'Progress saved '+ago(A.saved):'Saving your progress…'}</small>`}</div></div>${err}`
+     +(A.edit?`<div class="arow"><input id="nickIn" maxlength="20" value="${n}" aria-label="Nickname" autocomplete="off"><button class="ghost" data-acct="nickSave">Save</button></div>`:row('Nickname','The only name we keep.','<button class="ghost" data-acct="nick">Change</button>'))
+     +row('Your data','Get a copy of everything saved.','<button class="ghost" data-acct="export">Download</button>')
+     +row('Sign out','Your progress stays in your account and is cleared from this device.','<button class="ghost" data-acct="out">Sign out</button>')
+     +(A.del?row('Delete for good?','Your progress is erased here and in your account. This can’t be undone.','<button class="ghost del" data-acct="delYes">Yes, delete</button>'):row('Delete account','Erases your saved progress for good.','<button class="ghost del" data-acct="del">Delete</button>'));
+  }
+  if(p==='choose'){
+    const{s,keep}=A.choose,opt=(k,t,big,sub)=>`<button data-acct="${k}" aria-pressed="${keep===k}"><b>${t}</b><strong>${big}</strong><small>${sub}</small></button>`;
+    h=`<h2 id="at">Which progress do you want to keep?</h2><p>${s?'Your account and this device both have progress.':'This device has progress from another account.'}</p>${err}<div class="pickp">${s?opt('account','Your account',hands(s.data).toLocaleString('en-US'),'rated hands, saved '+ago(s.updated)):opt('account','Start fresh','0','rated hands')}${opt('device','This device',hands(st).toLocaleString('en-US'),'rated hands, not in your account yet')}</div><button class="prim" id="acctKeep" data-acct="keep">Keep ${keep==='device'?'this device’s progress':s?'account progress':'nothing and start fresh'}</button><p class="fine">The other one is replaced. <button data-acct="both">Download a copy of both</button> first if you’re not sure.</p>`;
+  }
+  $('acctIn').innerHTML=h;
+}
+function download(name,o){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,1)],{type:'application/json'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+async function acctClick(k,btn){
+  const dlg=$('acctDlg'),busy=async f=>{if(A.wait)return;A.wait=true;if(btn)btn.disabled=true;try{await f()}catch(e){acctPanel('account','That didn’t go through. Check your connection and try again.')}finally{A.wait=false;if(btn)btn.disabled=false}};
+  const need=r=>{if(r.code===401){A.user=null;dlg.classList.remove('open');acctUI();toast('You’ve been signed out. Please sign in again.');throw 0}if(r.code!==200)throw Error(r.error);return r};
+  if(k==='open'){A.edit=A.del=false;acctPanel(A.choose?'choose':A.user?'account':'signin');dlg.classList.add('open');$('acctIn').querySelector('button').focus();return}
+  if(k==='close'){dlg.classList.remove('open');return}
+  if(k==='google'){save();location.href='/api/login';return}
+  if(k==='nick'){A.edit=true;acctPanel('account');$('nickIn').select();return}
+  if(k==='del'){A.del=true;acctPanel('account');return}
+  if(k==='account'||k==='device'){A.choose.keep=k;acctPanel('choose');return}
+  if(k==='both'){download('houseedge-both.json',{account:A.choose.s?.data||null,device:st});return}
+  if(k==='keep'){
+    const{s,keep}=A.choose;A.choose=null;
+    if(keep==='account'){s?useAccount(s):restart(null,null);return}
+    M={uid:A.user.id,rev:s?s.rev:0,h:''};keepM();dlg.classList.remove('open');
+    await acctPush();if(!A.choose)toast(A.err?'Couldn’t reach your account. We’ll keep trying.':'Saved to your account');return;
+  }
+  const safe=f=>busy(async()=>{try{await f()}catch(e){if(e!==0)throw e}});
+  if(k==='nickSave')return safe(async()=>{
+    const r=await api('nick','PUT',JSON.stringify({nick:$('nickIn').value}));
+    if(r.code===400){const v=$('nickIn').value;acctPanel('account','Use 2 to 20 letters, numbers, spaces, dots or dashes.');$('nickIn').value=v;$('nickIn').focus();return}
+    A.user.nick=need(r).nick;A.edit=false;acctUI();acctPanel('account')});
+  if(k==='export')return safe(async()=>{await acctPush();const{code,...d}=need(await api('export'));download('houseedge-data.json',d)});
+  if(k==='out')return safe(async()=>{
+    for(let i=0;i<4&&A.user&&!A.choose&&dirty();i++){await acctPush();if(A.err)break;await sleep(60)}
+    if(A.choose)return;
+    if(A.user&&dirty()){acctPanel('account','Your latest hands aren’t saved yet, so you’re still signed in. Check your connection and try again.');return}
+    need(await api('logout','POST'));restart(null,null)});
+  if(k==='delYes')return safe(async()=>{if(A.busy)await A.busy;need(await api('account','DELETE'));restart(null,null)});
+}
+
+
 /* ---------- boot ---------- */
 function start(d){
   load(d);
+  acctInit();
   window.claude?.hot?.snapshot?.(()=>st);
   // a normal visit opens on the home screen; a live update keeps you where you were
   const at=d&&d.set&&[...MODES,'lab','daily','stats'].includes(d.at)?d.at:'home';
   setView(at);
   if(['play','cplay','cdrill'].includes(at))deal();
+  acctStart();
 }
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
