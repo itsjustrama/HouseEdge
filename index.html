@@ -282,12 +282,13 @@ body.athome #edgePill{display:none}
 /* custom plays */
 .pkh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin-bottom:10px}.pkh h2{margin:0;font-size:22px;color:var(--gold)}.pkh p{margin:2px 0 0;color:var(--mute);max-width:46em}
 .pkgo{display:flex;gap:8px;align-items:center}.pkgo .prim{min-width:190px}.pkgo .prim:disabled{background:#24402f;color:var(--mute);cursor:default}#chartPick{margin-left:auto;min-height:36px;padding:2px 14px;font-size:14px;color:var(--ink);border-color:#2f5a43}.legend:has(#chartPick){align-items:center;margin:0 0 6px}
-table.pk{user-select:none;-webkit-user-select:none}table.pk td,table.pk th{padding:0}
+table.pk{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}table.pk td{touch-action:pan-y}.pkt{display:none}@media(pointer:coarse){.pkt{display:inline}}table.pk td,table.pk th{padding:0}
 table.pk button{display:block;width:100%;min-height:30px;padding:0;border:0;border-radius:4px;background:none;color:inherit;font:inherit;transition:opacity .15s}
 table.pk th button:hover{color:var(--gold)}table.pk th:first-child button{text-align:right}
 table.pk td:hover{box-shadow:0 0 0 2px #fff}table.pk td.on{box-shadow:inset 0 0 0 3px #10140f,0 0 0 2px var(--gold)}
 .picked table.pk td:not(.on){background-color:#24402f;color:var(--mute)}
-@media(max-width:700px){table.pk button{min-height:36px}.pkgo{position:sticky;bottom:0;z-index:3;margin:12px -8px -24px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#07130d;border-top:1px solid var(--line)}.pkgo .prim{flex:1}.pkh{margin-bottom:4px}}
+@media(max-width:700px){#pkCharts{--pkl:31px}#pkCharts>div{padding-right:calc(var(--pkl) + 2px)}#pkCharts h3{padding-left:calc(var(--pkl) + 4px)}table.pk th:first-child{width:var(--pkl)} /* as much room on the right as the labels take on the left */
+  table.pk button{min-height:36px}.pkgo{position:sticky;bottom:0;z-index:3;margin:12px -8px -24px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#07130d;border-top:1px solid var(--line)}.pkgo .prim{flex:1}.pkh{margin-bottom:4px}}
 @media(min-width:701px){#vPick{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 16px;align-items:center}#vPick .legend,#vPick .cols3{grid-column:1/-1}#vPick .pkgo{grid-row:1;grid-column:2}}
 /* account */
 .acct{border:1px solid var(--gold);color:var(--gold);background:transparent;border-radius:999px;min-height:44px;padding:8px 16px;font-weight:700;white-space:nowrap}
@@ -1434,7 +1435,7 @@ const onPicks=()=>st.dcats.length===1&&st.dcats[0]==='custom';
 const nHands=n=>n+' hand'+(n===1?'':'s');
 let pkBag=[];
 function renderPick(){
-  $('vPick').innerHTML=`<div class="pkh"><div><h2>Custom plays</h2><p>Pick the hands you want to practice. A row or dealer card label picks the whole line.</p></div></div>`
+  $('vPick').innerHTML=`<div class="pkh"><div><h2>Custom plays</h2><p>Pick the hands you want to practice. A row or dealer card label picks the whole line.<span class="pkt"> Slide across hands to pick several. To slide up or down, hold for a moment first.</span></p></div></div>`
    +`<div class="legend">${[['#f4f1e8','H hit'],['#f1c75a','S stand'],['#5fd39a','D double, else hit'],['#2fae8f','Ds double, else stand'],['#6fb0ff','P split'],...(R().ls?[['#ff8a80','Rh / Rs / Rp surrender, else hit / stand / split']]:[])].map(([c,t])=>`<i><span style="background:${c}"></span>${t}</i>`).join('')}</div>`
    +`<div class="cols3" id="pkCharts">${PKROWS.map(([n,kind,ks,lab])=>`<div><h3>${n}</h3><table class="ch pk"><thead><tr><th></th>${UPS.map(u=>`<th><button data-pkl="${kind},*,${u}" aria-label="${n}, every hand against ${upName(u)}">${upName(u)}</button></th>`).join('')}</tr></thead><tbody>${ks.map(k=>`<tr><th><button data-pkl="${kind},${k},*" aria-label="${lab(k)}, every dealer card">${lab(k)}</button></th>${UPS.map(u=>{const c=chartCode(kind,k,u);return`<td class="${c}"><button data-pk="${kind},${k},${u}" aria-label="${lab(k)} against ${upName(u)}">${c}</button></td>`}).join('')}</tr>`).join('')}</tbody></table></div>`).join('')}</div>`
    +`<div class="pkgo"><button class="ghost" id="pkClear">Clear</button><button class="prim" id="pkGo"></button></div>`;
@@ -1468,6 +1469,24 @@ function dealPick(){
   document.addEventListener('pointerdown',e=>{const b=at(e);if(b&&e.pointerType==='mouse'&&!e.button){e.preventDefault();D.byMouse=true;on=b.getAttribute('aria-pressed')!=='true';setPicks([b.dataset.pk],on)}});
   document.addEventListener('pointerover',e=>{const b=on!==null&&at(e);if(b)setPicks([b.dataset.pk],on)});
   for(const ev of['pointerup','pointercancel'])document.addEventListener(ev,()=>{on=null;setTimeout(()=>D.byMouse=false)}); // after the click that follows
+  /* with a finger: sliding sideways picks right away. Up and down scrolls the page, unless you hold on a hand for a moment first */
+  let T=null;const cell=(x,y)=>document.elementFromPoint(x,y)?.closest('[data-pk]');
+  const begin=()=>{clearTimeout(T.hold);T.go=true;setPicks([T.b.dataset.pk],T.on)};
+  document.addEventListener('touchstart',e=>{
+    if(T){clearTimeout(T.hold);T=null}
+    const b=at(e);if(!b||e.touches.length>1)return;
+    const{clientX:x,clientY:y}=e.touches[0];
+    T={b,x,y,on:b.getAttribute('aria-pressed')!=='true',go:false,hold:setTimeout(()=>{begin();navigator.vibrate?.(10)},250)};
+  },{passive:true});
+  document.addEventListener('touchmove',e=>{
+    if(!T)return;const{clientX:x,clientY:y}=e.touches[0],dx=x-T.x,dy=y-T.y;
+    if(!T.go){if(Math.hypot(dx,dy)<8)return;if(Math.abs(dx)<=Math.abs(dy)){clearTimeout(T.hold);T=null;return}begin()}
+    if(e.cancelable)e.preventDefault();
+    const n=Math.ceil(Math.hypot(dx,dy)/10),ids=new Set();for(let i=1;i<=n;i++){const c=cell(T.x+dx*i/n,T.y+dy*i/n);if(c)ids.add(c.dataset.pk)} // a fast slide skips no hands
+    T.x=x;T.y=y;if(ids.size)setPicks(ids,T.on);
+  },{passive:false});
+  document.addEventListener('touchend',e=>{if(!T)return;clearTimeout(T.hold);if(T.go&&e.cancelable)e.preventDefault();T=null},{passive:false}); // no click after a slide
+  document.addEventListener('touchcancel',()=>{if(T)clearTimeout(T.hold);T=null});
 }
 
 /* ---------- deck countdown ---------- */
