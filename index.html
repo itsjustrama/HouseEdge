@@ -252,6 +252,7 @@ input[type=range]{min-height:44px;accent-color:var(--gold)}
   .rack .chip{width:44px;height:44px}
   .rack .tool{min-height:40px;padding:4px 10px;font-size:14px}
   .seat{width:20%}
+  .spotlbl{display:none}
   .hud{top:calc(6% + var(--cw)*1.4 + 30px)}
 }
 @media(prefers-reduced-motion:reduce){.rtog .knob{transition:none}.rtog.flash .knob,.rtog.flash .knob::after{animation:none}}
@@ -1004,7 +1005,6 @@ function tableHTML(){
   let hud='';
   if(isCount()&&st.set.showCount)hud=`<div>Running <b>${fmt(G.rc)}</b></div><div>True <b>${fmt(tc1())}</b></div><div>Decks left <b>${decksLeft()}</b></div>`;
   if(view==='dev')hud=`<div class="tc">True count <b>${fmt(D.tc)}</b></div>`;
-  if(view==='drill')hud=`<div>${DCATS.find(c=>c[0]===D.cat)?.[1]||''} drill</div>`;
   if(!st.set.rated&&ratable())hud+='<div class="unr">Unrated · rating paused</div>';
   else if(st.set.rated&&view==='cplay'&&st.set.auto)hud+='<div class="unr">Autoplay · rating paused</div>';
   h+=`<div class="hud">${hud}</div>`;
@@ -1023,7 +1023,7 @@ function tableHTML(){
     if(chipsOn()){
       const amt=s.hands&&s.hands.length&&G.phase!=='bet'?s.hands.reduce((a,b)=>a+b.bet,0):(s.bot?BOTBET:s.bet);
       foot=`<div class="betw"><button class="bet${s.bot?' botbet':''}" data-bet="${i}" aria-label="${s.bot?'AI player in seat '+(i+1)+', no bet':(erase?'Clear the bet on':'Add '+chip+' to')+' seat '+(i+1)}">${s.bot?BOTICON:amt?`<i class="chip ${chipFor(amt)}"></i><span>${amt}</span>`:'Bet'}</button>${betting?`<button class="x" data-rm="${i}" aria-label="Remove this hand">×</button>`:''}${who}</div>`;
-    }else if(isDrill())foot=`<div class="betw" style="display:flex;align-items:center"><span class="note" style="color:#fffc;white-space:nowrap">${s.hands[0]&&s.hands[0].cards.length>=2&&G.dealer.length?spotName(s.hands[0].cards.slice(0,2),upVal(),{P:val(s.hands[0].cards[0].r)===val(s.hands[0].cards[1].r)}):''}</span></div>`;
+    }else if(isDrill())foot=`<div class="betw" style="display:flex;align-items:center"><span class="note spotlbl" style="color:#fffc;white-space:nowrap">${s.hands[0]&&s.hands[0].cards.length>=2&&G.dealer.length?spotName(s.hands[0].cards.slice(0,2),upVal(),{P:val(s.hands[0].cards[0].r)===val(s.hands[0].cards[1].r)}):''}</span></div>`;
     else foot=`<div class="betw">${betting?`<button class="add sit" data-rm="${i}" aria-label="Remove this hand" title="Remove this hand">−</button>`:'<div style="width:var(--bh)"></div>'}${who}</div>`;
     h+=`<div class="seat${s.hands&&s.hands.length>1?' multi':''}" style="left:${p.x}%;top:${p.y}%${isDrill()?';width:30%':''}"><div class="hands">${hands}</div>${foot}</div>`;
   });
