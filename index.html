@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HouseEdge</title>
-<meta name="claude:search" content="HouseEdge is a blackjack trainer with two sections. Basic strategy: play hands at a green felt table with up to seven seats and a coach beside the table, or drill only soft hands, pairs, doubles or surrender and play each hand out. Counting: Hi-Lo count play with or without chips, AI players who take seats and play basic strategy, count checks beside the table, Illustrious 18 and Fab 4 deviations, a deviation drill and a deck countdown game. A strategy chart, a Hi-Lo counting guide and the deviation indexes are one tap away from every screen. Choose single deck, double deck, six or eight deck shoe rules, or custom rules, with or without chips. A Your Edge rating turns your decisions into an edge percentage against the house: basic strategy is rated in Play and Drill, counting (bets, deviations and plays) in Count play, with ranks from Tourist to Advantage player, your biggest leaks, a trend line, and a Rated or Unrated switch. A daily challenge deals everyone the same 15 hands, a hand values chart shows what every hand is worth at any true count, and a bankroll lab estimates hourly win and risk of going broke for a bet spread.">
+<meta name="claude:search" content="HouseEdge is a blackjack trainer. A home screen shows your rating, the daily challenge, your biggest leak and a tile for each mode. Basic strategy: play hands at a green felt table with up to seven seats and a coach beside the table, or drill only soft hands, pairs, doubles or surrender and play each hand out. Counting: Hi-Lo count play with or without chips, AI players who take seats and play basic strategy, count checks beside the table, Illustrious 18 and Fab 4 deviations, a deviation drill and a deck countdown game. A strategy chart, a Hi-Lo counting guide and the deviation indexes are one tap away from every screen. Choose single deck, double deck, six or eight deck shoe rules, or custom rules, with or without chips. A Your Edge rating turns your decisions into an edge percentage against the house: basic strategy is rated in Play and Drill, counting (bets, deviations and plays) in Count play, with ranks from Tourist to Advantage player, your biggest leaks, a trend line, and a Rated or Unrated switch. A daily challenge deals everyone the same 15 hands, a hand values chart shows what every hand is worth at any true count, and a bankroll lab estimates hourly win and risk of going broke for a bet spread.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,800;1,900&display=swap" rel="stylesheet">
 <style>
@@ -257,6 +257,28 @@ input[type=range]{min-height:44px;accent-color:var(--gold)}
 }
 @media(prefers-reduced-motion:reduce){.rtog .knob{transition:none}.rtog.flash .knob,.rtog.flash .knob::after{animation:none}}
 @media(min-width:701px) and (max-width:1400px){nav{gap:4px}nav button{padding:8px 11px}}
+/* home */
+h1 button{display:flex;align-items:center;gap:inherit;padding:0;margin:0;border:0;background:none;font:inherit;letter-spacing:inherit;color:transparent}
+h1 button em{background:linear-gradient(180deg,#f6e3a1 20%,#c9a24a 90%);-webkit-background-clip:text;background-clip:text;padding-right:.08em}
+body.athome #edgePill{display:none}
+.home{display:grid;gap:10px;max-width:1100px;margin:0 auto}
+.hero{background:linear-gradient(160deg,#14814f,#0a4a2f 75%);border-radius:20px;padding:18px;display:flex;flex-direction:column}
+.hero>span{font-size:15px;color:#ffffffd9}.hero>span em{font-style:normal;font-weight:700;background:#0007;border-radius:999px;padding:2px 10px;margin-left:8px;font-size:13px}
+.hero strong{display:block;font-size:56px;line-height:1.05;font-weight:800;margin:2px 0}.hero strong small{font-size:20px;font-weight:600;color:#ffffffd9}
+.hero p{margin:2px 0 0;color:#ffffffe6}.hero .eticks,.hero .eends{color:#ffffffcc}
+.hero .eends span:first-child,.hero .eends span:last-child{display:none}
+.prog{height:12px;border-radius:6px;background:#0005;overflow:hidden;margin:14px 0 2px}.prog i{display:block;height:100%;border-radius:6px;background:var(--gold)}
+.hero .prim{width:100%;min-height:54px;font-size:19px;border-radius:14px;margin-top:14px}
+.strip{display:flex;align-items:center;justify-content:space-between;gap:12px;border-radius:16px;padding:12px 16px;background:var(--panel);border:1px solid var(--line)}
+.strip.dy{background:#3b2a5e;border-color:#3b2a5e}.strip b{display:block;line-height:1.3}.strip small{display:block;color:#ffffffc4;font-size:14px;line-height:1.4}
+.strip button{flex:none}.strip .ghost{color:var(--ink);border-color:#2f5a43}
+.grp h2{font-size:17px;margin:6px 2px 8px;color:var(--gold)}.grp>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tl{position:relative;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:11px 28px 11px 13px;min-height:66px;line-height:1.3}
+.tl:hover{border-color:var(--gold)}.tl:last-child:nth-child(odd){grid-column:1/-1}
+.tl b{display:block;font-size:17px}.tl small{display:block;color:var(--mute);font-size:13px}
+.tl svg{position:absolute;right:11px;top:15px;width:9px;height:15px;fill:none;stroke:var(--mute);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:700px){#nav [data-sec=hm]{grid-column:1/-1}body.athome .menubtn{margin-left:auto}}
+@media(min-width:800px){.home{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;padding-top:10px}.hero{grid-row:span 2;padding:26px}.hero strong{font-size:76px}.hero .prim{margin-top:auto}.hero .eends,.hero .prog{margin-bottom:18px}.strip{padding:18px 22px}.strip b{font-size:18px}.tl{min-height:78px}}
 /* daily challenge */
 .dcover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:12px 8% 7%;color:#fffd}
 .dcover h2{margin:0;font-size:24px;color:var(--gold)}.dcover p{margin:0;max-width:30em}.dcover small{color:#ffffffb0;max-width:34em}
@@ -284,14 +306,15 @@ table.ev td button.dv{box-shadow:inset 0 0 0 2px var(--gold)}table.ev td button.
 </head>
 <body>
 <header>
-  <h1 aria-label="HouseEdge"><s aria-hidden="true">♠</s><em>House<span>Edge</span></em></h1>
+  <h1><button id="homeBtn" aria-label="HouseEdge home"><s aria-hidden="true">♠</s><em>House<span>Edge</span></em></button></h1>
   <div class="edgebar">
     <button id="ratedTog" class="rtog" role="switch" aria-checked="true" aria-label="Rated play"><span class="knob" aria-hidden="true"></span><span class="lab l">Rated</span><span class="lab r">Unrated</span></button>
     <button id="edgePill" class="epill"></button>
   </div>
   <button id="menuBtn" class="menubtn" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
   <nav id="nav">
-    <button data-sec="bs" aria-pressed="true">Basic strategy</button>
+    <button data-sec="hm" aria-pressed="false">Home</button>
+    <button data-sec="bs" aria-pressed="false">Basic strategy</button>
     <button data-sec="ct" aria-pressed="false">Counting</button>
     <button data-sec="dy" aria-pressed="false">Daily</button>
     <button data-sec="st" aria-pressed="false">Stats</button>
@@ -301,6 +324,7 @@ table.ev td button.dv{box-shadow:inset 0 0 0 2px var(--gold)}table.ev td button.
 </header>
 <div class="sub" id="sub"></div>
 <main>
+  <section id="vHome" class="home" hidden></section>
   <section id="vTable" class="stage">
     <div>
       <div class="table" id="felt"></div>
@@ -747,8 +771,9 @@ let toastT;
 function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toastT);toastT=setTimeout(()=>t.style.display='none',1900)}
 
 /* ---------- views ---------- */
-const SECS={bs:[['play','Play'],['drill','Drill']],ct:[['cplay','Count play'],['cdrill','Count drill'],['dev','Deviation drill'],['deck','Deck countdown'],['lab','Bankroll lab']],dy:[],st:[]};
-const secOf=v=>v==='stats'?'st':v==='daily'?'dy':['cplay','cdrill','dev','deck','lab'].includes(v)?'ct':'bs';
+const SECS={hm:[],bs:[['play','Play'],['drill','Drill']],ct:[['cplay','Count play'],['cdrill','Count drill'],['dev','Deviation drill'],['deck','Deck countdown'],['lab','Bankroll lab']],dy:[],st:[]};
+const MODES=['play','drill','cplay','cdrill','dev','deck'];
+const secOf=v=>v==='home'?'hm':v==='stats'?'st':v==='daily'?'dy':['cplay','cdrill','dev','deck','lab'].includes(v)?'ct':'bs';
 let view='play',gen=0;
 const isCount=()=>view==='cplay'||view==='cdrill';
 const isDrill=()=>view==='drill'||view==='dev'||view==='daily';
@@ -865,7 +890,7 @@ function startSim(k){
     if(job.done<job.total){setTimeout(step,10);return}
     customEdge[k]=edgeSummary(job.bs,job.dv);const ks=Object.keys(customEdge);while(ks.length>4)delete customEdge[ks.shift()];
     try{localStorage.setItem('bjtEdge',JSON.stringify(customEdge))}catch(e){}
-    simJob=null;renderEdge();if(view==='stats')renderStats();if(view==='lab')renderLabOut();
+    simJob=null;renderEdge();if(view==='stats')renderStats();if(view==='lab')renderLabOut();if(view==='home')renderHome();
   };
   setTimeout(step,400);
 }
@@ -1619,18 +1644,54 @@ function renderStats(){
   $('misses').innerHTML=S.miss.length?`<thead><tr><th>Hand</th><th>Right play</th><th>You chose</th></tr></thead><tbody>${S.miss.slice(0,15).map(m=>`<tr><td>${m.name}</td><td>${ACT[m.best]}</td><td>${ACT[m.chose]}</td></tr>`).join('')}</tbody>`:'<tbody><tr><td class="note">No misses yet. Wrong plays show up here so you can drill them.</td></tr></tbody>';
 }
 
+/* ---------- home screen ---------- */
+const MODENAME={play:'Play',drill:'Drill',cplay:'Count play',cdrill:'Count drill',dev:'Deviation drill',deck:'Deck countdown'};
+const tile=(attr,t,s)=>`<button class="tl" ${attr}><b>${t}</b><small>${s}</small><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6"/></svg></button>`;
+/* the rating for the section you last trained in */
+function homeHero(last,bs,ct){
+  const isCt=secOf(last)==='ct',r=isCt?ct:bs,d=+r.P.toFixed(2)-+r.v.toFixed(2),fresh=!bs.hands&&!ct.hands;
+  const top=`<span>${isCt?'Counting edge':'Your edge'}${st.set.rated?'':'<em>Paused</em>'}</span>`;
+  const body=r.cal
+    ?`<strong>${r.hands}<small> of ${RT.CAL} hands</small></strong><p>Play ${RT.CAL} rated hands${isCt?' in Count play':''} to see how much you give up to the house.</p><div class="prog" aria-hidden="true"><i style="width:${r.hands/RT.CAL*100}%"></i></div>`
+    :`<strong>${fmtE(r.v)}</strong><p>${rankOf(r.v,r.P)}. ${r.est?'Estimating the edges for your custom rules…':d>=0.005?d.toFixed(2)+'% short of perfect basic strategy.':'You’re matching or beating perfect basic strategy.'}</p>${edgeBar(r)}`;
+  const go=last!=='play'?'Continue: '+MODENAME[last]:fresh?'Play':'Continue playing';
+  return`<section class="hero">${top}${body}<button class="prim" data-v="${last}">${go}</button></section>`;
+}
+function homeDaily(){
+  const k=dayKey(),t=dailyToday(),r=dailyRun(),on=r&&r.day===k&&r.i<DAILY_N;
+  const sub=t?`You scored ${t.s} out of 100.`:on?`You’re on hand ${r.i+1} of ${DAILY_N}.`:`${DAILY_N} hands. One try.`;
+  return`<section class="strip dy"><div><b>Daily challenge #${dayNo(k)}</b><small>${sub}</small></div><button class="prim" data-v="daily">${t?'See result':on?'Continue':'Start'}</button></section>`;
+}
+function homeLeak(bs){
+  const l=bs.leaks.find(l=>l.id!==RT.INS&&spotCards(spotFromId(l.id)).length===2),n=st.stats.miss.filter(m=>!m.dev&&m.cards.length===2).length;
+  if(l)return`<section class="strip"><div><b>Biggest leak: ${spotLabel(spotFromId(l.id))}</b><small>Costs you ${l.edge<0.01?'under 0.01':l.edge.toFixed(2)}% of edge.</small></div><button class="ghost" data-leak="${l.id}">Drill this</button></section>`;
+  if(n)return`<section class="strip"><div><b>${n} recent miss${n===1?'':'es'}</b><small>Replay the hands you got wrong.</small></div><button class="ghost" id="drillMiss">Drill ${n===1?'it':'them'}</button></section>`;
+  return'<section class="strip"><div><b>New to basic strategy?</b><small>See the right play for every hand.</small></div><button class="ghost" data-chart="bs">Open chart</button></section>';
+}
+function renderHome(){
+  const{bs,ct}=ratings(),last=MODES.includes(st.view)?st.view:'play';
+  $('vHome').innerHTML=homeHero(last,bs,ct)+homeDaily()+homeLeak(bs)
+   +`<section class="grp"><h2>Basic strategy</h2><div>${tile('data-v="play"','Play','Full table with a coach')}${tile('data-v="drill"','Drill','Soft hands, pairs, doubles')}${tile('data-chart="bs"','Strategy chart','The right play for every hand')}</div></section>`
+   +`<section class="grp"><h2>Counting</h2><div>${tile('data-v="cplay"','Count play','Bet and play with the count')}${tile('data-v="cdrill"','Count drill','No chips, just the count')}${tile('data-v="dev"','Deviation drill','When the count changes the play')}${tile('data-v="deck"','Deck countdown','Count one deck, fast')}${tile('data-v="lab"','Bankroll lab','What a bet spread wins, and the risk of going broke')}</div></section>`;
+}
+/* a table opened from the home screen starts with a hand, unless one is already in progress */
+function openFromHome(v){setView(v);if(['play','cplay','cdrill'].includes(v)&&G.phase==='bet')deal()}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&view==='home')renderHome()});
+
 /* ---------- view switching ---------- */
 function setView(v){
   if(view==='deck'&&v!=='deck'&&K.state==='run')kStop();
   if(G.busy)G.stale=true;
-  gen++;view=v;st.view=v;save();
+  if((view==='home')!==(v==='home')){window.scrollTo(0,0);document.activeElement?.blur()}
+  gen++;view=v;st.at=v;if(MODES.includes(v))st.view=v;save();   // st.view is the mode Continue goes back to
   const sec=secOf(v);
   document.querySelectorAll('#nav [data-sec]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sec===sec));
   const subs=SECS[sec];$('sub').hidden=!subs.length;
   $('sub').innerHTML=subs.map(([k,n])=>`<button data-v="${k}" aria-pressed="${k===v}">${n}</button>`).join('');
-  $('vTable').hidden=v==='stats'||v==='lab';$('vLab').hidden=v!=='lab';$('vStats').hidden=v!=='stats';
+  document.body.classList.toggle('athome',v==='home');$('vHome').hidden=v!=='home';$('vTable').hidden=v==='home'||v==='stats'||v==='lab';$('vLab').hidden=v!=='lab';$('vStats').hidden=v!=='stats';
   coachLast='';
   renderEdge();
+  if(v==='home'){renderHome();return}
   if(v==='stats'){renderStats();return}
   if(v==='lab'){renderLab();return}
   useGame(v);
@@ -1675,9 +1736,10 @@ document.addEventListener('click',e=>{
   const t=e.target.closest('button');if(!t)return;
   if(t.id==='menuBtn'){const o=document.querySelector('header').classList.toggle('open');t.setAttribute('aria-expanded',o);return}
   if(t.closest('#nav'))closeMenu();
-  if(t.dataset.sec){const sec=t.dataset.sec;setView(sec==='st'?'stats':sec==='dy'?'daily':SECS[sec][0][0]);return}
-  if(t.dataset.v){setView(t.dataset.v);return}
-  if(t.id==='chartBtn'){if(view==='daily'&&dailyOn()){toast('No chart until you finish the daily');return}renderChart();$('chartDlg').classList.add('open');if(!$('chartEv').hidden)renderEV();return}
+  if(t.dataset.sec){const sec=t.dataset.sec;setView(sec==='hm'?'home':sec==='st'?'stats':sec==='dy'?'daily':SECS[sec][0][0]);return}
+  if(t.id==='homeBtn'){closeMenu();setView('home');return}
+  if(t.dataset.v){view==='home'?openFromHome(t.dataset.v):setView(t.dataset.v);return}
+  if(t.id==='chartBtn'||t.dataset.chart){if(t.dataset.chart)chartTab(t.dataset.chart);if(view==='daily'&&dailyOn()){toast('No chart until you finish the daily');return}renderChart();$('chartDlg').classList.add('open');if(!$('chartEv').hidden)renderEV();return}
   if(t.id==='chartClose'){$('chartDlg').classList.remove('open');return}
   if(t.dataset.ctab){chartTab(t.dataset.ctab);return}
   if(t.id==='rulesBtn'){fillRules();$('rulesDlg').classList.add('open');return}
@@ -1711,7 +1773,7 @@ document.addEventListener('click',e=>{
   if(t.dataset.ev){evSel=t.dataset.ev;document.querySelectorAll('[data-ev].on').forEach(b=>b.classList.remove('on'));t.classList.add('on');evDetail(evSel);return}
   if(t.dataset.labsp){st.lab.u=[...LABSP[t.dataset.labsp]];save();renderLab();return}
   if(t.id==='drillMiss'){st.dcats=['miss'];save();setView('drill');return}
-  if(t.id==='ratedTog'){st.set.rated=!st.set.rated;save();renderEdge();if(!$('vTable').hidden)renderFelt();if(view==='stats')renderStats();
+  if(t.id==='ratedTog'){st.set.rated=!st.set.rated;save();renderEdge();if(!$('vTable').hidden)renderFelt();if(view==='stats')renderStats();if(view==='home')renderHome();
     const mid=ratable()&&!(G.phase==='bet'||G.phase==='done');toast(mid?'Takes effect from the next hand':st.set.rated?'Rated: your hands count toward your edge':'Unrated: your rating is paused');
     t.classList.remove('flash');void t.offsetWidth;t.classList.add('flash');return}
   if(t.id==='edgePill'||t.id==='edgeHelp'){renderGuide();$('edgeDlg').classList.add('open');return}
@@ -1753,7 +1815,7 @@ document.addEventListener('keydown',e=>{
     else if((K.state==='idle'||K.state==='result')&&e.key==='Enter'){e.preventDefault();kStart()}
     return;
   }
-  if(view==='stats'||view==='lab')return;
+  if(view==='home'||view==='stats'||view==='lab')return;
   if('HSDPRIN'.includes(k)&&k.length===1){act(k);return}
   if(e.key==='Enter'&&!e.target.closest('button')&&(G.phase==='bet'||G.phase==='done')){e.preventDefault();isDrill()?newDrill():deal();return}
   if(k==='C'&&isCount()){st.set.showCount=!st.set.showCount;save();render()}
@@ -1763,9 +1825,10 @@ document.addEventListener('keydown',e=>{
 function start(d){
   load(d);
   window.claude?.hot?.snapshot?.(()=>st);
-  const v=['play','drill','cplay','cdrill','dev','deck','lab','daily','stats'].includes(st.view)?st.view:'play';
-  setView(v);
-  if(v==='play'||v==='cplay'||v==='cdrill')deal();
+  // a normal visit opens on the home screen; a live update keeps you where you were
+  const at=d&&d.set&&[...MODES,'lab','daily','stats'].includes(d.at)?d.at:'home';
+  setView(at);
+  if(['play','cplay','cdrill'].includes(at))deal();
 }
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
