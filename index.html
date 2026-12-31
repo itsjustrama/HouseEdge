@@ -832,7 +832,7 @@ function buildShoe(){
 }
 function useGame(v){
   const k=v==='cplay'||v==='cdrill'||v==='drill'||v==='dev'||v==='daily'?v:'play';
-  if(!GS[k]){G=GS[k]=newGame();buildShoe();if(k==='play'||k==='cplay'||k==='cdrill'){G.seats[2]={bet:25,hands:[]};G.seats[4]={bet:25,hands:[]}}}
+  if(!GS[k]){G=GS[k]=newGame();buildShoe();if(k==='cdrill'){G.seats[2]={bet:25,hands:[]};G.seats[4]={bet:25,hands:[]}}}
   G=GS[k];
   if(G.stale){ // a round was interrupted by switching modes: give the chips back and clear the table
     if(k==='play'||k==='cplay'||k==='cdrill')mine().forEach(({h})=>{if(st.set.chips||k==='cplay')st.bank+=h.bet});
