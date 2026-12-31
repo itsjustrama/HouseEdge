@@ -1,0 +1,4 @@
+# everything stays private except the files named here
+*
+!index.html
+!privacy.html

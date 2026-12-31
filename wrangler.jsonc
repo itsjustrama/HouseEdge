@@ -1,0 +1,13 @@
+{
+  // Cloudflare settings for houseedge.win. Pushing to main deploys this.
+  "name": "houseedge",
+  "main": "server/worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false, // only houseedge.win, not the workers.dev address
+  "preview_urls": false,
+  "keep_vars": true, // GOOGLE_CLIENT_ID is set in the dashboard
+  "assets": { "directory": ".", "binding": "ASSETS" }, // .assetsignore lists what is not public
+  "d1_databases": [
+    { "binding": "DB", "database_name": "houseedge", "database_id": "PASTE_DATABASE_ID" }
+  ]
+}
