@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HouseEdge</title>
-<meta name="claude:search" content="HouseEdge is a blackjack trainer. A home screen shows your rating, the daily challenge, your biggest leak and a tile for each mode. Basic strategy: play hands at a green felt table with up to seven seats and a coach beside the table, or drill only soft hands, pairs, doubles or surrender and play each hand out. Counting: Hi-Lo count play with or without chips, AI players who take seats and play basic strategy, count checks beside the table, Illustrious 18 and Fab 4 deviations, a deviation drill and a deck countdown game. A strategy chart, a Hi-Lo counting guide and the deviation indexes are one tap away from every screen. Choose single deck, double deck, six or eight deck shoe rules, or custom rules, with or without chips. A Your Edge rating turns your decisions into an edge percentage against the house: basic strategy is rated in Play and Drill, counting (bets, deviations and plays) in Count play, with ranks from Tourist to Advantage player, your biggest leaks, a trend line, and a Rated or Unrated switch. A daily challenge deals everyone the same 15 hands, a hand values chart shows what every hand is worth at any true count, and a bankroll lab estimates hourly win and risk of going broke for a bet spread.">
+<meta name="claude:search" content="HouseEdge is a blackjack trainer. A home screen shows your rating, the daily challenge, your biggest leak and a tile for each mode. Basic strategy: play hands at a green felt table with up to seven seats and a coach beside the table, or drill only soft hands, pairs, doubles or surrender and play each hand out. Counting: Hi-Lo count play with or without chips, AI players who take seats and play basic strategy, count checks beside the table, Illustrious 18 and Fab 4 deviations, a deviation drill and a deck countdown game. A strategy chart, a Hi-Lo counting guide and the deviation indexes are one tap away from every screen. Choose single deck, double deck, six or eight deck shoe rules, or custom rules, with or without chips. A Your Edge rating turns your decisions into an edge percentage against the house: basic strategy is rated in Play and Drill, counting (bets, deviations and plays) in Count play, with ranks from Tourist to Advantage player, your biggest leaks, a trend line, and a Rated or Unrated switch. A daily challenge deals everyone the same 10 hands, a hand values chart shows what every hand is worth at any true count, and a bankroll lab estimates hourly win and risk of going broke for a bet spread.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,800;1,900&display=swap" rel="stylesheet">
 <style>
@@ -312,6 +312,10 @@ body:not(.athome) .acct{display:none} /* the account lives on the home screen: o
 .dcover h2{margin:0;font-size:24px;color:var(--gold)}.dcover p{margin:0;max-width:30em}.dcover small{color:#ffffffb0;max-width:34em}
 .dscore{display:flex;align-items:center;gap:10px;text-align:left;font-weight:600}.dscore b{font-size:64px;line-height:1;color:#fff}
 .dsq{display:grid;grid-template-columns:repeat(5,38px);gap:5px}.dsq i{font-style:normal;font-weight:700;font-size:13px;height:28px;border-radius:6px;display:grid;place-items:center;color:#10140f}
+.dprog{display:flex;align-items:center;gap:14px;margin:0 0 8px;padding:8px 14px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
+.dprog b{font-size:20px;color:var(--gold);white-space:nowrap}.dprog small{font-size:14px;color:var(--mute);white-space:nowrap}
+.pips{flex:1;display:flex;gap:5px}.pips i{flex:1;height:10px;border-radius:5px;background:#ffffff1f}.pips .done{background:var(--gold)}.pips .now{box-shadow:inset 0 0 0 2px var(--gold)}
+@media(max-width:600px){.dprog{gap:10px;padding:7px 10px}.dprog b{font-size:17px}.dprog small{font-size:13px}.pips{gap:3px}.pips i{height:8px}}
 .dsq .good{background:var(--good)}.dsq .mid{background:#f1c75a}.dsq .bad{background:#ff8a80}
 .leaks em{font-style:normal;font-weight:400;font-size:13px;color:var(--mute)}.leaks li>small{font-size:16px;font-weight:700}
 .sharetx{width:100%;max-width:320px;height:130px;font:inherit;font-size:14px;background:#0a1b13;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px}
@@ -358,6 +362,7 @@ table.ev td button.dv{box-shadow:inset 0 0 0 2px var(--gold)}table.ev td button.
   <section id="vHome" class="home" hidden></section>
   <section id="vTable" class="stage">
     <div>
+      <div class="dprog" id="dprog" hidden></div>
       <div class="table" id="felt"></div>
       <div class="mcoach" id="mcoach" aria-live="polite" hidden></div>
       <div class="bar" id="bar"></div>
@@ -1083,6 +1088,7 @@ function shoeHTML(){
    +`<div class="shoe" title="Shoe"><i style="top:${20+Math.round(dealt*60)}%"></i>${G.pos<G.cut?`<b style="left:${12+Math.round((G.cut-G.pos)/(G.shoe.length-G.pos||1)*76)}%"></b>`:''}</div>`;
 }
 function renderFelt(){
+  dailyProgress();
   const f=$('felt');
   f.innerHTML=view==='deck'?deckFeltHTML():view==='daily'&&DY.reveal?dailyFeltHTML():printSVG()+shoeHTML()+tableHTML();
   flyIn(f);
@@ -1098,7 +1104,6 @@ function tableHTML(){
   let hud='';
   if(isCount()&&st.set.showCount)hud=`<div>Running <b>${fmt(G.rc)}</b></div><div>True <b>${fmt(tc1())}</b></div><div>Decks left <b>${decksLeft()}</b></div>`;
   if(view==='dev')hud=`<div class="tc">True count <b>${fmt(D.tc)}</b></div>`;
-  if(view==='daily')hud=`<div>Hand <b>${dailyOn()?Math.min(DAILY_N,dailyRun().i+(G.phase==='done'?0:1)):DAILY_N}</b> of ${DAILY_N}</div>`;
   if(!st.set.rated&&ratable())hud+='<div class="unr">Unrated · rating paused</div>';
   else if(st.set.rated&&view==='cplay'&&st.set.auto)hud+='<div class="unr">Autoplay · rating paused</div>';
   h+=`<div class="hud">${hud}</div>`;
@@ -1518,19 +1523,20 @@ function kAnswer(g){
 }
 function kRender(){const keep=$('coach')?.innerHTML;renderFelt();deckBar();$('side').innerHTML=sideDeckHTML()+sessBox('Your runs');if(keep)$('coach').innerHTML=keep;$('ktime').textContent=(K.state==='run'?(performance.now()-K.t0)/1000:K.t).toFixed(1)+'s';renderMini()}
 
-/* ---------- daily challenge: the same 15 hands for everyone, one try a day, no help until the end ----------
+/* ---------- daily challenge: the same 10 hands for everyone, one try a day, no help until the end ----------
+   The first ones had 15 hands: a run without n is one of those, and is finished with its own 15.
    The hands come from the date alone. Changing anything in dayHands() changes every past and future challenge. */
-const DAILY_N=15,DAILY_RULES={...PRESETS[0].r};
+const DAILY_N=10,DAILY_MIX={10:[5,2,3],15:[8,3,4]},DAILY_RULES={...PRESETS[0].r};
 const DY={replay:[],reveal:true,cache:null};
 const dayKey=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const dayUTC=k=>{const[y,m,d]=k.split('-').map(Number);return Date.UTC(y,m-1,d)/864e5};
 const dayNo=k=>dayUTC(k)-dayUTC('2026-12-31')+1;
 function seeded(str){let h=2166136261;for(const c of str){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}
   return()=>{h=(h+0x6D2B79F5)|0;let t=Math.imul(h^h>>>15,1|h);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-function dayHands(key){
-  if(DY.cache&&DY.cache.key===key)return DY.cache.hands;
-  const rand=seeded('houseedge-daily-'+key),pick=n=>Math.floor(rand()*n),mix=a=>{for(let i=a.length-1;i>0;i--){const j=pick(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
-  const kinds=mix([...Array(8).fill('hard'),...Array(3).fill('soft'),...Array(4).fill('pair')]),seen=new Set(),hands=[];
+function dayHands(key,n){
+  if(DY.cache&&DY.cache.key===key&&DY.cache.n===n)return DY.cache.hands;
+  const[nh,ns,np]=DAILY_MIX[n],rand=seeded('houseedge-daily-'+key),pick=n=>Math.floor(rand()*n),mix=a=>{for(let i=a.length-1;i>0;i--){const j=pick(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+  const kinds=mix([...Array(nh).fill('hard'),...Array(ns).fill('soft'),...Array(np).fill('pair')]),seen=new Set(),hands=[];
   for(const kind of kinds)for(;;){
     const s=[];for(let d=0;d<DAILY_RULES.decks;d++)for(const su of SUITS)for(const r of RANKS)s.push({r,s:su});mix(s);
     const take=v=>s.splice(s.findIndex(c=>val(c.r)===v),1)[0];
@@ -1543,10 +1549,11 @@ function dayHands(key){
     while(total([up,s[0]]).t===21)s.push(s.shift()); // the dealer never has blackjack, so every hand is played
     hands.push({pc,up,shoe:s});break;
   }
-  DY.cache={key,hands};return hands;
+  DY.cache={key,n,hands};return hands;
 }
 const dailyRun=()=>st.daily.run;
-const dailyOn=()=>!!dailyRun()&&dailyRun().i<DAILY_N;
+const dailyLen=()=>dailyRun()?dailyRun().n||15:dailyToday()?dailyToday().g.length:DAILY_N; // hands in the current challenge
+const dailyOn=()=>!!dailyRun()&&dailyRun().i<dailyLen();
 const dailyToday=()=>st.daily.hist[dayKey()];
 function dailyStreak(){const h=st.daily.hist,t=dayUTC(dayKey()),days=new Set(Object.keys(h).map(dayUTC));let d=days.has(t)?t:t-1,n=0;while(days.has(d)){n++;d--}return n}
 function dailyEnter(){
@@ -1559,10 +1566,10 @@ function dailyNext(){
   if(!dailyOn()){
     if(!DY.reveal){DY.reveal=true;dailyRender();return}
     if(dailyToday())return;
-    st.daily.run={day:dayKey(),i:0,log:[],acts:[],pts:[],cur:0,net:0};save();
+    st.daily.run={day:dayKey(),n:DAILY_N,i:0,log:[],acts:[],pts:[],cur:0,net:0};save();
   }
   DY.reveal=false;
-  const r=dailyRun(),h=dayHands(r.day)[r.i];
+  const r=dailyRun(),h=dayHands(r.day,dailyLen())[r.i];
   G.shoe=h.shoe.map(c=>({...c}));G.pos=0;G.rc=0;G.cut=G.shoe.length;
   DY.replay=[...r.acts]; // after a reload, repeat the moves already made in this hand
   dailySide();
@@ -1577,7 +1584,7 @@ function dailyHandOver(res,d){
   const r=dailyRun();let net=0;
   for(const{h}of allHands()){const k=h.res[0],m=h.dbl?2:1;net+=h.surr?-0.5:k==='w'?m:k==='l'?-m:0}
   r.net+=net;r.pts.push(r.cur);r.cur=0;r.acts=[];r.i++;
-  const last=r.i>=DAILY_N;
+  const last=r.i>=dailyLen();
   if(last){
     const D=st.daily,tot=r.pts.reduce((x,y)=>x+y,0);
     D.hist[r.day]={s:Math.max(0,100-tot),ok:r.log.filter(l=>!l.p).length,n:r.log.length,net:r.net,g:r.pts};
@@ -1586,11 +1593,17 @@ function dailyHandOver(res,d){
   }
   coach(`Hand over: ${res} (dealer ${d>21?'busts with '+d:'has '+d}). ${last?'That was the last hand.':'Press Next hand or Enter.'}`);
 }
+/* where you are in the challenge, above the table for the whole run. It never shows right or wrong before the end */
+function dailyProgress(){
+  const p=$('dprog');p.hidden=view!=='daily'||DY.reveal;if(p.hidden)return;
+  const n=dailyLen(),on=dailyOn(),over=G.phase==='done',i=on?dailyRun().i:n,cur=over?i:i+1; // i = hands finished
+  p.innerHTML=`<b>Hand ${Math.max(1,Math.min(n,cur))} of ${n}</b><span class="pips" aria-hidden="true">${Array.from({length:n},(_,k)=>`<i class="${k<i?'done':k===i&&!over?'now':''}"></i>`).join('')}</span><small>Daily #${dayNo(on?dailyRun().day:dayKey())}</small>`;
+}
 const dailySquares=g=>g.map((p,i)=>`<i class="${p?p<10?'mid':'bad':'good'}" title="Hand ${i+1}: ${p?'lost '+p+' points':'perfect'}">${p?'−'+p:'✓'}</i>`).join('');
 const units=n=>(n>0?'+':n<0?'−':'')+Math.abs(n)+' unit'+(Math.abs(n)===1?'':'s');
 function dailyFeltHTML(){
   const k=dayKey(),t=dailyToday();
-  if(!t)return`<div class="dcover"><h2>Daily challenge #${dayNo(k)}</h2><p>15 hands, the same for everyone today. One try, and no coach until the end.</p><p>You start with 100 points. A mistake loses 1 point for every 1% of your bet it costs.</p><small>${rulesLine()}</small></div>`;
+  if(!t)return`<div class="dcover"><h2>Daily challenge #${dayNo(k)}</h2><p>${DAILY_N} hands, the same for everyone today. One try, and no coach until the end.</p><p>You start with 100 points. A mistake loses 1 point for every 1% of your bet it costs.</p><small>${rulesLine()}</small></div>`;
   const w=t.s===100?'Perfect':t.s>=90?'Sharp':t.s>=75?'Solid':'Keep practicing';
   return`<div class="dcover"><h2>Daily challenge #${dayNo(k)}</h2><div class="dscore"><b>${t.s}</b><span>/ 100<br>${w}</span></div><div class="dsq">${dailySquares(t.g)}</div><p>${t.ok} of ${t.n} decisions right. The cards gave you ${units(t.net)}, which doesn’t affect your score.</p></div>`;
 }
@@ -1604,20 +1617,20 @@ function dailySide(){
   let rev='';
   if(DY.reveal&&L&&L.day===dayKey()){
     const bad=L.log.filter(l=>l.p);
-    rev=`<div class="box"><h2>Your mistakes</h2>${bad.length?`<ul class="leaks">${bad.map(l=>`<li><span>${spotName(l.c.map(r=>({r})),l.u,l.o)}<em>Right play: ${ACT[l.best]}. You chose ${ACT[l.chose]}.</em></span><small>−${l.p}</small></li>`).join('')}</ul>`:'<p class="note">None. You played all 15 hands perfectly.</p>'}</div>`;
+    rev=`<div class="box"><h2>Your mistakes</h2>${bad.length?`<ul class="leaks">${bad.map(l=>`<li><span>${spotName(l.c.map(r=>({r})),l.u,l.o)}<em>Right play: ${ACT[l.best]}. You chose ${ACT[l.chose]}.</em></span><small>−${l.p}</small></li>`).join('')}</ul>`:'<p class="note">None. You played all ${dailyLen()} hands perfectly.</p>'}</div>`;
   }
   $('side').innerHTML=coachBox+rev+`<div class="box"><h2>Your dailies</h2><div class="stats"><div><b>${dailyStreak()}</b>day streak (best ${Math.max(D.best,dailyStreak())})</div><div><b>${h.length?avg:'–'}</b>average score</div><div><b>${h.length?Math.max(...h.map(x=>x.s)):'–'}</b>best score</div><div><b>${h.length}</b>played</div></div><p class="note" style="margin:8px 0 0">The daily doesn’t change your edge rating.</p></div>`;
 }
 function dailyRender(){
   dailySide();coachLast='';
   const m=new Date(),left=Math.ceil((new Date(m.getFullYear(),m.getMonth(),m.getDate()+1)-m)/6e4);
-  coach(DY.reveal?(dailyToday()?`Done for today. The next challenge starts in ${Math.floor(left/60)}h ${left%60}m.`:'Press Start when you’re ready. You can close the page and pick up where you left off, until midnight.'):G.phase==='play'?'Pick up where you left off.':G.phase==='done'?'Press the button for the next step.':`You’re on hand ${dailyRun().i+1} of ${DAILY_N}. Press the button to carry on.`);
+  coach(DY.reveal?(dailyToday()?`Done for today. The next challenge starts in ${Math.floor(left/60)}h ${left%60}m.`:'Press Start when you’re ready. You can close the page and pick up where you left off, until midnight.'):G.phase==='play'?'Pick up where you left off.':G.phase==='done'?'Press the button for the next step.':`You’re on hand ${dailyRun().i+1} of ${dailyLen()}. Press the button to carry on.`);
   render();
 }
 async function dailyShare(btn){
   const k=dayKey(),t=dailyToday();if(!t)return;
   const g=t.g.map(p=>p?p<10?'🟨':'🟥':'🟩'),s=dailyStreak();
-  const text=`HouseEdge Daily #${dayNo(k)}: ${t.s}/100\n${[0,5,10].map(i=>g.slice(i,i+5).join('')).join('\n')}\n${s>1?s+' day streak\n':''}https://houseedge.win`;
+  const text=`HouseEdge Daily #${dayNo(k)}: ${t.s}/100\n${[0,5,10].filter(i=>i<g.length).map(i=>g.slice(i,i+5).join('')).join('\n')}\n${s>1?s+' day streak\n':''}https://houseedge.win`;
   if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({text});return}catch(e){if(e.name==='AbortError')return}}
   try{await navigator.clipboard.writeText(text);toast('Copied. Paste it anywhere')}
   catch(e){const p=document.createElement('textarea');p.className='sharetx';p.readOnly=true;p.value=text;btn.after(p);p.select();toast('Copy the text below')}
@@ -1758,8 +1771,8 @@ function homeHero(last,bs,ct){
   return`<section class="hero">${top}${body}<button class="prim" ${pk?'id="goPicks"':`data-v="${last}"`}>${go}</button></section>`;
 }
 function homeDaily(){
-  const k=dayKey(),t=dailyToday(),r=dailyRun(),on=r&&r.day===k&&r.i<DAILY_N;
-  const sub=t?`You scored ${t.s} out of 100.`:on?`You’re on hand ${r.i+1} of ${DAILY_N}.`:`${DAILY_N} hands. One try.`;
+  const k=dayKey(),t=dailyToday(),r=dailyRun(),on=r&&r.day===k&&r.i<dailyLen();
+  const sub=t?`You scored ${t.s} out of 100.`:on?`You’re on hand ${r.i+1} of ${dailyLen()}.`:`${DAILY_N} hands. One try.`;
   return`<section class="strip dy"><div><b>Daily challenge #${dayNo(k)}</b><small>${sub}</small></div><button class="prim" data-v="daily">${t?'See result':on?'Continue':'Start'}</button></section>`;
 }
 function homeLeak(bs){
